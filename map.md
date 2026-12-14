@@ -1,10 +1,213 @@
-# 三维单远场 CB 唯一性问题 · 给接手 AI 的研究地图
+# 三维单远场 CB 唯一性问题 · 接手 AI 的研究地图
+
+**仓库研究导读 · PAUSED · OPEN · NOT_LEAN_FORMALIZED**  
+本次归档的索引生成时间为 2026-12-14T12:09:58+00:00。当前目标状态以本页页首及 [STATE.md](research/cb3d-20261214/workspace/STATE.md) 为准。见[接续记录](research/cb3d-20261214/workspace/resume-exact-20261213.md)和[运行与审核清单](research/cb3d-20261214/workspace/resume-exact-20261213.json)。下半部属于 12 月 13 日早先的[冻结版本](https://github.com/ddd99-debug/single-far-field-root/blob/47c37915b946b0c0c6643b77aefab4506d40908d/map.md)，保留当时的状态。
+
+[自设定目标以来的新增成果](#since-goal) · [恢复后查重](#live) · [新增原稿及回执](#reviewed) · [分支与失败记录](#memory) · [冻结导读全文](#frozen) · [原题与符号](#problem) · [历史归档](#history) · [推理主干](#spine) · [设定目标后的成果](#new) · [蓝图全表](#blueprint) · [合并索引](map-index.tsv)
+
+<a id="since-goal"></a>
+## 自 2026 年 11 月 29 日设定目标以来的新增成果
+
+2026 年 12 月 14 日 20:08 HKT 操作者暂停目标。三维 CB 原题仍为 **OPEN / NOT_LEAN_FORMALIZED**。
+
+| 阅读顺序 | 入口及核对要点 |
+|---|---|
+| 11 月 29 日至 12 月 13 日的冻结批次 | 先读[设定目标后的第一批成果](#new)，再查[失败与修订](#fail)及[冻结蓝图全表](#blueprint)。这批材料牵涉完整双壁的几何入口、压力传递、自然解析延拓区域、复接触及轴向逃逸。原稿、作者推导和独立裁决按实际范围区分。 |
+| 12 月 13 日冻结之后至 12 月 14 日暂停 | [58 份当前稿及独立回执](#reviewed)，共 61 次保留的审核，含三份早期版本。编号 R2335–R2508 同时含稿件和绑定材料。[作者记录与反检验](#memory)提供失败机制和原始行号。 |
+| 反例路线的三组对照 | [R5][R5]、[R6][R6]、[R13][R13] 给出非连通纯波精确构造与订正。[R998][R998] 给出材料连通的混合入射匹配。[R1365][R1365] 检验同列连通化。[R2353](research/cb3d-20261214/native/refs/2353_local_control_by_one_distant_thin_sound_soft_solid.md) 与 [R2356](research/cb3d-20261214/native/refs/2356_exact_real_and_complex_contact_circles_on_one_connected_physical_wall.md) 分别覆盖近似控制与给定有限阶的精确接触。 |
+| 新增的实域机制 | [R2476](research/cb3d-20261214/native/refs/2476_exact_identification_against_all_solids_at_a_dense_two_mode_resonance.md) 对选定真双模共振参考体证明全类识别。[R2491](research/cb3d-20261214/native/refs/2491_nonlinear_axial_rigidity_and_exclusion_of_tilted_atoms_at_the_double_wall.md) 在指定双球附近建立非线性孤立性和斜入射排除。 |
+| 新增的复延拓机制 | [R2398](research/cb3d-20261214/native/refs/2398_sparse_radial_bands_for_common_surfaces_over_every_cleared_nonaxial_line.md) 给出紧直线参数集上的统一稀疏回返带，[R2419](research/cb3d-20261214/native/refs/2419_no_nonpolar_escape_in_any_clear_axial_chart.md) 处理规定的避障轴向图，[R2503](research/cb3d-20261214/native/refs/2503_boundary_profiles_from_a_return_band_over_a_measurable_set.md) 在有限高带和非零 Levi 形式条件下得到几乎处处的边缘极限。 |
+| 新增的纯入射定量判据 | [R2506](research/cb3d-20261214/native/refs/2506_the_sharp_radial_window_of_the_geometric_isometry_and_the_missing_incident_wave.md) 用真实切开算子的幂分别恢复入射与出射，扣除齐次模态后得到最小附加入射量。一般严格嵌套的核心未决是该量能否为零。暴露横截仍须检验实际两侧并保留隐藏流体。 |
+
+检索全时段请用[合并索引](map-index.tsv)。后续快照含[当前蓝图](research/cb3d-20261214/native/blueprint.md)、[P514–P547 行号表](research/cb3d-20261214/index/PROPOSITIONS.tsv)、[审核索引](research/cb3d-20261214/index/REVIEWS.tsv)和[检验范围与接续位置](research/cb3d-20261214/README.md)。
+
+<a id="live"></a>
+## 恢复后先读这几条
+
+1. 打开[任务原文](research/cb3d-20261213/native/original.md)。任意预先给定实数 \(k>0\)、单位方向 \(d\)，系数严格为一的 \(e^{ikd\cdot x}\)，完整复远场采用 \(e^{ikr}/(4\pi r)\) 约定。材料、完整单侧嵌入的光滑边界、自身完整外域各自连通。允许把手、打结和有界共同流体分支。任何归一化都要给出返回原实验的变换。
+2. 从 [R17][R17] 的几何入口和 [R4][R4] 的壳层问题出发，对照 [R252][R252]、[R985][R985]、[R1240][R1240]。在严格嵌套中要同一个壳层模态提供内外两面的真实压力，外面须与给定纯波的真实出射场匹配。交叉时分别在两个有界比较区域取本征态，在共同材料内的小球上检验两套单层是否准确再现指定平面波。无界共同流体上的相等不能直接传入隐藏流体。
+3. 想得到全局矛盾时，先检查推导在哪一步使用了纯入射、整壁和连通性。按 [R5][R5]、[R6][R6]、[R13][R13] 的订正版本检验非连通精确匹配，再用 [R998][R998] 检验连通的混合入射，用 [R1365][R1365] 检验直接加连接管的设想。下文 R2353、2356 还会检验有限个接触圈和任意有限阶的论证。
+4. 反例必须给出两件完整合法的真物体。不能保留外露的共同控制器，不能留下角谱修正，不能把数值误差、极限夹层或有限阶的零迹当成第二张物理零壁。原题仍缺少独立全链核验过的一般证明或精确反例。
+
+<a id="reviewed"></a>
+## 恢复后的独立核验稿
+
+下表的 58 份当前稿均有独立 Rethlas 回执，裁决为 correct，所列缺口和关键错误均为空。每行的 R 号指原稿，随后两号依次是绑定文件和原始应答。核验范围止于相应稿件的陈述及论证。阅读时检查各稿 Statement，尤其是新增几何条件、复延拓的选支和增长假设。
+
+| 入口 | 内容 | 对原题的用途与限制 | 独立记录 |
+|---|---|---|---|
+| [R2335](research/cb3d-20261214/workspace/one-cone-recovery-of-the-incoming-hemisphere.md) | 单锥识别入射半球 | 以辛傅里叶对称和 Cauchy 跳跃恢复入射。适用于规定延拓类，不能由单个锥上的性质推出第二张壁。 | [绑定](research/cb3d-20261214/workspace/one-cone-recovery-of-the-incoming-hemisphere-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/one-cone-recovery-of-the-incoming-hemisphere-review-01/response-body.json) |
+| [R2338](research/cb3d-20261214/workspace/separated-outgoing-sources-on-the-opposite-cone.md) | 分离源在相反锥上的增长 | 两侧真分离时能检测另一侧的非零控制。连成一个材料之后，不能假设存在这样的分离平面。 | [绑定](research/cb3d-20261214/workspace/separated-outgoing-sources-on-the-opposite-cone-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/separated-outgoing-sources-on-the-opposite-cone-review-01/response-body.json) |
+| [R2341](research/cb3d-20261214/workspace/intrinsic-travel-of-the-plane-subtracted-gradient.md) | 平面波扣除后的内在距离界 | 单壁估计严格加强。相减后的必要条件却由任意非零壳层 Dirichlet 模态满足。 | [绑定](research/cb3d-20261214/workspace/intrinsic-travel-of-the-plane-subtracted-gradient-review-02/binding.json) · [审核原文](research/cb3d-20261214/workspace/intrinsic-travel-of-the-plane-subtracted-gradient-review-02/response-body.json) |
+| [R2344](research/cb3d-20261214/workspace/capacitary-gap-in-the-intrinsic-travel-test.md) | 容量、曲率与调和延拓 | 扣掉两项调和代价仍不能区别一般模态。原稿与增加相减反检验的第二稿各有独立回执。 | [绑定](research/cb3d-20261214/workspace/capacitary-gap-in-the-intrinsic-travel-test-review-02/binding.json) · [审核原文](research/cb3d-20261214/workspace/capacitary-gap-in-the-intrinsic-travel-test-review-02/response-body.json) |
+| [R2347](research/cb3d-20261214/workspace/angular-correction-for-the-null-plane-packet.md) | 特征平面能量的角向修正 | 两种有限部差一个含对数权的角向项。用相同球截断和同一复远场时修正抵消。 | [绑定](research/cb3d-20261214/workspace/angular-correction-for-the-null-plane-packet-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/angular-correction-for-the-null-plane-packet-review-01/response-body.json) |
+| [R2350](research/cb3d-20261214/workspace/one-sided-decay-at-two-heights-of-a-radiating-edge.md) | 两个高度的单侧衰减 | 无界边缘模型的频带缺失与远端单位波矛盾。紧双壁的局部平行极限不提供另一端。 | [绑定](research/cb3d-20261214/workspace/one-sided-decay-at-two-heights-of-a-radiating-edge-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/one-sided-decay-at-two-heights-of-a-radiating-edge-review-01/response-body.json) |
+| [R2353](research/cb3d-20261214/workspace/local-control-by-one-distant-thin-sound-soft-solid.md) | 一个远处连通薄体的局部控制 | 真实入射近似合成局部波并控制反馈。近似成本和外露控制壁仍在，不能换成无源精确双壁。 | [绑定](research/cb3d-20261214/workspace/local-control-by-one-distant-thin-sound-soft-solid-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/local-control-by-one-distant-thin-sound-soft-solid-review-01/response-body.json) |
+| [R2356](research/cb3d-20261214/workspace/exact-real-and-complex-contact-circles-on-one-connected-physical-wall.md) | 一个真物体上的精确接触圆 | 实纬圈、复接触圆及任意指定有限阶可以同时精确匹配，下一阶可分离。杆和反射面仍露在外面。 | [绑定](research/cb3d-20261214/workspace/exact-real-and-complex-contact-circles-on-one-connected-physical-wall-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/exact-real-and-complex-contact-circles-on-one-connected-physical-wall-review-01/response-body.json) |
+| [R2359](research/cb3d-20261214/workspace/ordinary-contact-projections-and-arbitrary-nested-real-ovals.md) | 多重接触与任意多个实卵形线 | Green 互易和普通出口的唯一性允许任意多层几何模型。没有给出物理双壁。 | [绑定](research/cb3d-20261214/workspace/ordinary-contact-projections-and-arbitrary-nested-real-ovals-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/ordinary-contact-projections-and-arbitrary-nested-real-ovals-review-01/response-body.json) |
+| [R2362](research/cb3d-20261214/workspace/contracting-contact-trees-in-physical-meridian-coordinates.md) | 收缩接触树的解析延拓 | 物理子午坐标也可作为未知量。需验证秩、解析对应、收缩及迹不延拓等条件。 | [绑定](research/cb3d-20261214/workspace/contracting-contact-trees-in-physical-meridian-coordinates-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/contracting-contact-trees-in-physical-meridian-coordinates-review-01/response-body.json) |
+| [R2365](research/cb3d-20261214/workspace/closed-zero-cycles-and-rotation-of-the-incident-drift.md) | 闭零周期与入射漂移旋转 | 排除虚部全局参数化且通量对所有局部解同号的方案。有折叠的投影和只对指定解同号的方案未定。 | [绑定](research/cb3d-20261214/workspace/closed-zero-cycles-and-rotation-of-the-incident-drift-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/closed-zero-cycles-and-rotation-of-the-incident-drift-review-01/response-body.json) |
+| [R2368](research/cb3d-20261214/workspace/uniqueness-at-a-smooth-natural-sphere-via-analytic-grazing.md) | 光滑自然球与解析相切 | 在 R1776 的自然球条件下去掉联合接触面积为零的假设。P388 说明一般极小球并不自动满足这些延拓条件。 | [绑定](research/cb3d-20261214/workspace/uniqueness-at-a-smooth-natural-sphere-via-analytic-grazing-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/uniqueness-at-a-smooth-natural-sphere-via-analytic-grazing-review-01/response-body.json) |
+| [R2371](research/cb3d-20261214/workspace/two-sign-transport-across-distinct-growth-sectors.md) | 双符号在不同增长区的传递 | 两张共同零图可在不同根层，两符号可在不同区域取得增长差。一般实双壁未被证明给出这类图。 | [绑定](research/cb3d-20261214/workspace/two-sign-transport-across-distinct-growth-sectors-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/two-sign-transport-across-distinct-growth-sectors-review-01/response-body.json) |
+| [R2374](research/cb3d-20261214/workspace/no-fixed-axial-line-limit-over-an-open-scaled-patch.md) | 固定轴向直线上的单图逃逸 | 允许多处源接触，无需预定收敛率。须有完整复扇区、固定缩放开片、共同连续根及恒定极限偏移。 | [绑定](research/cb3d-20261214/workspace/no-fixed-axial-line-limit-over-an-open-scaled-patch-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/no-fixed-axial-line-limit-over-an-open-scaled-patch-review-01/response-body.json) |
+| [R2377](research/cb3d-20261214/workspace/near-exponential-growth-does-not-restore-the-marked-radial-end.md) | 任意接近指数型仍失去联合延拓 | 光滑紧支源可满足精确光学恒等式、(M) 及所有单阶延拓。没有建立零点图或声软壁，只排除一项增长推断。 | [绑定](research/cb3d-20261214/workspace/near-exponential-growth-does-not-restore-the-marked-radial-end-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/near-exponential-growth-does-not-restore-the-marked-radial-end-review-01/response-body.json) |
+| [R2380](research/cb3d-20261214/workspace/a-real-line-integral-for-the-full-radial-continuation-and-its-axial-obstructions.md) | 真实直线积分与完整双层径向场 | 直线积分与双层径向场的联合延拓等价。逐参数有限覆盖零图给出每阶倾角导数的延拓。恢复联合延拓另需有限指数型控制。首稿漏证参数正则性，复审稿已补足。 | [绑定](research/cb3d-20261214/workspace/a-real-line-integral-for-the-full-radial-continuation-and-its-axial-obstructions-review-02/binding.json) · [审核原文](research/cb3d-20261214/workspace/a-real-line-integral-for-the-full-radial-continuation-and-its-axial-obstructions-review-02/response-body.json) |
+| [R2383](research/cb3d-20261214/workspace/characteristic-plane-traces-force-unbounded-angular-orders-at-a-moving-axial-end.md) | 固定复特征平面与移动图的无界方位阶 | 任一符号不能在固定平面上整片消失。共用移动零图若使所有平面迹在某个共同有限覆盖上单值，则其中出现的负整数阶无界。未排除本性奇点和无限分支。 | [绑定](research/cb3d-20261214/workspace/characteristic-plane-traces-force-unbounded-angular-orders-at-a-moving-axial-end-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/characteristic-plane-traces-force-unbounded-angular-orders-at-a-moving-axial-end-review-01/response-body.json) |
+| [R2386](research/cb3d-20261214/workspace/no-persistent-moving-zero-surface-of-bounded-transverse-square-at-a-clear-axis.md) | 移到固定物理高度后的系数消去 | 中心轴避开闭材料且平方根可连续选取时，不存在横向平方有界、覆盖轴向零参数邻域的共同全纯零图。不能假定一般零面具有该覆盖或增长界。 | [绑定](research/cb3d-20261214/workspace/no-persistent-moving-zero-surface-of-bounded-transverse-square-at-a-clear-axis-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/no-persistent-moving-zero-surface-of-bounded-transverse-square-at-a-clear-axis-review-01/response-body.json) |
+| [R2389](research/cb3d-20261214/workspace/endpoint-separation-for-arbitrary-finite-zero-surfaces-at-a-clear-axis.md) | 任意速率的有限多值轴向零面 | 中心轴避开闭材料且根可连续选取。每一重根仅用零值。单个物理符号的消失即迫使同一目标换根后仍消失，两符号不能共用这族零面。需要中心处横向纤维有限。 | [绑定](research/cb3d-20261214/workspace/endpoint-separation-for-arbitrary-finite-zero-surfaces-at-a-clear-axis-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/endpoint-separation-for-arbitrary-finite-zero-surfaces-at-a-clear-axis-review-01/response-body.json) |
+| [R2392](research/cb3d-20261214/workspace/endpoint-separation-on-shrinking-annuli-with-arbitrary-central-degeneration.md) | 收缩环域上的换根分离与中心退化 | 不同环域可有不同次数、不同的有限分支族。中心纤维允许含整盘。排除两物理符号在整列环域中同时消失。仍需中心轴避开闭材料、有根标记并有绕中心的整圈参数。 | [绑定](research/cb3d-20261214/workspace/endpoint-separation-on-shrinking-annuli-with-arbitrary-central-degeneration-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/endpoint-separation-on-shrinking-annuli-with-arbitrary-central-degeneration-review-01/response-body.json) |
+| [R2395](research/cb3d-20261214/workspace/a-triangle-test-for-unbounded-separation-of-sublinear-axial-zero-branches.md) | 三条高度零图的复三角形检验 | 同一物理符号同一标记。在有限覆盖零图的归一化高度趋零而实际高度无界时，首项幂次至少为 1/4。没有排除有界根、临界幂或全部次线性情形。 | [绑定](research/cb3d-20261214/workspace/a-triangle-test-for-unbounded-separation-of-sublinear-axial-zero-branches-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/a-triangle-test-for-unbounded-separation-of-sublinear-axial-zero-branches-review-01/response-body.json) |
+| [R2398](research/cb3d-20261214/workspace/sparse-radial-bands-for-common-surfaces-over-every-cleared-nonaxial-line.md) | 非轴向避障直线上的统一空窗 | 在任一紧参数片，所有直线的公共零面在 [R,2R] 的平方根径向坐标中合计只占 o(R) 个单位带。任意移动纤维的计数弱极限奇异且无原子。给出整片通用的切口和有限分支组。不能排除无穷稀疏组或推出双壁必有逃逸。 | [绑定](research/cb3d-20261214/workspace/sparse-radial-bands-for-common-surfaces-over-every-cleared-nonaxial-line-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/sparse-radial-bands-for-common-surfaces-over-every-cleared-nonaxial-line-review-01/response-body.json) |
+| [R2401](research/cb3d-20261214/workspace/a-single-center-rate-from-nonaxial-returns-around-an-axial-line.md) | 轴向避障线附近非轴回返的单中心增长率 | 无须预设单值图，两个校正场的对数模在同一子列上具有相反的单中心增长率，乘积在指定径向窗口中依测度趋于一。须有同一区域内的非极逃逸和清楚的轴向线。不能把增长率当作真实点源。 | [绑定](research/cb3d-20261214/workspace/a-single-center-rate-from-nonaxial-returns-around-an-axial-line-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/a-single-center-rate-from-nonaxial-returns-around-an-axial-line-review-01/response-body.json) |
+| [R2404](research/cb3d-20261214/workspace/simple-holomorphic-returns-on-the-punctured-tilt-cover-and-their-pole.md) | 穿孔倾角覆盖上的孤立简单回返图 | 在 R2401 的逃逸及避障假设下，逐个紧集可取到简单全纯回返图，每个固定大小的径向窗口最终只有该交点。中心化极限在零倾角有一阶极点，留数平方为 (a−P)/(2σ)。该结论不提供每张图各自在零点的延拓。 | [绑定](research/cb3d-20261214/workspace/simple-holomorphic-returns-on-the-punctured-tilt-cover-and-their-pole-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/simple-holomorphic-returns-on-the-punctured-tilt-cover-and-their-pole-review-01/response-body.json) |
+| [R2407](research/cb3d-20261214/workspace/how-all-high-returns-enter-the-axial-region-and-accumulate-with-multiplicity.md) | 所有高回返进入轴向区域后的重数和横向集中 | 在 R2401 的逃逸假设下，高处标签有相对间隔。每条充分远的径向纤维上，中心区的交点总重数趋于无穷，且至多对数增长。在选定尺度上，除有界个外，交点趋向同一个横向坐标。75-AGX 有不满足完整方程的仿例，75-AG3 给出它缺少的系数关系。 | [绑定](research/cb3d-20261214/workspace/how-all-high-returns-enter-the-axial-region-and-accumulate-with-multiplicity-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/how-all-high-returns-enter-the-axial-region-and-accumulate-with-multiplicity-review-01/response-body.json) |
+| [R2410](research/cb3d-20261214/workspace/a-characteristic-disk-test-and-the-two-physical-growth-rates-at-every-axial-scale.md) | 全尺度的特征圆盘与双符号增长率 | 在 R2407 的非极逃逸假设下，每个径向尺度序列都有单中心子列，包括相邻标签比无界的空档。非零极限标签给单图并精确到达 Z=0。中心可依子列而变，尚未由实双壁推出逃逸。 | [绑定](research/cb3d-20261214/workspace/a-characteristic-disk-test-and-the-two-physical-growth-rates-at-every-axial-scale-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/a-characteristic-disk-test-and-the-two-physical-growth-rates-at-every-axial-scale-review-01/response-body.json) |
+| [R2413](research/cb3d-20261214/workspace/a-fixed-measured-axis-for-all-scales-of-nonpolar-return.md) | 所有尺度共用一条实测轴 | R2410 的假设下，从整组根的 Laurent 一次系数得到可求和的平均斜率改变量，固定带符号斜率和实测轴。接上 75-RIG1–3 证明全偏移平面的增长率及 R2324 的完整角阶估计 M。未设轴向有限分歧图。 | [绑定](research/cb3d-20261214/workspace/a-fixed-measured-axis-for-all-scales-of-nonpolar-return-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/a-fixed-measured-axis-for-all-scales-of-nonpolar-return-review-01/response-body.json) |
+| [R2416](research/cb3d-20261214/workspace/transverse-radius-and-unbounded-height-gaps-for-an-escaping-common-divisor.md) | 实测横向半径和回返高度的无界比值 | 在 R2413 假设下，近最高权系数给出的半径必须覆盖偏移盘到轴心的距离，74-BOR2 的 (515.1) 必须失效。按绝对值排序的标签相邻比值无界。仍需判定哪些实壁会产生这样的逃逸。 | [绑定](research/cb3d-20261214/workspace/transverse-radius-and-unbounded-height-gaps-for-an-escaping-common-divisor-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/transverse-radius-and-unbounded-height-gaps-for-an-escaping-common-divisor-review-01/response-body.json) |
+| [R2419](research/cb3d-20261214/workspace/no-nonpolar-escape-in-any-clear-axial-chart.md) | 排除避开实壁的轴向图中所有非零倾角逃逸 | 整片含轴向的偏移和倾角乘积避开实壁，且距离可连续选支时，共同零因子在非零倾角的每个紧集上有界。用同一实测半径的严格正性与消失相矛盾。未含仅向零倾角的逃逸、孤立零点或不经过轴向的分支。 | [绑定](research/cb3d-20261214/workspace/no-nonpolar-escape-in-any-clear-axial-chart-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/no-nonpolar-escape-in-any-clear-axial-chart-review-01/response-body.json) |
+| [R2422](research/cb3d-20261214/workspace/finite-axial-graphs-require-full-opposite-rate-on-the-same-marking.md) | 有限轴向图在同一选支上须有反向增长 | 非零首项时，至少一套标记层须出现两个相反的最大增长率。每个偏移处的根号凸包都须包含两个端点。零首项和实壁到共同零图的桥梁仍待解决。 | [绑定](research/cb3d-20261214/workspace/finite-axial-graphs-require-full-opposite-rate-on-the-same-marking-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/finite-axial-graphs-require-full-opposite-rate-on-the-same-marking-review-01/response-body.json) |
+| [R2425](research/cb3d-20261214/workspace/sharp-two-marking-estimates-through-occupied-offsets-at-every-power-small-tilt.md) | 穿过材料投影的双选支估计 | 在非零首项的共同轴向图假设下，任意固定幂次收缩的倾角上有保持两选支之和的全纯近似，带任意高指数精度与尖锐增长上界。固定开集上的精确延拓和真实双壁仍未得到。 | [绑定](research/cb3d-20261214/workspace/sharp-two-marking-estimates-through-occupied-offsets-at-every-power-small-tilt-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/sharp-two-marking-estimates-through-occupied-offsets-at-every-power-small-tilt-review-01/response-body.json) |
+| [R2428](research/cb3d-20261214/workspace/green-transfer-of-common-graph-constraints-through-occupied-offsets.md) | 格林势传递同一选支的两相约束 | R2422 与 R2425 的对接取 b=a。对数偏移的例外集有容量上界，近似的一相总场可精确为零、另一相指数小。反射扇区里一个固定符号的修正自身有零点超代数贴近初始真实零图。未得到新偏移上的真实零图。附录 II 末段交叉编号 (1) 有误，所需 L_* 为零见 (S)。 | [绑定](research/cb3d-20261214/workspace/green-transfer-of-common-graph-constraints-through-occupied-offsets-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/green-transfer-of-common-graph-constraints-through-occupied-offsets-review-01/response-body.json) |
+| [R2431](research/cb3d-20261214/workspace/an-exponential-trace-obstruction-to-meromorphic-continuation-of-a-finite-axial-graph.md) | 非零轴向零图不能亚纯延拓到倒数偏移原点 | R2425 的图改写为 x=1/b，w=ikt/g，Y=u/g。在 w 的负分次幂等于零处沿固定路径作联合解析延拓，即使 x 再取固定有限次根，也不能与联合原点处的亚纯函数芽相合。允许移动极点和不定点。未强迫任意匹配产生此图或其延拓。 | [绑定](research/cb3d-20261214/workspace/an-exponential-trace-obstruction-to-meromorphic-continuation-of-a-finite-axial-graph-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/an-exponential-trace-obstruction-to-meromorphic-continuation-of-a-finite-axial-graph-review-01/response-body.json) |
+| [R2434](research/cb3d-20261214/workspace/a-far-field-lower-bound-for-separation-of-unlocated-first-jets-at-zero.md) | 近零一阶数据分布的远场分离下界 | 对总场除以入射波，在近零值处只记数值及梯度。两物体若不互为平移，分布差的总变差下极限至少为两份远场压力之和。匹配时只需有界非零分支，允许隐藏流体。未证明远场决定该分布。 | [绑定](research/cb3d-20261214/workspace/a-far-field-lower-bound-for-separation-of-unlocated-first-jets-at-zero-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/a-far-field-lower-bound-for-separation-of-unlocated-first-jets-at-zero-review-01/response-body.json) |
+| [R2437](research/cb3d-20261214/workspace/joint-meridian-exits-on-a-true-hard-wall-force-analytic-arcs.md) | 真实内壁上的双端复子午接触 | 轴向入射且旋转体与轴相交。一次双端零值接触区间迫使两个真实壁面参数在同一稠密开集解析。无需收缩或简单根。自然延拓边缘若没有真实 Dirichlet 条件，不能套用。 | [绑定](research/cb3d-20261214/workspace/joint-meridian-exits-on-a-true-hard-wall-force-analytic-arcs-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/joint-meridian-exits-on-a-true-hard-wall-force-analytic-arcs-review-01/response-body.json) |
+| [R2440](research/cb3d-20261214/workspace/rigidity-of-marked-meridian-contact-paths-on-smooth-edges.md) | 光滑边缘有普通出口的双端接触路径 | 两端各有一个普通出口时，双端偏导和普通出口的偏导在共同稠密开集线性无关。恒等回路迫使两列的传递乘积为单位矩阵。各端满秩的不动点返回导数为一。无需物理坐标解析对应，不能删去普通出口或固定点的秩条件。 | [绑定](research/cb3d-20261214/workspace/rigidity-of-marked-meridian-contact-paths-on-smooth-edges-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/rigidity-of-marked-meridian-contact-paths-on-smooth-edges-review-01/response-body.json) |
+| [R2443](research/cb3d-20261214/workspace/no-joint-meridian-edge-with-analytically-related-ordinary-exits.md) | 排除普通出口解析相连的两端接触 | 在光滑自然子午核上，若两个边缘点之间有共同零点，且各有一个内端普通零点，则两内端不能由解析映射相连。特别排除恰有两个相邻边缘顶点、其余为正则内点的闭链。三个及以上相邻边缘顶点仍待处理。 | [绑定](research/cb3d-20261214/workspace/no-joint-meridian-edge-with-analytically-related-ordinary-exits-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/no-joint-meridian-edge-with-analytically-related-ordinary-exits-review-01/response-body.json) |
+| [R2446](research/cb3d-20261214/workspace/exceptional-rotations-and-centers-for-zero-contours-with-plane-drift.md) | 旋转角与横向中心的可数限制 | 对保留真实平面漂移且在所有局部解上通量同号的积分曲面，允许实部和虚部投影折叠。边界落在指定波的全纯延拓零集时，旋转角与横向中心至多有可数对，固定有限紧图册时只有有限对。未排除只对实际解同号的通量。 | [绑定](research/cb3d-20261214/workspace/exceptional-rotations-and-centers-for-zero-contours-with-plane-drift-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/exceptional-rotations-and-centers-for-zero-contours-with-plane-drift-review-01/response-body.json) |
+| [R2449](research/cb3d-20261214/workspace/overshoot-at-the-first-fractional-displacement-of-a-finite-axial-graph.md) | 轴向零图的首个分数幂偏移与超出该尺度的增长 | 单一物理符号在同一选支上的所有覆盖根若都消失，在任意扇区和任意慢扩大的偏移带中，校正后的对数增长必超过该偏移指数的量级。R2425 的较宽上界仍容许这种增长，尚未由物理双壁推出图的存在。 | [绑定](research/cb3d-20261214/workspace/overshoot-at-the-first-fractional-displacement-of-a-finite-axial-graph-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/overshoot-at-the-first-fractional-displacement-of-a-finite-axial-graph-review-01/response-body.json) |
+| [R2452](research/cb3d-20261214/workspace/propagation-of-logarithmic-growth-on-a-collapsing-characteristic-graph.md) | 特征面上增长沿横向变量传播 | 只假定有限圆盘上的对数上界和缩到中心的全纯零图。圆心的上极限沿固定 z 的连通 l 切片为常数，退化尺度时各子盘最大值也如此。还未从真实双壁推出这些条件。 | [绑定](research/cb3d-20261214/workspace/propagation-of-logarithmic-growth-on-a-collapsing-characteristic-graph-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/propagation-of-logarithmic-growth-on-a-collapsing-characteristic-graph-review-01/response-body.json) |
+| [R2455](research/cb3d-20261214/workspace/sign-balance-of-lifted-translation-energies-at-every-distant-focus.md) | 远中心下平移能量差的正负等分 | 对按 s 缩放的任意固定有界正测度频率窗，s=o(中心距离的平方根) 时，严格正负的体积占比各趋一半。严格嵌套下未滤波总能量增加，平移滤波后两种符号都能实现。所需谱仍含有实际壁面压力。 | [绑定](research/cb3d-20261214/workspace/sign-balance-of-lifted-translation-energies-at-every-distant-focus-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/sign-balance-of-lifted-translation-energies-at-every-distant-focus-review-01/response-body.json) |
+| [R2458](research/cb3d-20261214/workspace/arbitrarily-short-translations-reverse-both-lifted-energy-orders.md) | 任意小的平移也能双向颠倒能量顺序 | 真实壁上的跳跃、角像折叠及余法向确定实脚。两张不交非球壁可取同一远锥内几乎处处中心，任意小平移球里两种能量比均无上界。无需相同远场。 | [绑定](research/cb3d-20261214/workspace/arbitrarily-short-translations-reverse-both-lifted-energy-orders-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/arbitrarily-short-translations-reverse-both-lifted-energy-orders-review-01/response-body.json) |
+| [R2461](research/cb3d-20261214/workspace/recognizing-one-pure-plane-by-repeated-intensity-extrema-at-infinity.md) | 从远处强度在平行线段上的极值辨认指定入射 | 无需预设候选场的入射和辐射类型。允许连续有界位移和强度 o(1/r) 误差。结论至常相位和共轭，不能替代壳层向整个外域的延拓。 | [绑定](research/cb3d-20261214/workspace/recognizing-one-pure-plane-by-repeated-intensity-extrema-at-infinity-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/recognizing-one-pure-plane-by-repeated-intensity-extrema-at-infinity-review-01/response-body.json) |
+| [R2464](research/cb3d-20261214/workspace/rigidity-of-bilipschitz-transport-of-one-physical-end.md) | 无界端的双 Lipschitz 变换 | 整个远端满足复值误差 o(1) 及强度误差 o(1/r) 时，换坐标不能混合两种辐射符号。固定双壁匹配解的此类连续路径仅可改变共同常相位，精确复合时场恒定。不排除孤立匹配。 | [绑定](research/cb3d-20261214/workspace/rigidity-of-bilipschitz-transport-of-one-physical-end-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/rigidity-of-bilipschitz-transport-of-one-physical-end-review-01/response-body.json) |
+| [R2467](research/cb3d-20261214/workspace/uniform-exterior-bounds-and-pressure-zeros-for-bodies-of-revolution.md) | 旋转体的一致外场界与全壁压力零点 | 固定包围球，任意方向的单位平面入射，对所有旋转体同时控制远场和稍大球外场，同列对手也统一有界。轴向入射时每一实相位的法向导数在完整母线上的零点数有统一上界。子午面平面分离承重，不控制近闭腔增益。 | [绑定](research/cb3d-20261214/workspace/uniform-exterior-bounds-and-pressure-zeros-for-bodies-of-revolution-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/uniform-exterior-bounds-and-pressure-zeros-for-bodies-of-revolution-review-01/response-body.json) |
+| [R2470](research/cb3d-20261214/workspace/an-interior-zero-barrier-cannot-collapse-onto-a-regular-axial-interval.md) | 排除轴向坍缩零壁屏障 | 轴对称且轴向入射，允许严格嵌套或暴露横截。若收缩圆柱外侧满足指定通量界，内侧不能有贯穿固定区间的屏障。跨轴光滑非零极限足够。内部增益无需设界。附录式 (A3) 前的 o(A1) 应读为 o(1)，见接续记录勘误。 | [绑定](research/cb3d-20261214/workspace/an-interior-zero-barrier-cannot-collapse-onto-a-regular-axial-interval-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/an-interior-zero-barrier-cannot-collapse-onto-a-regular-axial-interval-review-01/response-body.json) |
+| [R2473](research/cb3d-20261214/workspace/a-local-array-of-ports-prevents-even-a-moving-second-zero-patch.md) | 局部孔组排除任意移动的第二张复零片 | R849 的内板障碍推进到实际可移动的零壁。在真实解析参考体压力相位变化处，内板迹弱收敛，局部网格间隔 h、孔组直径及变差 O(h²)，中心组净质量至少 ch²，其他组合计相位满足加权 Dini 条件。取一行消去中心项来继续公共复零点，另一行在偏移 h^(3/2) 处单项压倒其余。没有推出任意几何具备这样的局部迹。 | [绑定](research/cb3d-20261214/workspace/a-local-array-of-ports-prevents-even-a-moving-second-zero-patch-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/a-local-array-of-ports-prevents-even-a-moving-second-zero-patch-review-01/response-body.json) |
+| [R2476](research/cb3d-20261214/workspace/exact-identification-against-all-solids-at-a-dense-two-mode-resonance.md) | R848 双模共振体可选成对所有合法竞争者均唯一 | 精确二重本征值 k²、整个法向导数逼近、两相增益发散与严格单列可识别并存。局部孔组阻碍经极限公共因子传播到整球，竞争体只能在球内留正间隔，第二本征值严格单调性与完整内板解析性分两向排除。含一般零片极限引理及实际采样、平滑、激励全链。限制落在参考序列，竞争体允许任意拓扑和隐藏共同流体。 | [绑定](research/cb3d-20261214/workspace/exact-identification-against-all-solids-at-a-dense-two-mode-resonance-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/exact-identification-against-all-solids-at-a-dense-two-mode-resonance-review-01/response-body.json) |
+| [R2479](research/cb3d-20261214/workspace/no-local-kelvin-contact-at-positive-frequency.md) | 正频率反演图上的孤立移动奇点可去 | 排除整个球环上逐变量满足 Helmholtz 方程的局部反演 Green 核。允许非对称核及任意阶奇性。不排除额外射线奇性，也不排除真实双壁。 | [绑定](research/cb3d-20261214/workspace/no-local-kelvin-contact-at-positive-frequency-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/no-local-kelvin-contact-at-positive-frequency-review-01/response-body.json) |
+| [R2482](research/cb3d-20261214/workspace/opposite-circulations-on-one-asymmetric-analytic-double-wall.md) | 同一非对称解析双壁上的相反转动量 | 精确二重本征空间内的共轭模态在两壁上有相同的压力模长及反射流，复场值平面转动量严格异号。其整域层势空间不含任何实方向纯平面波。只排除先验符号论证。 | [绑定](research/cb3d-20261214/workspace/opposite-circulations-on-one-asymmetric-analytic-double-wall-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/opposite-circulations-on-one-asymmetric-analytic-double-wall-review-01/response-body.json) |
+| [R2485](research/cb3d-20261214/workspace/logarithmic-control-of-parallel-escapes-on-the-true-silhouette.md) | 横向投影轮廓上的平行逃逸对数控制 | 填补 P333 在入射赤道上的一个缺口。对唯一支撑且正曲率的横向法向，可能逃逸的坏集相对闭且长度零。无压力非零假设，含 P256–260 全证明。尚未给出实际零壁的存在性结论。 | [绑定](research/cb3d-20261214/workspace/logarithmic-control-of-parallel-escapes-on-the-true-silhouette-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/logarithmic-control-of-parallel-escapes-on-the-true-silhouette-review-01/response-body.json) |
+| [R2488](research/cb3d-20261214/workspace/short-real-continuation-on-both-sides-of-an-exact-shell-doublet.md) | 保持精确二重谱时的实延拓障碍 | 固定内壁，任意给定二重壳层都能用任意小的实解析外壁扰动保留整个二重谱，同时让 R1240 入射空间与所有非零整入射分离。构造中延拓障碍覆盖每一个外壁点。距离尺度须预先指定，不能直接用于未扰动的原壁。 | [绑定](research/cb3d-20261214/workspace/short-real-continuation-on-both-sides-of-an-exact-shell-doublet-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/short-real-continuation-on-both-sides-of-an-exact-shell-doublet-review-01/response-body.json) |
+| [R2491](research/cb3d-20261214/workspace/nonlinear-axial-rigidity-and-exclusion-of-tilted-atoms-at-the-double-wall.md) | 非线性双壁孤立与任意小斜角的排除 | C095 同心双球的指定参数段附近，每个固定整入射至多有一对近邻精确匹配，壁面差由入射的有限阶范数控制。任意近邻轴对称整背景加小的非零平面波若精确匹配，方向必为轴向，双壁亦必轴对称。倾角可任意快趋零，位移无比例限制。用全方向母线延拓、正交换子和 24 组区间证书补上 69-AR1–9 的有限阶缺口。背景仍在，不排除远离此构型的纯波匹配。 | [绑定](research/cb3d-20261214/workspace/nonlinear-axial-rigidity-and-exclusion-of-tilted-atoms-at-the-double-wall-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/nonlinear-axial-rigidity-and-exclusion-of-tilted-atoms-at-the-double-wall-review-01/response-body.json) |
+| [R2494](research/cb3d-20261214/workspace/control-of-inner-traces-by-a-moving-zero-patch-without-a-sampling-scale.md) | 移动零片控制无固定采样尺度的内侧振幅 | 内平行面的迹弱收敛，且每个 h × h² 小盒中的质量为 O(h^(2+γ))。若一组实虚部组合有高阶控制，满足全方向判据时，任意小的移动零片都会强制内侧迹局部一致收敛，连一个趋近的内侧零点都被排除。包括任意尺度的实振幅调制，不要求按格点采样。条件尚未从任意实际双壁推出。 | [绑定](research/cb3d-20261214/workspace/control-of-inner-traces-by-a-moving-zero-patch-without-a-sampling-scale-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/control-of-inner-traces-by-a-moving-zero-patch-without-a-sampling-scale-review-01/response-body.json) |
+| [R2497](research/cb3d-20261214/workspace/logarithmic-compactness-from-exact-zero-patches-in-the-presence-of-concentration.md) | 允许平方积分集中的内侧迹紧性 | 只需内侧一组实虚部组合有对数权重，外部零片即迫使内侧迹在局部强收敛于参考场，指数小于 2。可排除面积不消失的接触。孤立接触和任意相位尚未覆盖。 | [绑定](research/cb3d-20261214/workspace/logarithmic-compactness-from-exact-zero-patches-in-the-presence-of-concentration-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/logarithmic-compactness-from-exact-zero-patches-in-the-presence-of-concentration-review-01/response-body.json) |
+| [R2500](research/cb3d-20261214/workspace/mean-displacement-and-offset-rigidity-at-a-sparse-radial-return.md) | 稀疏远端根的平均位移与偏移方向的增长率 | 对任意次数的有限回返族，增长率若在一个偏移圆盘上变化，就固定同一序列上的平均虚位移极限。两侧均无局部恒定段时控制所有同尺度同时零点。未证明一般双壁必须产生回返。 | [绑定](research/cb3d-20261214/workspace/mean-displacement-and-offset-rigidity-at-a-sparse-radial-return-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/mean-displacement-and-offset-rigidity-at-a-sparse-radial-return-review-01/response-body.json) |
+| [R2503](research/cb3d-20261214/workspace/boundary-profiles-from-a-return-band-over-a-measurable-set.md) | 正测度回返集与边缘极限 | 在光滑且 Levi 形式非零的延拓边缘，固定有限高带内每条近边直线只需有一个有界值。可只覆盖正测度紧集的非等方接近区域。无需预设场的增长界。不能从 75-EC2 的到达子列直接推出这个条件。 | [绑定](research/cb3d-20261214/workspace/boundary-profiles-from-a-return-band-over-a-measurable-set-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/boundary-profiles-from-a-return-band-over-a-measurable-set-review-01/response-body.json) |
+| [R2506](research/cb3d-20261214/workspace/the-sharp-radial-window-of-the-geometric-isometry-and-the-missing-incident-wave.md) | 从真实切开算子的幂恢复最小附加入射量 | T=(log n)/(π√(m²+k²)) 上分别恢复两种辐射振幅。普通平方范数还有等量能量移到无穷高频。齐次投影扣除多重共振的自由度。严格嵌套检验内侧，横截在每个非空侧各检验纯波。仍需决定最小量能否为零。 | [绑定](research/cb3d-20261214/workspace/the-sharp-radial-window-of-the-geometric-isometry-and-the-missing-incident-wave-review-01/binding.json) · [审核原文](research/cb3d-20261214/workspace/the-sharp-radial-window-of-the-geometric-isometry-and-the-missing-incident-wave-review-01/response-body.json) |
+
+
+
+[距离稿第一版](research/cb3d-20261214/workspace/intrinsic-travel-of-the-plane-subtracted-gradient-v1.md)的[退稿记录](research/cb3d-20261214/workspace/intrinsic-travel-of-the-plane-subtracted-gradient-review-01/response-body.json)保留。第一版未交代完整复远场经 Rellich 推至非零壳层模态的步骤。R2341 已补齐。R2344 增订前的[第一版](research/cb3d-20261214/workspace/capacitary-gap-in-the-intrinsic-travel-test-v1.md)也有[单独回执](research/cb3d-20261214/workspace/capacitary-gap-in-the-intrinsic-travel-test-review-01/binding.json)。[壳层相减短稿](research/cb3d-20261214/workspace/shell-harmonic-subtraction-16.md)和[轴对称数值筛查](research/cb3d-20261214/workspace/axial-screen-status-16.md)另存。48 个数值终点均未给出合法精确反例，重拟合后的误差不能当成理论下界。
+
+<a id="memory"></a>
+## 如何查作者原文与失败机制
+
+下面各项属于原生作者记录，除上表有对应原稿和回执的具体结论外，须分别查明核验状态。@ 后是原始 JSONL 的一基行号。分支、文件、行号共同定位一条记录。特别注意 75-T1 两次出现，75-wall 在第 2992 行讨论平移负指标，75-phase 在第 3012 行讨论临界相位提升。75-ZG1 首式另见 75-ZG1a。模型反例只检验相应推理。
+
+- **实域压力和双壁传递**　75-wall、75-stress、75-cut、75-normal 检查纯波端点形状核、所有中心的应力、阈值态和双向传递。壳层有真正二重态也能使单项估计成立。要留意 75-NX 系列的放大和 75-JX 的混合项。75-charge 中 75-TH1、TH2 说明 R2356 的杆会暴露，沿轴线的局部符号可排除所述近邻候选。
+- **入射分量与相位**　75-ray、75-phase、75-coupling、75-angular、75-phase-fit、75-weight 追踪斜通量的周期、连续移频、角向原函数、临界相位提升与带复权的路径。不能把出射条件换为共轭条件，也不能把复振荡平均换成正平均。相关反检验见 75-F7、F8、F11–F13。
+- **共同复零面的接触**　75-hull、75-analytic、75-tie 讨论有限方向覆盖与压力秩，75-transport 的 OC3 配合 OC4 阅读。R2359 解释为何只数普通接触不够。R2362、2368 的解析性结论各要独立检查接触树和自然球的适用条件。
+- **逃逸和边缘**　先读 P256–257、P503–508。75-UE 和 RI 的增长条件不能在每个真实源片直接使用。75-end 的 EA1–3 给任意开片内任意高截断以上的有限到达，参数可以随截断改变。EB1–3 使用连续径向剖面。EC1–4 在光滑、Levi 非零等条件下用局部一致有界性替代连续性。继续越过材料后不保证这些界。75-EDX 是单张图反演的方程层面障碍。R2312、2317、2324、2327 和 R2374 分别处理不同的极向逃逸情形。查重细节见[接续笔记](research/cb3d-20261214/workspace/resume-exact-20261213.md)。
+
+| 原生分支 | [证明及推导](research/cb3d-20261214/native/memory/proof_steps.jsonl) | [反检验](research/cb3d-20261214/native/memory/counterexamples.jsonl) | [失败记录](research/cb3d-20261214/native/memory/failed_paths.jsonl) |
+|---|---|---|---|
+| 75-wall | 75-T1@2992、75-C1@2993、75-N1@2994 | 75-NX1@412、75-NX2@413、75-NX2i@414、75-NX3@415 | 75-TF1@755、75-NF@756、75-XF1@757、75-CF@758、75-XF@759、75-F1@760 |
+| 75-cone | 75-cone-H1@2995、75-cone-H2@2996 | — | 75-cone-F1@762 |
+| 75-ray | 75-Y1@2997、75-Y2@2998、75-H1@2999 | — | 75-YF@761、75-HF@763、75-F2@764 |
+| 75-stress | 75-M1@3000、75-L1@3001 | 75-MX@416、75-LX@417 | 75-MF@765、75-LF@766、75-F3@767 |
+| 75-cut | 75-I1@3002、75-R1@3003 | 75-IX@418 | 75-IF@768、75-RF@769、75-F4@770 |
+| 75-travel | 75-travel-I1@3004、75-travel-I2@3005、75-travel-I3@3007 | — | — |
+| 75-hull | 75-D1@3006 | 75-DX@419、75-QX@420 | 75-DF@771、75-QF@772、75-F5@773 |
+| 75-normal | 75-O1@3008、75-O2@3009、75-J1@3010 | 75-JX@421 | 75-OF@774、75-JF@775、75-F6@776 |
+| 75-edge | 75-edge-H1@3011 | — | — |
+| 75-phase | 75-T1@3012、75-G1@3013、75-G2@3014 | — | 75-TF@777、75-GF0@778、75-GF@779、75-F7@780 |
+| 75-coupling | 75-V1@3015、75-DG1@3016 | 75-UX@422 | 75-UF@781、75-VF@782、75-DGF@783、75-F8@784 |
+| 75-analytic | 75-RG1@3017、75-reflector-J1@3018、75-ZG1@3019、75-ZG1a@3020、75-reflector-J2@3021 | 75-RGX@423 | 75-RGF@785、75-ZGF@786、75-F9@787 |
+| 75-charge | 75-SQ1@3022、75-SQ2@3023、75-TH1@3024、75-TH2@3025 | — | 75-SQF@788、75-THF@789、75-F10@790 |
+| 75-angular | 75-AM1@3026、75-AM2@3027、75-PM1@3028 | 75-AMX@424、75-PMX@425 | 75-AMF@791、75-PMF@792、75-F11@793 |
+| 75-phase-fit | 75-PS1@3029、75-KF1@3030、75-KF2@3031 | 75-PSX@426、75-KFX@427 | 75-PSF@794、75-KFF@795、75-F12@796 |
+| 75-weight | 75-BM1@3032、75-WC1@3033、75-WC2@3034 | 75-BMX@428 | 75-BMF@797、75-WCF@798、75-F13@799 |
+| 75-tie | 75-tie-J1@3035、75-tie-J2@3036 | — | — |
+| 75-transport | 75-OC1@3037、75-OC2@3038、75-OC3@3039、75-OC4@3040、75-OC5@3041、75-OC6@3042、75-OC7@3043、75-OC8@3044、75-OC9@3046、75-OC10@3047、75-OC11@3048 | 75-OCX@429、75-OCX2@430 | 75-CRF@800、75-OCF@801、75-F14@802 |
+| 75-cycle | 75-cycle-J1@3045 | — | — |
+| 75-escape | 75-UE1@3049、75-UE2@3050、75-UE3@3051、75-UE4@3052、75-UE5@3053、75-RI1@3054、75-sphere-J1@3055、75-RI2@3056、75-RI3@3057、75-RI4@3058、75-TW1@3059 | — | 75-UEF@803、75-RIF@804 |
+| 75-end | 75-EA1@3060、75-EA2@3061、75-EA3@3062、75-EB1@3063、75-EB2@3064、75-EB3@3065、75-AXG1@3066、75-EC1@3067、75-EC2@3068、75-EC3@3069、75-EC4@3070 | 75-EDX@431 | 75-EDF@805、75-F16@806 |
+| 75-run | 75-ON1@3071、75-ON2@3072、75-ON3@3073、75-ON4@3074、75-H21@3075、75-H22@3076、75-H23@3077、75-VO1@3078、75-VO2@3079、75-VO3@3080、75-VO4@3081、75-VO5@3082、75-SP1@3083、75-SP2@3084、75-SP3@3085、75-PK1@3087、75-PK2@3088、75-PK3@3089、75-PK4@3091 | — | 75-H2F@808、75-ONF@809、75-VOF@810、75-SPF@811、75-PKF@812、75-F18@813 |
+| 75-line | 75-line-G1@3086、75-line-J1@3090、75-line-X1@3108、75-line-X2@3113、75-line-X3@3120、75-line-X4@3121、75-line-X5@3123、75-line-X6@3133、75-line-X7@3137、75-line-X8@3139、75-line-X9@3147、75-line-X10@3162、75-line-X11@3165、75-line-X12@3170、75-line-X13@3177、75-line-Q14@3179、75-line-X14@3181、75-line-Q15@3187、75-line-X15@3188、75-line-Q16@3195、75-line-Q17@3201、75-line-X16@3202、75-line-X17@3205 | — | — |
+| 75-rim | 75-WG1@3092、75-JC1@3093、75-JC2@3094 | 75-WG2@432 | 75-JCF@814、75-CBF@815、75-F19@816 |
+| 75-guide | 75-GR1@3095、75-GR2@3096、75-GS1@3097 | — | 75-GRF@817、75-GSF@818、75-GPF@819、75-F20@820 |
+| 75-analytic-free | 75-AT1@3098、75-AK1@3099、75-AK2@3100、75-AL1@3101、75-AL2@3102、75-AL3@3103、75-AL4@3104、75-AL5@3105、75-D516@3106、75-D517@3107 | — | 75-F21@821 |
+| 75-power-field | 75-PW1@3109、75-PD1@3110、75-PO1@3111、75-PO2@3112 | — | 75-POF@822、75-PWF@823、75-PDF@824、75-F22@825 |
+| 75-axial-split | 75-AXS1@3114、75-AXS2@3115、75-AXS3@3116、75-AXS4@3117、75-AXM1@3118、75-AXM2@3119 | — | 75-AXUF@826、75-F23@827 |
+| 75-whole-ports | 75-WS1@3122、75-WS2@3124、75-WR1@3125 | 75-WSX@433 | 75-WSF@829、75-WRF@830、75-F24@831 |
+| 75-reflect | 75-RFO1@3126、75-RFO2@3127、75-RFO3@3128、75-RFC1@3129 | 75-RFCX1@434 | 75-RFCF@832、75-RFOF@833、75-F25@834 |
+| 75-heat | 75-HQ1@3130、75-HQ2@3131、75-HQ3@3132 | 75-HTX1@435 | 75-HTF@835、75-HQF@836、75-F26@837、75-Pressure-Recheck@838 |
+| 75-hardy | 75-HE1@3134、75-HE2@3135、75-HBXr@3136 | 75-HBX@436 | 75-HEF@839、75-HBF@840、75-F27@841 |
+| 75-plateau | 75-TR1@3138、75-TR2@3140、75-TR3@3141、75-TR4@3142、75-TR5@3143、75-AG1@3144、75-AG2@3145、75-AG3@3146 | 75-PLX@437、75-AGX@438 | 75-PLF@842、75-TRF@843、75-AGF@844、75-F28@845 |
+| 75-transverse | 75-BE1@3148、75-HO1@3149 | — | 75-HOF@846、75-BEF@847、75-F29@848 |
+| 75-critical | 75-ADJ1@3150、75-ADJ2@3151、75-CT1@3152、75-ADJ3@3153、75-ADJ4@3154、75-RIG1@3155、75-RIG2@3156、75-RIG3@3157、75-LOW1@3158、75-LOW2@3159、75-LOW3@3160、75-LOW4@3161、75-PAR1@3163 | 75-PARX@439、75-LOGX@440 | 75-ADJF@849、75-CTF@850、75-RIglobF@851、75-LOWF@852、75-LOGF@853、75-PARF@854、75-F30@855 |
+| 75-interaction | 75-WIG1@3164、75-WIG2@3166、75-IP1@3167 | — | 75-F31@856 |
+| 75-Laurent | 75-LC1@3168、75-ZM1@3169、75-ZM2@3171、75-ZM3@3172、75-ZM4@3173、75-ZM5@3174、75-DR520@3175 | — | 75-LCF@857、75-JPF@858、75-ZMF@859、75-F32@860 |
+| 75-finitewall | 75-FTC1@3176、75-RCM1@3178 | — | 75-FTCF@861、75-RCMF@862、75-F33@863 |
+| 75-marked | 75-MD1@3180、75-MZ1@3182 | — | 75-MZF@864、75-MDF@865、75-F34@866 |
+| 75-leaf | 75-LT1@3183、75-LT1c@3184、75-LT2@3185、75-LT3@3186 | — | 75-LTF@867、75-F35@868 |
+| 75-transfer | 75-GP1@3189、75-GP1s@3190、75-GP2@3191、75-GP3@3192、75-GP4@3193、75-DR521@3194、75-EG1@3196、75-EG2@3197、75-EG3@3198、75-EG4@3199、75-DR522@3200、75-GP4c@3203 | 75-EG5@441 | 75-EG0@869、75-EG6@870、75-F36@871 |
+| 75-realpair | 75-MP1@3204、75-QR1@3206、75-QR2@3207、75-HTR1@3208、75-HTR3@3209、75-HTR4@3210、75-real-X18@3211、75-joint-X19@3217、75-joint-X20@3228、75-joint-X21@3231、75-cycle-J2@3241、75-line-X23@3250、75-line-X24@3253 | 75-QR3@442、75-HTR2@443、75-HTR5@444 | 75-MPF@872、75-QRF@873、75-HTRF@874、75-F37@875 |
+| 75-current | 75-JC1@3212、75-JC2@3213、75-JC3@3214、75-KS1@3215、75-KS2@3216、75-KS3@3218、75-KS4@3219、75-KS5@3220、75-KS6@3221、75-KS3c@3222、75-DR523@3223 | — | 75-JCF@876、75-KSF@877、75-F38@878 |
+| 75-link | 75-CL1@3224、75-CL2@3225、75-CL3@3226、75-CL4@3227、75-DR524@3229、75-DR525@3230、75-PSL1@3232、75-PSL2@3233、75-PSL3@3234 | — | 75-CLF@879、75-PSLF@880、75-F39@881 |
+| 75-point | 75-EXP1@3235、75-EXP2@3236、75-EXP3@3237、75-EXP4@3238、75-EXP5@3239、75-EXP6@3240、75-EXP7@3242、75-CAU1@3243、75-CAU2@3244、75-CAU3@3245、75-DR526@3246、75-DR527@3247 | — | 75-EXPF@882、75-CAUF@883、75-F40@884 |
+| 75-mobility | 75-GMOV1@3248、75-GMOV2@3249、75-GLAY1@3251、75-GLAY2@3252 | — | 75-GMOVF@885、75-GLAYF@886、75-F41@887 |
+| 75-focal | 75-FH1@3254、75-FH2@3255、75-FH3@3256、75-FH4@3257、75-FH5@3258、75-focus-FT1@3262、75-DR528@3263、75-focus-FT2@3276、75-focus-FT3@3283、75-focus-FT4@3289、75-focus-FT5@3294、75-focus-FT6@3299、75-focus-FT7@3306、75-focus-FT8@3307 | — | 75-FHF@888、75-XCLF@889、75-F42@890 |
+| 75-rapid | 75-RAP1@3259、75-RAP2@3260、75-RAP3@3261 | 75-RAPX@445 | 75-RAPF@891、75-F43@892 |
+| 75-filter | 75-FIL1@3264、75-FIL2@3265、75-FIL3@3266、75-FIL3b@3267、75-FIL4@3268、75-ACL1@3269、75-ACL2@3270 | — | 75-FILF@893、75-ACLF@894、75-F44@895 |
+| 75-sweep | 75-SCL1@3271、75-CAL1@3272 | — | 75-SCLF@896、75-CALF@897、75-F45@898 |
+| 75-join | 75-HRN1@3273、75-HRN2@3274、75-HRN3@3275、75-HRN4@3277、75-HRN5@3278、75-HRN6@3279、75-SEW1@3280、75-SEW2@3281、75-SEW3@3282 | — | 75-HRNF@899、75-SEWF@900、75-F46@901 |
+| 75-parwave | 75-PWM1@3284、75-PWM2@3285、75-PWM3@3286、75-PWM4@3287、75-PWM5@3288、75-PWM6@3290 | — | 75-PWMF@902、75-F47@903 |
+| 75-screen | 75-SCR1@3291、75-SCR2@3292、75-SCR3@3293 | — | 75-SCRF@904、75-F48@905 |
+| 75-portspin | 75-PSP1@3295、75-PSP2@3296、75-PSP3@3297、75-PSP4@3298、75-DR529-530@3302、75-DR531@3303 | 75-PSPX1@446 | 75-PSPF@906、75-F49@907 |
+| 75-poleact | 75-PACT1@3300、75-PACT2@3301 | 75-PACTX1@447 | 75-PACTF@908、75-F50@909 |
+| 75-hitorder | 75-HIT1@3304、75-HIT2@3305 | — | 75-HITF@910、75-F51@911 |
+| 75-clamp | 75-CL1@3308、75-CL2@3309 | 75-CLX1@448 | 75-CLF@912、75-F52@913 |
+| 76-focal | 76-focus-FT9@3310、76-focus-FT10@3315、76-focus-FT11@3323、76-focus-FT12@3335、76-focus-FT13@3348、76-focus-FT14@3362、76-focus-FT15@3367、76-focus-FT16@3377、76-focus-FT17@3383、76-focus-FT18@3389 | — | 76-focus-FTF1@920、76-focus-FTF2@929 |
+| 76-kd | 76-KD1@3311、76-KD2@3312、76-KD3@3313 | 76-KDX1@449 | 76-KDF@916、76-F2@917 |
+| 76-im | 76-IM1@3314 | 76-IMX@450 | 76-IMF@918、76-F3@919 |
+| 76-release | 76-RL1@3316、76-SD1@3317、76-SD2@3318、76-SD3@3319、76-TR1@3320、76-TR2@3321、76-TR3@3322、76-TR4@3324、76-TR5@3325 | — | 76-RLF@921、76-SDF@922、76-TRF@923、76-F4@924 |
+| 76-seg | 76-SEG1@3326、76-SEG2@3327、76-SEG3@3328 | — | 76-SEGF@925、76-F5@926 |
+| 76-spatial | 76-MOR1@3329、76-MOR2@3330 | — | 76-MORF@927、76-F6@928 |
+| 76-envelope | 76-ENV1@3331、76-ENV2@3332、76-ENV3@3333、76-ENV4@3334、76-ENV5@3336、76-DR532-535@3337 | — | 76-ENVF@930、76-F7@931 |
+| 76-ampl | 76-LOG1@3338、76-LOG2@3339、76-LOG3@3340 | — | 76-LOGF@932、76-F8@933 |
+| 76-gauss | 76-GA1@3341、76-GA2@3342、76-GA3@3343、76-GA4@3344 | — | 76-GAF@934、76-F9@935 |
+| 76-Weyl | 76-WY1@3345、76-WY2@3346、76-WY3@3347、76-WY4@3349、76-WY5@3350、76-WY6@3351、76-WY7@3352、76-WY8@3353、76-WY9@3354、76-WY10@3355、76-WY11@3356、76-DR536@3357、76-DR537@3358、76-DR538@3359、76-DR539@3360 | 76-WYX@451 | 76-WYF0@936、76-WYF@937、76-F10@938 |
+| 76-switch | 76-SW1@3361 | 76-SWX@452 | 76-SWF@939、76-F11@940 |
+| 76-critical | 76-CA1@3363、76-CA2@3364、76-CR1@3365、76-CR2@3366、76-CR3@3368、76-DR540@3369、76-DR541@3370、76-DR542@3371、76-DR543@3372 | 76-CAX1@453、76-CRX@454 | 76-CAF1@941、76-CRF@942、76-F12@943 |
+| 76-Hankel | 76-HK1@3373、76-HK2@3374、76-HK3@3375、76-HK4@3376、76-HK5@3378、76-DR544@3379、76-DR545@3380、76-DR546@3381、76-DR547@3382 | — | 76-HKF@944、76-F13@945 |
+| 76-spinorbit | 76-SO1@3384、76-LC1@3385、76-LC2@3386、76-LC3@3387 | 76-SOX@455 | 76-SOF@946、76-LCF@947、76-F14@948 |
+| 76-chirp | 76-CO1@3388 | 76-COX@456 | 76-COF@949、76-F15@950 |
+| 74-BOR | — | — | 74-BORF@754 |
+| 75-physical-recheck | — | — | 75-F17@807 |
+| 75-ground | — | — | 75-pre-field@828 |
+| 76-support | — | — | 76-SPF@914、76-F1@915 |
+
+### 两个时间范围的索引
+
+[合并索引](map-index.tsv) 共 13,612 行数据。前 12,201 行与[旧索引](https://github.com/ddd99-debug/single-far-field-root/blob/47c37915b946b0c0c6643b77aefab4506d40908d/map-index.tsv)逐字节相同，按下半部第 10 节解释。旧记录的路径从对应提交的仓库根目录计算。本分支根目录保留两批归档的路径。原始历史提交须按各自 SHA 提取。
+
+追加 1411 行，其中 174 份编号资料，61 份文稿版本，61 次审核，1110 条作者记忆和 5 项其他记录。追加行的 commit 为空，路径相对此提交的仓库根目录，M 的 digest 是不含换行的原始行的 SHA-256，其余是文件字节的 SHA-256。新增的 D 编号用于定位稿件。V 指向绑定文件，完整请求与应答在同一目录。原始内部运行日志以散列定位。各类计数有交叠。原生事件流水见[记忆目录](research/cb3d-20261214/native/memory)。可按 related 检索作者的分支和 id，也可直接按 group 与 key 检索。[原本地导读生成器](research/cb3d-20261214/workspace/build-live-map.py)随档案保存。
+
+---
+
+<a id="frozen"></a>
+## 冻结导读全文
+
+以下保留早先的研究状态与指令语境，历史归档自述中的“当前”均指冻结时点。研究包链接按仓库相对路径定位，旧索引链接指向其冻结提交。
+
+### 三维单远场 CB 唯一性问题 · 给接手 AI 的研究地图
 
 **2026-12-13（香港时间）｜PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
 这个仓库研究一个固定平面波能否区别任意两个合法三维声软障碍。当前成果已经把许多大类、几乎所有参数和多种假想反例机制分开处理。**任意给定的那一个实验仍可能落在例外集内。** 归档中没有一般唯一性的完整证明，也没有满足题设的精确反例通过独立全链核验。操作者已暂停研究。阅读、定位、复查历史状态不代表恢复目标。
 
-这份导读站在 2026-11-29 设定长期目标之后回看全库，重点是截至 12 月 13 日暂停时的增量。与本文配套的 [map-index.tsv](map-index.tsv) 有 **12,201 行数据**，覆盖冻结时的 193 个分支头、历史来源、全套本轮目录和主要研究记忆。可先读本文，再按键取原件。历史工作保留各自的命题范围、版本与审核身份。
+这份导读站在 2026-11-29 设定长期目标之后回看全库，重点是截至 12 月 13 日暂停时的增量。与本文配套的 [map-index.tsv](https://github.com/ddd99-debug/single-far-field-root/blob/47c37915b946b0c0c6643b77aefab4506d40908d/map-index.tsv) 有 **12,201 行数据**，覆盖冻结时的 193 个分支头、历史来源、全套本轮目录和主要研究记忆。可先读本文，再按键取原件。历史工作保留各自的命题范围、版本与审核身份。
 
 [快速接手](#quick) · [问题与符号](#problem) · [历史图谱](#history) · [推理主干](#spine) · [本轮成果](#new) · [最后前沿](#frontier) · [失败与修订](#fail) · [蓝图全表](#blueprint) · [容易漏检的稿件](#extra) · [索引与命令](#search) · [接续清单](#resume)
 
@@ -381,7 +584,7 @@ $$
 
 ### 10.2　索引的行和列
 
-[map-index.tsv](map-index.tsv) 使用 UTF-8、制表符分隔、无 CSV 引号转义。每个条目一行。长标题或记忆摘录会截短，数学原文以 `commit`、`path`、`line` 所指内容为准。全部 10 列如下。
+[map-index.tsv](https://github.com/ddd99-debug/single-far-field-root/blob/47c37915b946b0c0c6643b77aefab4506d40908d/map-index.tsv) 使用 UTF-8、制表符分隔、无 CSV 引号转义。每个条目一行。长标题或记忆摘录会截短，数学原文以 `commit`、`path`、`line` 所指内容为准。全部 10 列如下。
 
 - `group` 是来源组，`key` 是检索键。多重记录可共用键，例如 C142 的两个分支，故筛选时保留全部命中。D 号只对这份快照有效。
 - `status` 按来源填入标签。blueprint、reference、historical-source、record 仅说明文档身份。旧目录中的自评和本轮原生审核属于不同来源。
@@ -995,3 +1198,9 @@ for row in lookup("C", "C088") + lookup("PH", "e069ec44db95bf21"):
 [S498]: research/cb3d-20261213/workspace/resume-20261129-research.json
 [S499]: research/cb3d-20261213/workspace/pause-20261213-1415.md
 [S500]: research/cb3d-20261213/workspace/native-round27y-vertical-isolation-verdict-and-operator-pause.json
+
+[R1365]: research/cb3d-20261213/native/refs/1365_complete_minimum_component_count_and_c095_nonrealizability_review_packet.md
+
+[R985]: research/cb3d-20261213/native/refs/985_real_common_sphere_and_exact_momentum_pencil.md
+
+[R998]: research/cb3d-20261213/native/refs/998_audit_20261203_exact_c095_zero_decaying_sector_and_all_real_gain_neighborhood.md
