@@ -1,5 +1,29 @@
 # 三维单远场 CB 唯一性问题 · 接手 AI 的研究地图
 
+**PAUSED · OPEN · NOT_LEAN_FORMALIZED**
+
+[12 月 15 日轴向独立阶段](#axial-20261215) · [本阶段新增成果导读](research/cb3d-axial-20261215/README.md) · [历次研究归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="axial-20261215"></a>
+## 2026 年 12 月 15 日轴向独立阶段
+
+固定任意 $k>0$、单位方向 $d$，唯一入射为系数一的 $e^{ikd\cdot x}$。参考体绕平行于 $d$ 的轴旋转不变，竞争体的同轴性由真实方程推出。两体保留原题的连通材料、完整光滑单侧边界与连通自身外域。历史数学基线为 [c6c6416 的导读](https://github.com/ddd99-debug/single-far-field-root/blob/c6c6416a2a35d112d3bf56412c0e37d8910d69b1/map.md)。
+
+| 建议阅读顺序 | 结论和适用范围 | 对应原件 |
+|---|---|---|
+| 1. 轴向环窗排除 | 允许窗口缩小、不受限的内侧增益以及极限自由区被困。证明从真实场取得局部轴正则性，再用两套下降流产生矛盾。 | [完整证明](research/cb3d-axial-20261215/axial-annulus.md) · [独立回执](research/cb3d-axial-20261215/annulus-review-01/verification.json) |
+| 2. 全尺度子午面非扁平 | 不同同列对的闭子午截面在任意位置、方向与允许尺度都有统一相对宽度下界。严格嵌套检验外层材料，暴露横截把隐藏共同流体计入截面。 | [修订稿](research/cb3d-axial-20261215/nonflatness-v2.md) · [独立回执](research/cb3d-axial-20261215/nonflat-review-02/verification.json) |
+| 3. 两类参考体唯一性 | 参考体有足够长且细的轴向延伸部，满足实心截带或带贯通轴孔的截带条件。排除任意合法竞争体，包括从外部包住突出部的竞争体。 | [精确几何条件和完整证明](research/cb3d-axial-20261215/reference-theorem.md) · [独立回执](research/cb3d-axial-20261215/reference-review-01/verification.json) |
+
+离轴初稿的下降流可能在无界共同外域内提前停止。修订稿利用右侧分支上的统一界同时缩放两套实检验场，证明负停止值在首次过壁后才可达到。[失败回执](research/cb3d-axial-20261215/nonflat-review-01/verification.json) · [逐项审核](research/cb3d-axial-20261215/audit.md) · [其他失败路线及反检验](research/cb3d-axial-20261215/countertests-and-gaps.md)
+
+一般严格嵌套 N 和暴露横截 X 仍为 OPEN。第一条未证推论是从一般合法双壁的整壁数据与指定纯入射得到独立于薄窗的矛盾。R2506 的纯入射检验在 X 中仍分别用于两侧。真实场只在无界共同外域和已证的局部重叠区域识别。[依赖与纯入射核对](research/cb3d-axial-20261215/dependencies-and-purity.md) · [暂停状态](research/cb3d-axial-20261215/STATE_DELTA.json)
+
+本阶段条目可在 [map-index.tsv](map-index.tsv) 按路径前缀 `research/cb3d-axial-20261215/` 筛选。原稿和回执由 `AX-ANNULUS`、`AX-NONFLATNESS`、`AX-REFERENCE` 串联。检索原生研究项可用 `AXF1` 至 `AXF3`。条目中的摘要是对应文件的 SHA-256。[22 页合订报告](research/cb3d-axial-20261215/output/pdf/CB-axial-stage.pdf) · [完整归档 ZIP](research/cb3d-axial-20261215/CB-axial-stage.zip)
+
+<a id="archive-20261214"></a>
+## 2026 年 12 月 14 日冻结研究导读
+
 **仓库研究导读 · PAUSED · OPEN · NOT_LEAN_FORMALIZED**  
 本次归档的索引生成时间为 2026-12-14T12:09:58+00:00。当前目标状态以本页页首及 [STATE.md](research/cb3d-20261214/workspace/STATE.md) 为准。见[接续记录](research/cb3d-20261214/workspace/resume-exact-20261213.md)和[运行与审核清单](research/cb3d-20261214/workspace/resume-exact-20261213.json)。下半部属于 12 月 13 日早先的[冻结版本](https://github.com/ddd99-debug/single-far-field-root/blob/47c37915b946b0c0c6643b77aefab4506d40908d/map.md)，保留当时的状态。
 

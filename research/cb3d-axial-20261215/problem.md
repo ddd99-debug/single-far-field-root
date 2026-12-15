@@ -1,0 +1,5 @@
+# Independent stage on axial incidence, 2026-12-15
+
+Fix any real k>0 and unit d in three dimensions in advance. Illuminate with precisely p(x)=exp(ik d dot x). A,B are nonempty bounded connected open sound-soft materials, each with compact connected smooth embedded one-sided complete boundary and connected own exterior. No genus restriction. The actual totals solve Helmholtz with zero full wall trace and have outgoing scattered part exp(ik|x|)F(x/|x|)/(4 pi |x|)+O(|x|^-2). If A is invariant under rotations about a line parallel to d and both full complex patterns coincide, prove A=B or construct an exact legal counterexample. B is unrestricted. Do not add size, analyticity, curvature, clearance, resonance or joint-domain assumptions. Preserve both actual fields in hidden fluids.
+
+Independent stage only. The original general goal stays inactive. If full axial uniqueness is unresolved, delimit the new exclusion, countertests and first unproved implication. Archive after the review. Baseline c6c6416a2a35d112d3bf56412c0e37d8910d69b1, single-far-field-root. R191, R2467, R2470, R1697, R2506, R27, 70-ARF1, 72-NXWF, 72-OAF1, 75-Pressure-Recheck, 75-SCRF.
