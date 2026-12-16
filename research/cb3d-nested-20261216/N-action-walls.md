@@ -1,0 +1,35 @@
+# N440. Separation of actual inner and outer action germs near the two walls
+
+Use a genuine strict match. The notation and $k=1$ normalization are those of N436a. The solution used everywhere is the true field of the inner body, agreeing with that of the outer body outside the latter. Fix two points of the full walls, one on each, such that the actual pressure at **at least one** is nonzero. There are neighborhoods of those two points in which no two regular inverse sheets of $w$ on the fluid side of the inner wall can have the same trace-free action Hessian up to a constant matrix on a nonempty open set of values. Either side at the outer wall is permitted. The result holds also for two axial poles, regardless of the pressure. Equivalently one can test positive-area sets of values on a pair of connected charts. A sequence of failures in shrinking collars could thus limit only at two zero-pressure points of equal positive radius.
+
+Here an inverse sheet uses a positive-radius point. The statement at a pole concerns every sufficiently close such point. Uniform versions on compact sets of the indicated wall pairs follow by finite subcover. There is no comparison of the angular argument of the two pressures at their zeros.
+
+## 1. Propagating a translated wall patch
+
+We first prove a real continuation fact for this situation. If a translate of an open patch of the inner wall by a fixed axial shift is contained in the outer wall, and the demodulated field on the exterior side of that patch agrees locally with its translate, this leads to a contradiction. Denote the translated wall by $\Sigma$ and the shifted field by $w_h(x)=w(x-h e_z)$. Consider the set on $\Sigma$ of points having a neighborhood where $\Sigma$ and the outer wall agree, and $w_h=w$ on the translated exterior side. This is open in $\Sigma$. At a limit point $y$ the outer wall passes through $y$. The inner field is analytic in a whole ball about $y$ by strict clearance. On the connected translated exterior side of a smaller ball or local box, both fields solve the demodulated equation and agree on an open part, hence throughout the side. Consequently $w=0$ on $\Sigma$ locally. The two smooth surfaces are tangent at $y$ by continuity. We justify next why they must agree near $y$, including at a zero of pressure.
+
+At positive radius work in the $(r,z)$ meridian. Take a real component after a constant phase rotation of the original total field $U$ whose first nonzero Taylor term at $y$ has degree $m$. Such a component exists by analyticity and nontriviality. That term is a nonzero homogeneous harmonic polynomial for the two-dimensional principal part, since the radial weight is smooth there. The common tangent line is a nodal line of it. On the unit circle every zero is simple, by the elementary sine and cosine forms of these polynomials. In polar coordinates about $y$, divide the component by the distance to power $m$. For each of the two tangent directions, there is exactly one nearby nodal direction at each sufficiently small positive distance by the implicit function theorem. Both smooth arcs provide the same two zeros at every such distance. This proves equality locally.
+
+At an axis point the tangent plane of either smooth rotational wall is horizontal. The analogous leading real term is a nonzero rotationally invariant homogeneous harmonic polynomial in three dimensions. Its restriction to the unit sphere is a function $P$ of the polar cosine with $((1-\mu^2)P')'+m(m+1)P=0$ by the spherical Laplacian, so its zero at $\mu=0$ is simple. Division by distance to power $m$ and the same argument near the equator prove equality. This also works for two independently known zero surfaces tangent at a point before starting the continuation.
+
+The set in question is therefore closed. Connectivity forces the whole translated wall to be the outer wall, by openness and compactness of the full surfaces. Their bounded interiors would then be translates with equal volume, incompatible with strict inclusion.
+
+## 2. From a nearby affine identity
+
+If the assertion fails at a wall pair $x_*,y_*$, use successively shrinking neighborhoods and a connected pair of regular charts at each step. By N438, their spatial points differ by a constant axial shift $h_j$ on that comparison. Lift with the same azimuth, using rotational invariance. Thus $w(x+h_j e_z)=w(x)$ on an open physical patch approaching $x_*$. We may take meridian representatives of the original points with common azimuth, and $x_*+h e_z=y_*$ with $h_j\to h$. At an axis limit this convention makes no further requirement.
+
+For all large $j$ the translated image of a **fixed** small neighborhood about $x_*$ is in the own exterior of the inner body, since $y_*$ is on the outer wall. The untranslated neighborhood can be chosen with connected exterior side. The open patch identity extends through that side by real analyticity. Passing to the limit gives the same identity there with $h$ and gives zero trace on the translated wall near $y_*$. The gradients on the two matching points agree after demodulation, taking one-sided limits. In particular nonzero pressure at one makes the gradient nonzero at the other. One real component of $U$ therefore has nonvanishing gradient at $y_*$, and the translated and outer walls agree locally by the implicit function theorem. If both limiting points are axial, use instead the tangent-plane proof of §1. In either case §1 gives the contradiction. This argument does not assume that the common exterior of a body and an arbitrary translate has no bounded components.
+
+## 3. What comparison at individual values gives
+
+At a regular common value let $r_i>r_j$ be the two radii, $K_l=r_l^2$, $J_l$ the corresponding Jacobians. At a local maximum of $V_i-V_j$ the two action Hessians satisfy $A_i\le A_j$. Write $A_l=K_l I-\operatorname{sgn}(J_l)r_l C_l$ with positive definite $C_l$ of determinant one. If $J_i<0$ this maximum is impossible: for $J_j>0$ this is immediate, and for $J_j<0$ it would imply $r_j C_j\ge r_i C_i+(K_i-K_j)I$, contrary to determinants. For both positive it requires
+\[
+                   r_i\ge r_j+K_i-K_j,\qquad r_i+r_j\le1 .
+\]
+Indeed apply the determinant to $r_i C_i\ge r_j C_j+(K_i-K_j)I$ and use $\operatorname{tr}C_j\ge2$. For $J_i>0>J_j$ a **minimum** requires
+\[
+        (K_i-K_j)I\ge r_i C_i+r_j C_j,\qquad r_i-r_j\ge1
+\]
+by the trace. The same second-derivative tests apply after any affine scalar change in the difference of actions, with the corresponding shifted first derivative condition. In unscaled radii the thresholds are $1/k$.
+
+The open-set comparison uses the precise outgoing far end through N436a and N438. The last pointwise tests are valid for mixed illumination too. Neither two zero traces nor isolated coincidences of the projected pressure primitive have been shown to force equality of the two Hessian fields on a set of positive area. A coincidence at two off-axis pressure zeros can involve different tangents and is not treated by the patch argument.

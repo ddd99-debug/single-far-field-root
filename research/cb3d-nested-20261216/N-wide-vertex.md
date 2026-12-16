@@ -1,0 +1,25 @@
+# N456. An adapted low vertex outside almost exponentially small probability
+
+On the same actual histories as N450, put
+\[
+            J=\lfloor n/\log^{124}n\rfloor,\qquad R_*=nJ .
+\]
+The conclusion of N450 holds with this $J$ and probability cost $C\exp(-cJ)$. The observation may in fact require the full root log to exceed $(1-\rho_0)n$ for any small fixed $\rho_0>0$. Uniform constants for the exponent can depend on $\rho_0$. In particular the cost is $\le C_a e^{-c_a n^a}$ for every $a<1$.
+
+## 1. Enlarging the comparison orbit
+
+First N448 holds with the enlarged $C R_*$ in place of $C n^{5/4}$ and the same $D_n,L$, remainder ceiling, initial diameter and displacement difference tests. Here and below the constants in the available exterior annuli must cover the fixed enlargement used in that proof. Indeed at polynomial radii up to $C R_*$ all logarithm and coefficient costs there are unchanged, replacing $n^{-5/4}$ by $n^{-2}$ in the lower bound for $|\chi_0-1|$. The derivative estimate in the jet inversion costs $O(L\log n+L^2D_n)$ as before. Both genuine sine costs now have log at most $C(1+\sqrt{R_*}+\log n)=o(n/\log^2 n)$.
+
+For the continuation around the turn, $R=|v_0|$ has $\log (R/n)=O(\log n)$ if it exceeds the fixed-multiple-of-$n$ case. Thus two-circle interpolation of the log bounds at radii $c_7 n,R/4$ to $R/8$ about $v_0$ still retains a multiple of $1/\log n$. The remaining proportional disks are fixed in number on this radius. Upon subtraction of the determinations the estimates on the circle are therefore still $\exp(-c n/\log n)$. In extracting fixed Laurent coefficients all polynomial radius factors are harmless. For unbounded $\Delta=O(n)$ the additional inner turn comparison of N404 §4 uses $\log(R/(1+|\Delta|))=O(\log n)$, and the same inner sine log bound $O(\sqrt n+\log n)$ there. Thus the two concluding cases are unchanged.
+
+## 2. The physical losses on the tree
+
+Take $\rho<\rho_0$ in N450, with $\rho$ sufficiently small for its two-sign margin. Use the entire depth $J+1$ on the last band with limits $(1-\rho)n,n$. N446 remains applicable since $J=o(n)$. Its missing-count cost is $O(e^{-c J})$. The number of expected launches, including all ancestor tests, is $\le C(J+2)^2 C_2^{J+2}$. The gap test of N450 costs at most $C\exp(-c n/\log^{120} n)$ per ordered launch, and the length for the Laurent cutoff at $u_*=\exp(-n/\log^2 n)$ costs at most $C\exp(-c n/\log^2 n)$. Both can be summed with slack.
+
+As for the long exterior paths, use N454 on the radial part preceding the terminal cut. At a first line hit with $|\Re(h A)|=2n$ and $|A|\le K R_*$ the full leg bound has additional log cost $O_K(\sqrt{R_*}+\log n)=o(n)$ over the upper short ceiling $(1+2\eta)n$. This contradicts the unit plane on that line. Length control holds by N444 with a fixed exponential cutoff on that leg and the stopped length test. The probability cost for the earlier strip escape to $K R_*$ is $\le C e^{-c KJ}$ per launch. Choose $K$ large before summation. The comparison N450 (3) on the last band now uses N454 with the same added cost over $C(1+\gamma n)$ **before** the short terminal leg. The multiplier absorption on the terminal piece has small parameter $O_K(R_* e^{-\gamma n/4})$ and the entire sine at the endpoints has sublinear log. Thus (2)–(4) of N450 hold with the same form of exponential errors.
+
+The $c_1 J$ high parents now give the same bounded-difference pair by boxes of width $C_1n$, since $R_*/n=J$. For (6),(7) there the physical clock and displacement bounds still cost $O(e^{-cn})$ per launch. The exterior derivative estimate for (7) follows from N454, with added log $o(n)$ on any of the fixed enlarged rings. The area for the analytic test is $O_K(n^4)$, absorbed by the subtracted-derivative and clock estimates. The cost of varying the genuine sine at a frozen endpoint remains exponentially small by the bound of §1 and the same displacement. At the Laurent cutoff the exterior log bound is $O(n/\log^2 n)$ by N454 applied to the earlier radial leg with this short log bound from NLG49-3 (3). The terminal kernel estimate of N450 §4 is unchanged since every fixed power of $R_*$ times $u_*^{1/16}$ tends to zero. These arguments apply at the same first-violation tests and to the same stopped primitives throughout N450, without restarting at the last visit.
+
+If all eligible low vertices were deeper than $4n$ on this band, §1 would give the contradiction of N450. Otherwise the observation lies in the asserted range, with the same lower depth bounds along the word. For the stopping rule test the closed lower threshold $(1-\rho_0)n$, also allowing the root and all shorter words. The proof begins with the genuine compact-source bound and uses the opposite full sine term on the turn. The alternative of a genuine mixed incident field of order one in that variable does not satisfy these estimates.
+
+The cost is still weaker than $\exp(-cn)$. The orbit extension for the test does not itself improve the square-root factor in the conditional estimate of N452, and makes no statement about a uniform price at a prescribed low vertex.

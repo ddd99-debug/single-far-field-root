@@ -1,0 +1,82 @@
+# N450. A vertex at controlled log disk depth before a high contact, with stretched exponential exceptional probability
+
+Assume N446, with the full true pure wave. Let $J=\lfloor n^{1/4}\rfloor$. Except on events of ordinary probability at most $C\exp(-c n^{1/4})$, if the first root hit $S_n$ occurs, there is a time at or before that hit with root log at least $n/2$, and an active low word of length at most $J$ whose last input $V$ has
+\[
+                      a n\le B(V)\le 4 n                         \tag{1}
+\]
+for a fixed $a>0$. Every input on its prefix has $B\ge a n$. The **first** such observation (on the currently tracked tree) and one word can be chosen by a stopping rule, with no requirement on the words after that time. We use a closed test, permitting the root as the input. A first root short hit is always a contact of the actual physical short tests of N287.
+
+## 1. Good comparisons over a band
+
+Use the entire tree through $J+1$, from the pole, with the compact launches of NEE51-6. Fix $\eta>0$ small and use the common two-sign ceiling $(1+\eta)n$ through $S_n$. The first upper short stop and bounded transfers of N446 §1 apply. Off exponential error, for some $c_0>0$ and any sufficiently small fixed $\rho>0$, at **all** times with root short value $\ge(1-\rho)n$ before or at $S_n$ we have the following.
+
+* Every physically low edge transfers both short amplitudes with additive error at most $C e^{(1-c_0)n}$ per edge, using the individual entries. The current log maxima at all low vertices agree with that at the root to exponentially small error. All such vertices are in the half-collar with $B\ge 2a n$ by polynomial pressure. On any connected subinterval in this band the actual low trees persist with their labels, allowing the simultaneous continuation of permutations.
+* For a low edge and the two genuine signs $h=\pm k/2$ in the rotated $a,t$ coordinates, let $F_h(x)$ denote the weighted cosine at one fixed short exterior anchor and let $Q_h=F_h^2$. We have
+\[
+                 Q_h(y)=-Q_h(x)+O(e^{(2-c_0)n}).                  \tag{2}
+\]
+For each high child $A$ over $x$, outside a further exception of size $C e^{-c J}$,
+\[
+ |A|\le K n J,\qquad
+                 Q_h(x)=(A-x)e^{2h(x+A)}+O(e^{(2-c_0)n})         \tag{3}
+\]
+with a common weight convention (an overall sign from using $x-A$ instead is immaterial). The same no-loss event works for the whole band and all high children. In particular each high child on the band has
+\[
+                |\Re(h A)|=f(\text{root})+O(\log n).
+                                                                    \tag{4}
+\]
+The sign giving positive real part is the same across high children and is fixed on each connected band containing one. In (2),(3) we use the same ordering of the weight everywhere.
+
+Here are the uniformity details. For lower logarithms $(1-2\rho)n$ in place of $n-3$ use NEE51-6 §2 with the same fixed smaller depth floor and take $\rho$ much less than the resulting savings. The comparison includes the individual signs via NHI50-1 (4)–(5), since the short test with any actual determination and the cosine differ at fixed anchors by bounded terms up to sign. The short ceiling, exponential length and separation controls are uniform. At a proposed first failure of an endpoint comparison the stopping estimate applies with strict slack. Equivalently take the first occurrence of an active pair with a log $\ge(1-2\rho)n$ at one end, physical modulus at most one at the other, and error above the proposed bound; localize at compact times and use a smaller exponent than the pointwise estimate. The paired comparison and the summation of absolute errors down $J+1$ levels then apply throughout. The cutoff and changes of partition are tested just as in N446 §1.
+
+For the high estimates, first bound all physical output motions by $K n J$ up to their actual termination or $S_n$. Up to either vertical line $|\Re(h A)|=2n$, travel to that modulus costs $\le C e^{-c KJ}$ by the ordinary planar strip estimate from the compactly started output. To bound the first line hit while the modulus is at most $KnJ$, use the NHI50-1 §2 line test from the parent in the higher short exterior $\Omega_{(1+2\eta)n}$. The radial leg length $\le C(1+\sqrt n)$ by N444 §2 gives added log cost $O_K(n^{7/8}+\log n)=o(n)$ over the history ceiling by the two factorials. The compact-source bound and fixed sign of the pure plane at that line give the contradiction exactly as there. Choose $K$ large relative to the expected launch bound $C_2^{J+2}$ before summation. This handles both orientations for the entire history. Now NHI50-1 §4 at an observation uses the same sublinear cost on the part of the parent radial leg preceding the exponential cutoff, with short log on that part at most $C(1+\gamma n)$ for small fixed $\gamma$. Its terminal piece has length $\le e^{-\gamma n/4}$, hence the extra factor $O_K(nJ)$ in the absorption is harmless. At the genuine high zero the weighted plane is the negative scattered value. This gives (3), indeed the pre-squaring amplitude comparison for each entry, with fixed exponential saving. The fixed-anchor cosine differs from the corresponding short test by the same admissible errors as in (2). One may test the first failure for a parent with that large lower log, an output in the closed exterior modulus range, and the proposed gap in comparison, using the per-launch exponential cost as above. In particular no crossing of modulus one is admitted. Since one entry has current size at least $e^{(1-\rho)n-o(1)}$ and the other plane at the high leaf decays, (2),(3) give (4) and the sign assertion for sufficiently small $\rho$. For the rest of the proof fix such $\rho$.
+
+## 2. Selection on the last band
+
+On the event of a hit take for analysis the interval from the **last** visit to root level $(1-\rho)n$ through $S_n$, inclusive. We never sample conditionally at this last visit. By N446 at $S_n$ there is a low word of length $J$ with at least $c_1 J$ parents having a high child each, outside the allowed error. These same positions and high incidences persist on the interval by §1. At $S_n$ partition their low physical arguments into finitely many cells of diameter less than one eighth of the displacement lattice spacing of NHI50-5. Also partition the range $[-KnJ,KnJ]$ of the imaginary part of each high physical argument into intervals of length $C_1 n$. Choose $C_1$ so large that for large $n$ the number of joint cells is less than $c_1 J$. Take two positions in one such cell, at distance $m\ge1$ in the word. Their high coordinates differ by $O(n)$ there, using (4).
+
+At the same time all distinct low ancestor positions in this word have physical separations at least $e^{-D_n/2}$, where $D_n=n/\log^{60}n$ as in N448, outside the allowed exceptional cost. Namely the bracket proof of N444 §1 uses a **fixed** depth cap $D n$ and the physical clock bound $e^{-Dn}$ beyond it. Up to the stop at log product $-D_n/2$, the bracket still costs only $C n$ and the exponential martingale bound has exponent at least $c D_n^2/n$. Sum over $O((J+1)^2 C_2^{J+2})$ expected ordered launch comparisons, counting all ancestors on the terminal child's launch. Initial lower bounds are uniform since that child starts compactly and expansion separates the projections. This estimate is used only for ancestors, never for siblings.
+
+Suppose now (1) never occurs at a time as asserted. Every low vertex on the selected interval and its prefix then has $B>4n$. The prior compact launches and N416 §1 give remaining physical clocks with square roots $\le e^{-3n}$ and physical displacements $\le e^{-3n}$ starting from the first reaches of depth $4n$, off exponentially small cost, summed before selection. Thus on the whole selected interval we can freeze the two low endpoints at its start, say $a,b$, with separation at least $c_2 e^{-D_n/2}$ and less than one quarter of the lattice spacing. Write $A,C$ for the two high arguments, $v=A-a,\ u=C-b$. Equations (2)–(4) now give
+\[
+  |P_a(v)-\theta P_b(u)|\le e^{-c_3 n}|P_a(v)|,\qquad
+        \theta^2=(-1)^m,\qquad
+        |\theta^{-2}e^{2\kappa(a-b)}-1|\ge e^{-D_n}.                  \tag{5}
+\]
+Use $h$ in the growing orientation and $\kappa=2h$. First take the squared relation along all edges, sum the errors and divide by the true growing squared plane, then choose the single sign by continuity on the interval. The separation bounds give the final inequality, since in this cell the only possible zero of the exponential comparison is at zero displacement. Also (4) implies displacement diameter at least $c_\rho n$ of $v$, by the two endpoint levels. The geometric conditions of N448 are all satisfied.
+
+## 3. Uniform opposite increments without sampling at a last exit
+
+For every low position on the interval we use the opposite weighted cosine $Z_{-h}$, with the determinations of N408 and anchor $F=F_{-h}$. For every low incidence on this word, between the initial time $\tau$ of the interval and any later time $s$ in it, we have
+\[
+     s_i(F(x_i(s))-F(x_i(\tau)))+
+     s_j(F(x_j(s))-F(x_j(\tau)))=O(e^{-c_4 n})                      \tag{6}
+\]
+using the unit incidence factors of that edge. Also
+\[
+ Z_{-h}(x_i(s),q)-Z_{-h}(x_i(\tau),q)
+      = F(x_i(s))-F(x_i(\tau))+O(e^{-c_4 n})                        \tag{7}
+\]
+uniformly for all exterior tests $2\le |q|\le C' n^{5/4}$ on the required enlarged rings, increasing $C'$ if needed. These are statements off errors within the indicated budget.
+
+For (6), use N408 §1 on the two-low legs with the two-sign common exterior and record ceiling $(1+\eta)n$ rather than separate ceilings. Its subtracted partial derivatives, after the correct choice of signs, have modulus at most $e^{(1+1/4)n}$, taking the cutoff exponents and $\eta$ sufficiently small. Indeed the bounded-test earlier kernel and terminal absorption estimates there only need the observed separations and the extremely short terminal lengths. The instantaneous estimates hold throughout by the first-violation argument, or by testing all length violations as in NHI50-6 §1. On the chosen interval the factors may be kept constant relative to the continuing weights. As in N408 §1 a disk of exponentially small radius covering each frozen argument, its motion and a point of $L$ can be taken far smaller than the clearance of the opposite bent leg, by the first two cutoffs in that proof and the separation $e^{-D_n/2}$ here. Winding about the frozen argument and $L$ along the resulting closed comparison contours therefore agrees. All earlier legs use the same common exterior with fixed ceiling. The entire half-sum on a low edge has first weighted derivatives $\le e^{o(n)}$ there by the separation. Differentiate the exact low relation along the continued edge. The expression on the left of (6) is the sum of stochastic integrals of subtracted partial derivatives and these regular terms, with the appropriate signs. On the exterior in (7), bound $\partial_x Z_{-h}(x,q)-F'(x)$ by the same $e^{(1+1/4)n}$ using the two factorials with the enlarged $O(n^{5/4})$ test paths as in §1, followed by integration in $q$ as in N408. The signed weight is single valued on the exterior annulus of the test, and the derivative bound holds on a fixed larger buffer.
+
+For clarity these stochastic estimates hold for increments on **every** qualifying final subinterval. For each actual launched incidence use continued weights; for (6) use all finitely many choices of the constant incidence signs. Integrate the resulting predictable coefficients against each physical slot, beginning after its first $4n$ reach on its tracked interval (also after the current pair exists), until launch loss or $S_n$. Retain the integrand only where its magnitude is $\le e^{(1+1/3)n}$ and cap the physical clock since the depth reach at $e^{-6n}$. The indicators can use the continuous coefficient processes and their Borel sublevel tests. On the required interval the relevant integrands are unchanged. Each stopped integral has exponentially small maximum except with exponentially small probability by the squared maximal inequality. Taking differences of primitives handles arbitrary subintervals, even if the start is known only retrospectively. For (7) truncate using a common test on the supremum over a larger exterior annulus to preserve analyticity in $q$; the ordinary area-integrated squared bound costs only $O(n^{5/2})$. The analytic submean bound on the buffered tests gives the uniform assertion. For example the parameterized integral can be defined in the square-integrable analytic function space on the buffered annulus by the stopped isometry, then evaluated on compact subsets. Sum these bounds on the expected $O((J+1) C_2^{J+2})$ intervals and fixed signs. This proves (6),(7) without conditioning on the event that pressures subsequently increase.
+
+Apply (7) at $A(s),C(s)$ and use their genuine opposite-entry equations. The opposite plane costs $O(e^{-c n})$ by (4), and changing the low arguments in the entire sine and its weight costs $O(e^{-c n})$ by the frozen motion and log growth $O(n^{5/8}+\log n)$ on a fixed buffer. As in NHI50-6 (7) eliminate the two anchor increments by chaining (6), adding only $O(J)$ exponentially small errors. This gives the second comparison of N448 (1) with $C_a,C_b$ the signed frozen weighted cosines with additive constants at $\tau$, the full genuine $D$ factors and $|\beta|=1$. The sign choices on the moving high-plane side are fixed since the arguments stay in a common signed half-plane. The additive constants need not be bounded.
+
+## 4. The Laurent approximation at an arbitrary point of the band
+
+In N414 §1 take the terminal cutoff at disk depth $u_*=e^{-n/\log^2 n}$ in the common short exterior. Every needed radial terminal leg in that proof has length at most $u_*^{1/4}$, off cost $C e^{-c n/\log^2 n}$ per launch, valid up to a first violation with slack as in §1. Thus it can be used also at $\tau$. At the cutoff the exterior test log cost is at most
+\[
+                 O(n/\log^2 n)+O(n^{7/8})=O(n/\log^2 n).
+\]
+Use polynomial pressure before the cutoff, the length estimate and the two factorials for the enlarged rings. For the terminal Riemann expression (4) in N414 use the same $q$-series in the small low increment (this $q$ is the difference variable of N414, not the exterior test in (7)). It is bounded on $|q|\le u_*^{1/16}$ by a fixed constant for the kernel, since $|A|+|\theta|=o(1)$ in the kernel notation of that note, even on the enlarged exterior tests. Its differentiated series beyond order $L=\lceil\log^3 n\rceil$ on the actual low leg costs
+\[
+                  C(L+1) u_*^{-1/16} (u_*^{3/16})^{L}
+\]
+up to a bounded factor by Cauchy. The product with the short upper bound $C e^{(1+2\eta)n}$ tends to zero exponentially. The earlier and opposite terms have the stated smaller log cost just as in N414, since the product of the terminal length and the polynomial high radius tends to zero. This gives the required Laurent polynomials and single-valued remainder in the translated high arguments. We do not invert the triangular moment map at growing degree. For either determination one can use the corresponding fixed opposite anchor and cover all the needed arguments by continuations in the same full annulus.
+
+Now N448 contradicts (5) and the opposite comparison. This proves the asserted observation. The $e^{-c J}$ total cost includes the missing count of N446, the longitudinal strip escape with a sufficiently large $K$, and exponentially smaller errors from separation, length, clocks and comparisons. To use the observation adaptively, start testing from the first root hit of $n/2$, and take the first time up to $S_n$ with root log at least $n/2$ and a prefix of depth $\le J$ satisfying the closed depth tests of (1) on its tracked list. Use all active half-collar launches, allowing zero edges. The depth bounds put the designated inputs strictly inside those half-collars. Localize on compact times before death; properness, continuous lists and finite launch count give the indicated stopping rule. No last-exit event is used in this choice.
+
+This estimate requires the single-weight growth of the prescribed physical plane and the genuine opposite sine. The clock argument only needs a contradiction if **every** candidate depth stays large throughout the band. It does not bound the depth of any prescribed vertex at the contact.

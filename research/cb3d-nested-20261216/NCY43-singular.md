@@ -1,0 +1,24 @@
+# NCY43-01. Absence of ordinary stops would force a diffuse singular flux at infinity
+
+Use the one-sheet expanding alternative of NNT42 on the **actual** reduced common components of the two complete walls and their interchanges. Let $a=\psi(x)$ and $q=\psi(y)$, $t(x)=-\log |x|=g(a)$. Both finite coordinates in $D=\mathbb C\setminus L$ have disk coordinates different from zero. Over $0<t(x)<b$ take all active outputs $y_j(x)$, $1\le j\le d$, with $t(y_j)\ge\lambda t(x)$ and $d\ge2$. Throughout this note suppose all $d$ outputs have modulus one in their radial boundary multiset a.e. By N285 this is required in the proposed interior through-only case, independently of cycles.
+
+Define the positive harmonic function on the annulus
+\[
+             U(x)=\sum_{j=1}^d t(y_j(x)).
+\]
+Holomorphy of the symmetric product and its nonvanishing give harmonicity. On any smaller closed-inner annulus $0<t(x)<b'<b$ its outer boundary measure $\mu$ is positive singular, with
+\[
+       0<\mu(\mathbb T)<\infty,\qquad
+       \mu(I)\le C |I|\log(e/|I|)                       \tag{1}
+\]
+for sufficiently short arcs. The singularity assertion does not by itself imply nonvanishing.
+
+Indeed the means of $U$ are affine in $t$ and bounded, so one can take a weak limit of circle measures. The annular Poisson representation follows by taking limits from truncated annuli, and uniqueness follows from the individual Fourier modes. The inner data are smooth. Equivalently $U=P\mu+O(t)$ near the outer circle since the discrepancy from disk Poisson extension of the outer measure is harmonic with zero outer data and smooth inner data. The a.e. radial limit is zero by the no-stop assumption, hence the absolutely continuous part is zero by differentiation of measures. NNT42 bounds $U$ by $C\log(e/t)$. Taking $t=|I|$ at the midpoint of an arc and using the disk Poisson lower bound $c/|I|$ on that arc gives (1).
+
+Suppose $\mu=0$. Then $U\le C t$ throughout a smaller collar. By exchange, whenever one coordinate tends to the circle the other does so too, uniformly. If $t(y)\ge t(x)$ this is the preceding estimate when $x$ approaches the circle, and otherwise it is immediate. Ties at low positive level are absent. Combined with NNT42 compact-fiber control, this makes each of the two projections on the actual normalized curves proper into $D$. Indeed on a sequence above a compact set the other coordinate neither escapes to infinity nor approaches $L$. Over a compact product the reduced analytic set is closed, with proper finite normalization locally. Either projection is therefore onto on each nonempty connected component, by openness and properness.
+
+It follows that there exist points on these curves with $|q|\to\infty$ and $|a|\to\infty$. Moreover one may **prescribe** $q$ on the positive real ray tending to infinity. Properness for $a$ shows that $a$ must escape too, since approach to $L$ was already excluded. On the end $|q|$ large the branches of $a$ have finite multiplicity and $1/a\to0$ uniformly, so the symmetric functions of $1/a$ extend holomorphically in $1/q$ across zero. On one irreducible normalization the reduced generic roots are simple since the projected pair determines its regular point. The discriminant thus does not vanish off zero in a sufficiently small punctured disk. Taking a finite cyclic cover, one gets a single branch with $q=w^{-m}$ and $a=A w^{-n}(1+o(1))$, $m,n\ge1$, $A\ne0$. Only elementary finite monodromy and removability of $1/a$ were used.
+
+This is impossible using the exact physical signs. If $m=n$, the compact rotated source gives $|s_+s_-|\le C/(|q a|)$ as in NNT42 §1, since the range differs from a signed $\sqrt{-qa}$ by $O(1)$ and the two spherical exponents are opposite. The two unit plane factors have product one. If $m>n$, take $w$ positive real. The positive plane has log modulus $(k/2)\Re(q+a)\sim (k/2)|q|$, whereas the scattered term has log upper bound $O(\sqrt{|qa|})=o(|q|)$ by the same compact source. The common choice of cosine sign just changes the common square root. If $m<n$, choose a ray of $w$ on which $A w^{-n}$ is positive real and argue with $a$ dominant. This proves nonvanishing in (1).
+
+Thus any proposed measure on the circle in this through regime has to include a nonzero extra boundary measure for the **opposite Green height**. It is not an ordinary terminal probability. This is a consequence of the pure plane at the two large ends and the genuine finite collar. A datum with extra incident angular terms need not have either the product bound for the two remainders or the stated comparison of the dominating plane with the whole remainder. This proof does not use any tree, simple angular labelling, or finite through trace.

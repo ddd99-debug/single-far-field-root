@@ -1,0 +1,59 @@
+# NGP40-01. Exact charge of positive terminal lifts, with a residual zero-price alternative
+
+Use N125, N165 and N167 with one finite compact physical source $\nu$, on the components it charges, $-\Delta v=\nu$. Write $\mu$ for the finite Brownian path measure from $\nu$. Each coordinate has its own projected round clock. A terminal germ of a sample path means that strict initial intervals are ignored, with time **measured back from the lifetime** in the indicated projection. No measurable quotient of Brownian paths by this relation is presumed. All tests below are measurable on paths and invariant under deletion of a strict initial segment. If the clock is changed the two paths are identified by the actual conformal time change. On $X$ use $\beta=2\pi P_o$, for the unique Green pole $o$. Neither the $S$ nor the $X$ paths are conditioned on a common terminal point of area measure zero.
+
+## 1. A limit at every persistent terminal leg
+
+On almost every terminal path of N167, for every one of its dying legs, including an even leg, the following limit exists:
+\[
+                r_i=\lim_{t\uparrow\tau}\frac{v(Z_t)}{g_i(Z_t)}
+                       \in[0,1], \qquad g_i=g(x_i).
+\]
+On $\{r_i>0\}$ one also has
+\[
+ \int_{\rm tail}\left|\nabla\log g_i-\nabla\log v\right|^2\,dt<\infty .
+ \tag{1}
+\]
+Time and gradients use the same metric. In particular this is a conformal assertion. Since $g_i\to0$ on a dying lift, the logarithmic clocks diverge there, and on this event their ratio tends to one by Cauchy–Schwarz. Finiteness in (1) is stronger than agreement of their leading growth. The conclusion need not include a positive lower bound for $r_i$.
+
+For the proof, reverse a killed path from its lifetime. At strictly positive reverse times the motion has the $v$ transform of the killed transition kernels,
+\[
+                         P_t^v f=v^{-1}P_t(vf).
+\]
+Here is a derivation sufficient for the use below. Test the reverse transition at current reverse age $s$ by a bounded functional of the younger path up to age $s$, integrating $ds$ on a bounded interval, with arbitrary bounded factors depending on $s$. On the forward path integrate over the corresponding current time. A step of length $t$ to an older state uses the occupation density $2v(w)\,dA(w)$ there, then the transition $P_t(w,dz)$, then the future from $z$ with the test. Interchange $w,z$ in the transition using symmetry against area. This gives exactly the displayed transition, including killing if no older state exists. Iteration or cylinder tests prove the reverse Markov law from almost every deterministic $s>0$ up to lifetime. This version suffices by taking a decreasing sequence of such ages tending to zero. One can work in the pulled-back projected metric off the countable polar exception or use equivalent interior conformal clocks and their symmetric speed measures. Off the support of $\nu$ its local generator is $L^v=\Delta/2+\nabla\log v\cdot\nabla$.
+
+First consider a fixed odd projection, stopping on meeting the source support. On the region of motion $g_i/v$ is $L^v$-harmonic. For
+\[
+                          Q_i=\frac{v}{v+g_i}
+\]
+the chain rule gives
+\[
+            L^v Q_i=Q_i(1-Q_i)^2|\nabla\log(g_i/v)|^2.               \tag{2}
+\]
+This is bounded submartingale reasoning for $Q_i$, with no integrability requirement on $g_i/v$. Localization from any positive reverse age to a fixed older age or earlier stopping gives expected integrated drift at most one and the usual uniform upcrossing bound on any finite list of times. These bounds are uniform as the starting reverse age decreases. The path finally leaves every compact of $S$, so it does not meet the compact support for sufficiently small reverse ages. Thus almost surely $Q_i$ has a limit as the age decreases to zero, and (2) has finite integral on some initial reverse interval. In detail, one can restrict to paths staying off the support until a fixed rational age and bound their upcrossings on any rational grid by those of the stopped motions. Exhaust the times on this grid, use continuity, then take the countable union of ages. The same argument with the nonnegative integrated drift uses Fatou. Localization at the older end can use compact exhaustions, since a path surviving on a closed interval of positive ages is compact there. The reverse path cannot die in an open region disjoint from the source support without returning to that support in the limit.
+
+For N167, take its countable system of separated disks and stop on exiting an open chart region where the relative quotient has been cleared and the finite net noncompact leg list is transported. More explicitly these are connected open regions of $S$ over the disk product where that quotient vanishes. The property is locally constant by the compact-chain calculation of N167, as is the number of nonzero net legs on noncompact components. The unordered list there is a finite local system of lifts. On the chosen tail use the component containing the path. One need not label this system globally. At each initial reverse age assign all $d$ legs in measurable chart order and follow by continuation until the regional stopping. On the event the path remains in the region until the fixed older age, the resulting paths differ from any other persistent labeling only by a permutation. The **sum** of their upcrossing counts and the **sum** of the nonnegative drift integrals have the previous bounds multiplied by $d$. This proves the assertions for each individual continued leg. Countably many components and disk systems suffice. One may shrink the stopping region so the final subinterval lies there and avoid the pole in the parameter disks, as in N167. Compact-component lifts cannot die. Finally $v\le\lambda$ and N167 give $\limsup v/g_i\le1$ on a dying lift. Thus the limit of $Q_i$ is in $[0,1/2]$ and if positive the coefficient in (2) stays bounded below on a tail. This proves (1).
+
+## 2. Exact transfer for positive prices
+
+For clarity first choose a fixed odd endpoint and a tail event $D$ on which it dies at exactly the projected lifetime. The same statement holds for a measurable choice of **one** transported dying endpoint on $D$ which is well-defined upon shortening the tail. One can do this separately on each disjoint member of a countable tail partition. The argument also applies to a uniformly bounded number of incidences, with multiplicity kept and finite total incidence measure. In the one-sheet case no choice of different dying lifts over the same coordinate is involved.
+
+Given an $X$ path $\eta$, consider the list $\mathcal L(\eta)$ of all $S$ lifts of some final segment of its projection, with the designated endpoint **equal to $\eta$ itself there**, satisfying $D$ and having no earlier death on that segment. Lifts are taken up to equal final segments. This list is countable: use the $X$ states at rational positive remaining times, enumerate inverse charts on $S$, and follow the path in each. Overlapping lifts that coincide on a smaller final interval already agree on the overlap by reverse uniqueness. Use only first occurrences when counting. Endpoint choices and tests are tail tests, and the resulting sums do not depend on the enumeration. The list is measurable by these countable tests. Denote its entries by $\xi$. For every nonnegative tail test $F$ on these incidences,
+\[
+  \int_D {\bf1}_{r>0} F\,d\mu
+       =\int \sum_{\xi\in\mathcal L(\eta):r(\xi)>0}
+                                  r(\xi)F(\xi)\,d\beta(\eta).         \tag{3}
+\]
+In particular the sum of the positive prices is integrable and the number $\ge\delta$ is finite almost everywhere for every $\delta>0$.
+
+To prove this, use (5) of N165 and its $S$ analogue with the following integrand. On the left average $F$ over the last $h$ units of life with denominator $h$, accepting the tail event and the existence of the indicated persistent endpoint from the current time. If needed for even labels, also insist on $v/g_i\le2$ at that time. On $D$ these tests eventually hold. On the right, at the same remaining time $s<h$ on $\eta$, sum $(v/g_i)F$ over all entries in $\mathcal L(\eta)$ already defined with that endpoint at that time, imposing the same tests. This is an equality after averaging, before passage to the limit. Indeed disintegration at the current state gives $2v$ times area on $S$, $2g$ times area on $X$. The future lifts use the same ordinary Brownian law in projection. Only futures for which the lifetimes agree and the endpoint coincides are used. The requirement that the designated leg is already defined at the current time can use the fixed terminal disk and component on its partition piece, with the path staying in that component. Approaching the end increases the available list to all its members. For odd projections no disk test is needed. The exceptional polar critical values can be removed from the area integral and from all the future lifts.
+
+For $F=1$, Fatou on the right gives $\int\sum r\,d\beta\le\mu(D)$. Tail failures of a price limit on an individual lifted germ can be discarded here. Indeed a null terminal event from $\nu$ has zero probability from area almost every $S$ start by occupation with $v>0$, so for each positive time window its lifts on $X$ have zero weighted occupation. Every lift of a terminal segment persists on a positive time interval with $v/g_i>0$. One can make this last null-set comparison without any cutoff. On restricting to $r\ge\delta$ and bounded $F$ the integrand averaged over $s$ is dominated by twice $\|F\|_\infty$ times the integrable terminal count with $r\ge\delta$. Each of those finitely many terms tends to its asserted value, so dominated convergence applies. Monotone convergence proves (3).
+
+If the whole list on an event has finite terminal count $\beta$-almost surely, even without an integrable bound, subdivide by the tail test that the entire list has size at most $j$. On each piece the same bounded convergence proof, **without** the positive-price restriction, shows its zero-price contribution vanishes. A $\beta$-null set of projected terminal germs has $\mu$-null preimage, by the identical occupation calculation with its indicator. Thus zero price on a set of positive $\mu$ mass requires an infinite list at this projection. In fact it cannot occur on any countable union of measurable tail families each having finite lists there. The countability of $\mathcal L(\eta)$ on an individual path does not provide such an enumeration by tail tests. Ordering by a fixed cut time from the end is not invariant on all strict shortenings.
+
+## 3. Pairing the two ends
+
+For a joint edge with both prices positive apply (3) in both projections. Its measure on the two incidence descriptions is respectively $r_x\,d\beta_x$ and $r_y\,d\beta_y$, **including sums over the actual incidences**. In particular the ratio $r_x/r_y$ is the associated change of angular measure on a one-to-one chart. There is no assumption on an ambient parameter derivative or on comparable residual times in the two plane projections. A single positive end suffices to charge an edge there. If there are $j$ repeated histories giving a genuinely coincident projected germ along a common terminal $X$ path with common odd label, their sum of prices is at most one by N125 applied at each sufficiently late point, then passage to the limit and exhaustion of finite sublists. This statement does not cover arbitrary even endpoint histories.
+
+The result does not identify a geometric terminal boundary point with a single Brownian germ. Formula (3) does not assert that all prices are positive. Finite diagram sparsity alone gives neither that property nor a measurable exhaustion of the positive-price graph by finite components. These comparisons use no change of incident wave and do not distinguish a pure and a mixed incident field without further actual terminal information.

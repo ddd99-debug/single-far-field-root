@@ -1,0 +1,99 @@
+# NCY43-14. Alternating contacts with small overshoot and uniform differential tests
+
+This note and NCY43-15–17 concern N299(i) alone. Start on a putative positive common event $E$ with $l\ge2$ direct high labels at one low disk input $x$, as in NCY43-13. Work in the law of one marked physical pole $Q$ with density transform $g(Q)$ up to earlier killing, on a chain chart where the $l$ high and other outputs have a fixed annular gap, using countable final restarts. The common law on $E$ is absolutely continuous with respect to this reference law by N297. One can therefore restrict to its positive-density part when asserting almost-sure statements. Statements here concerning eventual path estimates on $E$ are not claims about *conditional* failure rates. The latter are treated separately below.
+
+## 1. True width and depth
+
+Use $W=U+V$ for the real width of this one tag, with $U,V$ the running maxima of $\Re Q,-\Re Q$ including zero. Write $b$ for the running maximum of $\log^+(1/t(x))$ with floor one, and $n=\log W$. Along the whole terminal path, not just at the original first radial passages, we have
+\[
+       \log b\sim n,\qquad b/W\longrightarrow0.                    \tag{1}
+\]
+Indeed the first relation follows by sandwiching with NCY43-13, using that all high log heights have limiting ratios one. The largest modulus so far among these labels is between $W/2$ and $W^{1+o(1)}$ by the strip and ratio estimates in §2 there. The same upper bound with any fixed exponent $1+\epsilon$ holds up to the first time of a given width. The real positions of every high tag on that prefix are $O(W)$ as proved there. These are ordinary full-prefix estimates, independent of the choice of alternating schedule.
+
+For the second relation one needs the following modification of NCY43-11. Take first passage of tagged width $S=e^m$ in place of $H_m$, with integer $m$. Up to it both signed budgets are at most $|h| S$ using the one tag, and the whole prefix fits radial size $S^{1+\epsilon}$ a.s. for fixed sufficiently small $\epsilon>0$. The argument in §2 of NCY43-13 gives the initial derivative upper price $|h| S+o(S)$ throughout the enlarged exterior annulus. Take a first unsigned race among all labels at level $C_* S$, with $C_*$ larger than the fixed upper bound on the preceding real positions divided by $S$. The previous estimate for those real positions supplies a fixed bound such as $4e$ for all large $m$, so $C_*$ can be fixed. Take a second race at $J S$ with $J\gg C_*$. Use radial buffer $S^{1+2\epsilon}$, not $C_0S$. The sine logarithm still costs $o(S)$ and all polynomial losses in the analytic norms are harmless. On $b\ge\eta S$ at the initial width, (2) and (3) of NCY43-11 therefore hold with the same exponential precision. At successful races the signed real positions now differ from the winning line by at most $O(\log S)$, sufficient for both the lower bound and the exit-sign probabilities.
+
+For the conditional choice of these races in §2 of that proof one may impose at both successful times $\log|q_i|=(1+o(1))\log S$, since their signed widths and the strip estimates imply this on the common event. More precisely take any fixed suitably small relative tolerance on these logs and then argue on the event of eventual compliance. At the starting width passage all tagged moduli are at most $S^{1+\epsilon}$ on the event, so conditional radial exit loss is exponentially small by the strip estimate, also under the sum transform (its initial value is at least $\log S-O(1)$). For the second race choose the first successful contact with moduli $\le S^{1+\epsilon}$ by the same terminal prediction argument. The ratio of sum densities at the two successful contacts can be taken as close to one as desired by the fixed tolerance. The log upper bound for the exponential tests on any failure is still $2 k J S+O(\log S)$. Hence the argument of NCY43-11 proves $b/S\to0$ at these width passages. Monotonicity between successive widths proves (1). The event $b/W\to0$ would not follow merely by bounding the modulus by $W^{1+o(1)}$ in (1) of NCY43-11.
+
+## 2. The schedule
+
+After an ordinary positive record start, choose successive opposite real records as in NCY43-13. At the $j$th record let
+\[
+ b_j=b(T_j),\quad W_j=W(T_j),\quad n_j=\log W_j,\quad
+ d_j=\log(W_j/b_j),\quad L_j=\min(d_j/32,\,3\log n_j).
+\]
+While the quantities are not large enough use the same definitions with floors $n_j\ge3$ inside the logarithm and $L_j\ge1$. Thus on $E$, $L_j\to\infty$. Draw a fresh uniform $\theta_j$ in $[\delta_j,2\delta_j]$, $\delta_j=e^{-4L_j}$, and move from a positive record to $-V-\theta_j W_j$, or from a negative one to $U+\theta_j W_j$. Include a fresh independent uniform level chosen between the fractions $0.45$ and $0.55$ of the interval $[-V,U]$ for an interior probe. Further probe levels in NCY43-16 may be drawn in the same way. These are independent numerical tests of the paths, not extra incident directions.
+
+Always $W_{j+1}/W_j\ge1+\delta_j$, so $n_j\ge c j^{1/13}$ eventually on surviving paths. On $E$ the schedule continues indefinitely by the pole motion. The same elementary strip argument as before gives
+\[
+               g(Q(T_j))=n_j+O(\log n_j).                          \tag{2}
+\]
+Here are quantitative details. Up to tagged real width $e^{m+1}$ the imaginary displacement is at most $m^2 e^{m+1}$ eventually by summability in the strip. A switch starting with $e^m\le W_j<e^{m+1}$ cannot reach width $e^{m+1}m^6$ before the next contact except on a summable sequence of events in $m$. To check this, start at the first of either real modulus $e^{m-1}$. The ordinary interval probability to reach a specified real side of size $e^{m+1}m^6/2$ before the opposite side $3e^{m+1}$ is $O(m^{-6})$. Before this test the imaginary cutoff $e^{m+1}m^9$ loses summably little under the transform by the strip estimate, and the remaining transform factor from a fixed ordinary start is $O(m)$ at exit. This covers all switches in that band by the running record property. Thus the new tagged real magnitude is at least $n_{j-1}^{-12}W_{j-1}$ and the new width is at most a polynomial in $n_{j-1}$ times $W_{j-1}$. This proves (2).
+
+## 3. Symmetric observables
+
+On a separated high cluster take the following finite list of holomorphic differentials in the original input coordinate $x$, for $0\le p,r<l$:
+\[
+       F_{h,p,r}=\sum_{i,j=1}^l q_i^p q_j^r
+       \left(q_i'-q_j'+
+         \frac1{2h}\left[\frac{q_i'-a'}{q_i-a}
+                              -\frac{q_j'-a'}{q_j-a}\right]\right).
+                                                                    \tag{3}
+\]
+Primes now denote differentiation in $x$, $a=\psi(x)$ and $h=\pm k/2$. Put $u_h=\log^+\max_{p,r}|F_{h,p,r}|$. These functions are subharmonic. The expressions are holomorphic through collisions: they are products and sums of the power sums, their derivatives and the logarithmic derivative of $\prod(q_i-a)$, by polynomial division. The pair $p=1,r=0$ gives the weighted sum underlying NCY43-12.
+
+In a buffered region where all high moduli are at most $e^{C n}$, $n$ the initial log width of a test, and the remaining outputs stay bounded with a fixed physical gap, the estimate is
+\[
+                              u_h\le b+C' n.                       \tag{4}
+\]
+Indeed normalize the current low coordinate by its own depth. The positive total opposite height has size $O(n)$ there, hence on a fixed buffered normalized disk by Harnack, so the symmetric coefficients have polynomial bounds in $e^n$. Use root perturbation and Cauchy as in NCY43-12 §4, then change the linear differential to the original coordinate.
+
+Here are two quantitative facts at observed test times, with $n=n_j$, $b=b_j$ at the start of the test. On $E$ they are valid eventually apart from the explicitly randomized depth loss in the next section:
+* At a signed record of the tag in a switch with retained depth and signed growth as specified in §4, the signed $u_h$ is small, and $u_{-h}$ is large.
+* At the interior probe before the next contact, if $b_{\rm probe}\le 2b$ and the high moduli have stayed below $e^{2n}$, then
+\[
+               \max(u_+,u_-)\ge 0.99 b .                            \tag{5}
+\]
+The same bound with $1-o(1)$ holds under the same conditions.
+
+We give the general lower-bound calculation. At a normalized point $z=(x-x_*)/t_*$, let the absolute values of the high differences be at least $e^{-\lambda b}$ and the modulus of the normalized derivative of the tag be at least $e^{-\lambda b}$, with $\lambda b\gg n$. Inverting the two Vandermonde matrices in (3) loses at most $e^{C_l\lambda b+O(n)}$. If all the normalized differentials were smaller than $e^{-C'_l\lambda b-C''n}$, with fixed sufficiently large constants, each derivative difference and each difference of logarithmic derivatives would be that small up to the inversion loss. Together they give, for any other root $q_i$,
+\[
+     (q_Q'-a')\,\frac{q_i-Q}{(Q-a)(q_i-a)}
+\]
+up to the ordinary derivative difference divided by a denominator. Here $q_Q'$ denotes the derivative of the tag in normalized coordinates. This contradicts its lower bound, since $|a'|\le e^{-(1-o(1))b}$ on these portions. Thus at least one unscaled log is at least the current negative log depth minus $C'''_l\lambda b+O(n)$. This uses no alignment of the arguments.
+
+For (5) take an arbitrarily small constant $\lambda$. The separation requirement at the probe holds almost surely eventually whenever the starting gate is separated by a fixed constant. In the tagged law from that start stop at height cutoff $|q_i|=e^{2n}$, loss of the gap, the probe or a first decrease of the high discriminant modulus to $e^{-\lambda b/2}$. In ordinary law the last event costs at most $O(n/(\lambda b))$ by subharmonic sampling of the log discriminant, since its initial log is bounded below and its log upper bound is $O(n)$. Stopping at the small level gives a bounded lower truncation. The endpoint tag density is at most a fixed multiple of its initial value by (2). This is summable along the event, as $b=e^{(1+o(1))n}$ and $n\ge c j^{1/13}$. One can impose deterministic observed lower bounds $b\ge e^{n/2},g(Q)\ge n/2$ before summing. The product bound and the upper moduli imply the desired individual separations for large $n$. We only use (5) at separated starting gates.
+
+For the derivative lower bound, apply the inverse approximation argument of NCY43-12 §3 at the independent interior real level. In normalized low coordinates, if the separations at that point are only $e^{-\lambda b}$, take the inverse exclusion radius $e^{-\lambda b}$ and a correspondingly smaller low disk. The large-group coefficients are bounded by $e^{C n}$ on fixed normalized disks by the height argument above. The tag is therefore simple with a buffer of radius at least $e^{-C_l\lambda b-O(n)}$ by root perturbation. The list of online disks through the log-depth band of the probe, including $b_{\rm probe}\le2b$, has size polynomial in $b$. Use Taylor precision $e^{-A b}$ for a sufficiently large constant $A$, and the same inverse-polynomial proof allowing this smaller radius. After a further shrink to keep the tag in the inverse disk, differentiating the coherent approximation still has exponentially small error. This gives the normalized derivative lower bound up to a fixed factor. The probability of the excluded real levels is bounded by a fixed polynomial in the dyadic depth-band index times $e^{-\lambda b/3}$ (the band index here is the dyadic *value*, not its logarithm). Condition on the original path and earlier randomizations and use all online charts up to the indicated depth; the current probe level was independent. These losses are summable on the event under study. This proves (5).
+
+## 4. Quantitative signed estimate and predictable losses
+
+For a switch use $L=L_j,\ b=b_j,\ W=W_j$, put $r=e^L$ and let $h$ be the sign sought at $T_{j+1}$. Use a test of the depth increase over the last real advance of length $\ell=e^{-10L}W$. Truncate the prospective log depth function at $rb$. The input level for the adverse test is uniform on an interval of length $e^{-4L}W$. As in NCY43-13 §3 the conditional probability that this last advance costs more than $e^{-3L}b$ in the truncated log depth is at most
+\[
+                 \frac{ e^{-10L}W\,e^Lb}{e^{-4L}W\,e^{-3L}b}
+                         =e^{-2L}.                                  \tag{6}
+\]
+This conditional probability is given the past **before** drawing the new uniform level. The proof conditions additionally on the future path of the analytic coordinates, which does not depend on that draw. The test uses only the path up to that contact. Use the analogous convention for a fresh real gate which extends the *current* signed record by a uniform distance in the same interval. This second gate, on the original side of the strip, is used only if reached before the scheduled opposite contact. One may define the adverse test with the underlying unconstrained first hit and then retain only the paths of interest.
+
+On $E$ eventually at either such contact reached with $b_{\rm hit}\le rb$, and without the indicated adverse test, the following holds provided the intervening moduli remain below $W n^{20}$ and the previous real widths and high moduli are in their eventual prefix bounds:
+\[
+  u_h\le C e^{-3L}b,\qquad u_{-h}\ge b_{\rm hit}-C e^{-3L}b,\qquad
+                        \min_{i\ne j}|q_i-q_j|\ge c_0 .            \tag{7}
+\]
+Here the threshold in the no-adverse test bounds an *additive* increment, and $b/W=e^{-d_j}\le e^{-32L}$ for large $j$. All contacts are a signed distance at least $e^{-4L}W\ge n^{-12}W$ beyond the old signed maximum. In particular the primitive sine loss $O(\sqrt W\,n^{O(1)})$ is negligible on the growing side.
+
+To justify the small error in (7), in the cone of NCY43-02 one may use $|\log|\psi'||\le C B^{3/4}$ at negative log depth $B$ eventually. Indeed (2)–(3) there for $\log|z^2\psi'(z)|$ use $\alpha$ a sufficiently small multiple of $B^{-1/4}$ in the exponential moment. The initial upper-solution constant grows at most polynomially in $1/\alpha$ by the displayed differential inequality there. This gives summable exceptional bounds $C\operatorname{poly}(B)e^{-c\sqrt B}$ after the cone enlargement and application of the log measure bound. Thus the Cayley estimates for the remaining physical drift and martingale clock at running depth $B$ are respectively
+\[
+                   e^{-B+O(B^{3/4})},\qquad e^{-2B+O(B^{3/4})}.
+\]
+The $O(\log B)$ phase of the dyadic time bands is absorbed. These estimates hold for all late times on the restricted paths. Because $b=e^{(1+o(1))n}$ and $e^L\le n^3$, all the power losses here, and all fixed polynomial losses in $n$, are $o(e^{-4L}b)$ on the retained portions.
+
+Apply the derivative-price calculation in §3 of NCY43-13 with the true signed level $L_*$ and the preceding contact. The latter derivative log is at most $|h|(L_*-\ell/2)$ in the enlarged exterior annulus. In fact until that contact the current signed maximum is at most $L_*-\ell$ and the earlier moduli lie below $W^{1+\epsilon}$ for small fixed $\epsilon$, by the whole-prefix estimate. The power saving in NCY43-05 and the frozen stochastic transfer at its deep cutoff are $o(\ell)$ as $\ell\ge W n^{-30}$. The subsequent clock estimate just proved and (6) give
+\[
+         \log\sup_q |Z_{h,q}|
+                   \le |h|L_*-b_{\rm hit}+C e^{-3L} b.             \tag{8}
+\]
+For clarity the square estimates can be made simultaneously without anticipating random levels. At integer bands $m\le n<m+1$ use integer-rounded lower and upper real budgets, moving the lower start inward by at most two units to stay within the tested last advance. Use integer brackets on $b$, $b_{\rm hit}$ and on the allowed loss $e^{-3L}b$. On relevant paths the first two are between $e^{m/2}$ and $e^{2m}$, the last exceeds $e^{m/3}$ eventually. Use annulus size $e^{(1+\epsilon)m}$ times a large fixed constant, and the initial lower-gate bound from the coarse cutoff estimate, with a further bounded shrink in the gap if needed. At the lower start the remaining stopped clock and drift cutoffs have exponents $-2 b_{\rm hit}+4 e^{-3L}b$ and $-b_{\rm hit}+2 e^{-3L}b$ after rounding. The norm cutoff has log $|h|L_*-b_{\rm hit}+6 e^{-3L}b$. The initial bound is negligible by $\ell/b_{\rm hit}\to\infty$, the martingale failure probability is at most $\exp(Cm-c e^{m/3})$, and the drift term is absorbed. The number of budget and annulus choices is at most exponential in $m$. Uniform estimates of the initial price after the earlier cutoff follow in the same way as NCY43-13, with summable losses from the arbitrarily large polynomial cutoff there. Hence the stated tests hold almost surely eventually on the restricted event.
+
+Use now the genuine signed primitive equations as in NCY43-12 §2. At each tested point the roots have signed real parts within $O(\log W)$ of the line, and are separated by a fixed small constant. For the latter assertion integration over a short segment at a possible collision uses (8) and the fixed nonzero $h$ just as in NCY43-09; opposite signs cannot coalesce. All normalized derivative and rational-coefficient upper bounds have logarithm $O(n)$. Differentiating the **difference** of the two primitives in normalized low coordinates gives the upper inequality of (7) after multiplying by the polynomial weights in (3) and changing to $x$. For the lower inequality take the derivative test of §3 with $\lambda b$ replaced by $e^{-3L}b$. The excluded inverse bands are summable by the same polynomial approximation, since $e^{-3L}b\ge e^{m/3}$, all preceding low charts up to depth $e^{2m}$ number at most $e^{O(m)}$, and the relevant signed level was an independent uniform draw of length $\ge W n^{-12}$. Together with the fixed separation, the Vandermonde estimate gives (7). All constants may be replaced by a deterministic larger factor or by the weaker tolerance $e^{-2L}b$ eventually. None of these inequalities identifies the two moving high roots or selects their angular inverses across a true branch point.
+
+**Predictable-loss convention.** Later we use a bounded number of failure indicators per switch which occur only finitely often on $E$, besides (6) and specified ordinary height or width cutoffs. Their reference-law conditional probabilities at the start of the switch are summable almost surely on $E$. Indeed for events observable by the end of the switch this is the conditional Borel–Cantelli implication. For completeness, if $p_j$ are the predictions, the martingale differences divided by $1+\sum_{i\le j}p_i$ have summable conditional variances since $\sum p_j/(1+\sum_{i\le j}p_i)^2\le1$. The normalized differences thus have convergent series, and partial summation implies infinitely many occurrences wherever $\sum p_j=\infty$. One can localize to the tagged terminal law on a complete path space with a cemetery state. Only countably many schedules and fixed chart choices are needed. For example use the indicators of a violation of (7) at the stated successful contacts subject to the no-adverse, depth, buffer and observed initial conditions; take the adverse events (6) separately. The earlier finite-prefix assumptions about radial and real growth used in proving (7) need not be imposed as future restrictions in those indicators, since they hold eventually on $E$. This convention is stronger than claiming an arbitrary prediction error tends to zero and is used only for such eventually absent observable failures.

@@ -1,0 +1,3 @@
+# NAP36-6 clarification on localization
+
+In NAP36-offset §3, the phrase about concentration of the Gaussian masses requires only the single fixed neighborhood of $d$ chosen for each of the two possible growing disks. No concentration at every smaller neighborhood with the same fixed $b_0$ is asserted. The argument to use is (8) after choosing that neighborhood, then taking $b_0$ sufficiently large and fixed, before selecting the dominant sign. The bounded multiplicity observation is dispensable because the $O(s)$ Jensen count already gives (8). With this convention the moments in (7) use the same two weights at every point of the two windows.

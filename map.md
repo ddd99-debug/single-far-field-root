@@ -2,7 +2,23 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[12 月 15 日轴向独立阶段](#axial-20261215) · [本阶段新增成果导读](research/cb3d-axial-20261215/README.md) · [历次研究归档](#archive-20261214) · [合并索引](map-index.tsv)
+[一般轴向严格嵌套 N 导读](research/cb3d-nested-20261216/README.md) · [上一阶段轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="nested-20261216"></a>
+## 2026 年 12 月 16 日一般轴向严格嵌套 N
+
+**INCOMPLETE — OPEN**。按操作者要求暂停。固定系数一的单平面波，$\overline A\subset B$，A 绕平行入射方向的轴旋转不变。B 的同轴性从真实场推出。覆盖碰轴和离轴的合法障碍物。一般 N 仍未判定，没有精确反例，没有完整候选进入独立全链审核。旧长期目标和 X 均未启动。
+
+| 优先阅读 | 本轮研究原稿的范围 |
+|---|---|
+| [完整压力与出射配对](research/cb3d-nested-20261216/NPJ57-exact-pair.md) · [严格差值](research/cb3d-nested-20261216/NPJ57-strict.md) | 双壁间正则化辐射代价的差值有严格量级。这个量不同于实际纯入射压力到壳层法迹像的距离。 |
+| [共同修正的抵消](research/cb3d-nested-20261216/NPJ57-all-orders.md) · [交叉检验](research/cb3d-nested-20261216/NPJ57-mixed.md) | 共同光滑修正对上述差值的影响小于任意固定负幂阶。离开极点的交叉配对仍能测出附加入射，缺少从壳层条件迫使该量为正的证明。 |
+| [真实壁面扰动](research/cb3d-nested-20261216/NVP56-actual-corrugation.md) · [有限点反检验](research/cb3d-nested-20261216/NHC56-finite.md) | 远场收敛与任意有限点的精确检验仍不足以得到两张真实完整零壁。 |
+| [条件性延拓估计](research/cb3d-nested-20261216/N-exponential.md) · [路径长度限制](research/cb3d-nested-20261216/N-discount-record.md) | 单叶有限扩张等前件只在特定延拓情形下使用。长路径和频率相消仍未排除。 |
+
+[详细导读与未证步骤](research/cb3d-nested-20261216/README.md) · [57 轮失败归因](research/cb3d-nested-20261216/rounds.md) · [原稿索引](research/cb3d-nested-20261216/manuscripts.tsv) · [暂停状态](research/cb3d-nested-20261216/STATE_DELTA.json) · [离线包](research/cb3d-nested-20261216/CB-nested-N-20261216.zip)
+
+在合并索引按路径前缀 `research/cb3d-nested-20261216/` 筛选。下方的独立核验结论属于先前各自的数学命题。
 
 <a id="axial-20261215"></a>
 ## 2026 年 12 月 15 日轴向独立阶段

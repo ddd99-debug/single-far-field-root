@@ -1,0 +1,28 @@
+# N88. One turn of an increasing contact and the two real tests
+
+This uses a single smooth signed disk as in N86, with the true prescribed axial plane. Let $x=i/\Phi(a)$ and $y=i/\Phi(c)$ using $a=\rho+iz$, $c=-\rho+iz$. The signed symmetry gives $\Phi(-\bar a)=-\overline{\Phi(a)}$. On the physical locus $y=\bar x$. The covering has a marking $\zeta^2=xy$ chosen positive on that locus. Indeed R1860 §2 gives exactly the parity of the sum of the two windings for reversal of sign, and the two lifts over a real point can be labeled there. Radial interchange $(a,c)\mapsto(c,a)$ keeps $\zeta$, and reflected conjugation $(a,c)\mapsto(-\bar c,-\bar a)$ sends it to $\bar\zeta$. These actions preserve the common zero set of the pair. They agree with the actions on the physical germ by axial symmetry and conjugation, hence on the cover by continuation. The limits on the boundary follow by continuity in the charts in use.
+
+Off the complex axis use the following representative, interchanging $a,c$ if necessary:
+\[
+      x=e^{i(T+h)},\quad y=e^{i(T-h)},\quad \zeta=e^{iT},
+                  \qquad 0<h<\pi .
+\]
+A regular increasing joint graph has local form $h=h(T)$ with $|h'|<1$ and the converse holds. We require actual common zeros on the indicated boundary graph. An identity of boundary angles by itself is insufficient.
+
+## Ordering and the marks on the real wall
+
+For any whole $C^2$ graph in these coordinates, defined for every real $T$, if it is periodic after finitely many turns, then it is $2\pi$-periodic. Indeed the shift by $2\pi$ gives another graph. If they meet, N87 in both local directions gives agreement by connectedness. Otherwise the graphs are strictly ordered, inconsistent with the proposed finite return. Also $h(-T)=h(T)$ since conjugate interchange gives another such graph agreeing at $0$. Thus $h'(\pi)=0$ as well. Distinct whole graphs on the same marked cylinder are strictly ordered, counting a graph only once.
+
+Suppose now the core itself is the actual inner hard wall. No naturality or assumed analyticity is required. In this case the finite-turn assumption may be dropped. At $T=0$ we are on the physical determination of the wall at a nonpolar point. Both entries are zero on the entire line in the $h$ variable. The derivative along a joint graph then forces their $T$ derivatives to vanish. Thus the actual pressure is zero. In detail put $X(s)=i/\Phi$ inverted as a boundary parametrization, i.e. $i/\Phi(X(s))=e^{is}$. At the real slice $x=e^{is}$, $y=e^{-is}$, differentiation in $h$ has coordinate derivatives $(X'(s),-\overline{X'(s)})$. Differentiation in $T$ has derivatives $(X'(s),\overline{X'(s)})$, which is a nonzero imaginary multiple of a real normal direction in these coordinates. The physical gradient therefore vanishes. The same holds at every $2\pi j$. By the real full-wall pressure finiteness of R2467 these heights take only finitely many values, so two shifts meet. This proves the first assertion without assuming a period.
+
+At $T=\pi$ the determination has reversed. Write $U^*=2H-U$ for this opposite determination on real points, $H$ being the entire plane-plus-sine part of the first entry as in NAG-04, and use the corresponding second entry. At this nonpolar point on the wall
+\[
+                H=0,\qquad 2\partial_\nu H=q_A .
+\]
+Indeed $U^*=0$, while the physical $U$ is zero by the real wall condition. Since $h'(\pi)=0$, the $T$ derivative of $U^*$ vanishes and gives the second equality by the normal-coordinate computation just made. The opposite entry also vanishes. The two entire entries have only finitely many common complex zeros on any compact set by NAG-04. In particular the number of whole graphs is bounded separately by the number of physical pressure zeros on the selected open signed half and the number of opposite real points passing the displayed tests on the other open half. The ordering gives the matching order of the two lists when restricted to those used. These conclusions use whole graphs, not a continuation of every open arc to a whole graph.
+
+## A forbidden analytic half-turn
+
+More generally, even without a hard boundary on the smooth disk core, suppose a full analytic angular graph is carried by an open common curve collar up to the edge, and interchanging the two coordinates maps that **projected** graph to itself. Writing the graph as $y=T_0(x)$, this gives an orientation-preserving involution of the circle. The identity case would give the axis, excluded by N86. Otherwise it is fixed-point-free, since an increasing involution of an interval fixing one end cannot move any point. Choose its increasing lift $\phi$ with $s<\phi(s)<s+2\pi$. Then $\phi(\phi(s))=s+2\pi$. Following the graph in the first angle from $s$ to $\phi(s)$ exchanges the two ends and increases the sum of the arguments by $2\pi$. Consequently it reverses the sign of the square root relative to the interchange action. For analytic angular graphs this comparison holds on the open side as well, by analytic uniqueness of the involution identity and local preservation of the open side by the positive derivative. Thus both marks would carry the same open complex zero curve, contrary to NAG-04. Equivalently the argument on any compact portion of the collar gives a common curve of the two invariant entire terms.
+
+No step proves that two nested real walls give a full increasing contact graph with this symmetry, or even a whole graph. Local joint arcs can end, and a closed graph may be carried by just one determination with a different swapped projection. A toroidal continuation need not have the two-sheet covering used here.

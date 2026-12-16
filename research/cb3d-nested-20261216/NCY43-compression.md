@@ -1,0 +1,46 @@
+# NCY43-05. Compressing the true low trajectory before a high record
+
+Use an actual active edge of N293–N295 on its final interval. Write $x$ for the low disk variable, $a=\psi(x)$ and $Q$ for the **physical** pole variable, $Q=\psi(y)$. Suppose the trajectory law on the event in question is absolutely continuous both with respect to a pole $t(y)$ transform in the high slot and to a Poisson mixture in the low slot whose final angles satisfy NCY43-02. The following proof also applies to a finite restriction of either law. Work on tails where $a$ is bounded and $|Q|>2T_0$, $T_0$ a large fixed number exceeding the low disk and all chosen test positions. One may make countably many regular restarts. Put $h=\pm k/2$ in the signed $a,q$ coordinates of NNT42. Write $Z_h(q,a)=\sqrt{q-a}\,W_h(q,a)$ for the physical cosine trace, with the sign determination of NNT42. Its $q$-dependence for $|q|\ge T_0$ is single valued because the weight and the cosine signs cancel around infinity.
+
+Use a large scale $S$, fixed $K>10$, and consider a prefix ending **no later than** the first time $t(x)=S^{-K}$, with $|Q|\le C_0S$ and $\Re(hQ)\le H$ on it, $H\ge0$. Then along almost every such trajectory, for all large scales and all these prefixes,
+\[
+ \log\left(2+\sup_{T_0\le |q|\le C_1S}
+                      (|Z_h(q,a)|+|Z_{h,q}(q,a)|)\right)
+              \le H+O(S^{1-\gamma}),                              \tag{1}
+\]
+where $C_1>C_0+2$ is fixed and one can take $\gamma=1/(10P)$ for the exponent $P\ge1$ of NNT42. The implicit constant can depend on the path, the ordinary start and the fixed parameters. Both physical signs obey the estimate. No finite total variation of the Brownian path is assumed.
+
+## 1. Only a polylogarithmic number of low disks is needed
+
+For a Poisson-conditioned disk path, before first reaching depth $S^{-K}$, its tail can be divided into at most $(\log S)^{C}$ successive intervals, each staying in a disk of Euclidean radius $c t_0$ with $c$ an arbitrarily small fixed constant, $t_0$ the initial depth of the interval. Use disks with a fixed larger buffer still in the disk collar. This holds for every sufficiently large $S$ almost surely. Here is an explicit verification. Use the Cayley time and coordinates of NCY43-03. On the time band $[2^n,2^{n+1}]$ the imaginary part is at least $2^{n/2}/n^2$ and the modulus at most $C n 2^{n/2}$ a.s. eventually. Divide into $O(n^{10})$ subintervals. The maximum displacement on each is at most $2^{n/2}/n^3$ eventually by the Gaussian maximal estimate and summability, since the Bessel coordinate is the norm of three independent Brownian coordinates. The inverse Cayley image therefore lies in an arbitrarily small fixed fraction of its initial boundary depth on each piece. Moreover $-\log t(x)\asymp n$ there, so only $O(\log S)$ such dyadic bands are needed. The initial compact time interval requires only finitely many pieces. These assertions are path properties and transfer to the law in the statement.
+
+On each buffered low disk use $x=x_0+c_1t_0 z$ with the path in $|z|<1/2$, buffer $|z|<4$. We can and do make $c_1$ small. The angular and derivative bounds in NCY43-02 hold on these enlarged disks eventually by the same cone proof (a fixed enlargement of the logarithmic cone is harmless). In particular $|\psi'|\le C t_0^{-1/4}$ there. The low physical position is bounded on the buffered disks.
+
+## 2. Short replacement of a segment inside one disk
+
+As in NCY43-04 approximate the true monic equation in $Q$ by a polynomial $P_0(z,Q)$ of degree $O(\log S)$ in $z$ and fixed degree in $Q$, with residual $O(S^{-B})$ on $|z|\le 1$ at every point of the original segment. Here $B$ is a sufficiently large fixed integer, using $t_0\ge c S^{-K}$. Keep the following compact semialgebraic region in four real variables:
+\[
+ |z|\le1,\quad 2T_0\le |Q|\le C_0S,\quad
+ \Re(hQ)\le H,\qquad |P_0(z,Q)|\le C S^{-B}.
+\]
+The original path lies in a single connected component. Project the region to the $z$ plane. Its two projected endpoints can be joined **in this projection** by a curve of length at most $(\log S)^{C'}$ uniformly in all the coefficients and bounds. In particular the replacement need not track the same analytic root. Only the existence of one genuine output obeying the bounds with $o(1)$ margin is used at each point. This existence follows from the monic equation in $Q$ and the Taylor error, since one of the exact roots differs by $O(S^{-B'/d})$ for any desired fixed $B'$ by choosing $B$ and the order sufficiently large. The genuine outputs have $|Q|>T_0$.
+
+For clarity, the elementary semialgebraic complexity fact used here follows by cylindrical decomposition in the fixed dimension four. A list of $s$ real polynomials of degree $D$ admits sign-invariant cylindrical cells using $(sD)^{O(1)}$ polynomials and cells in fixed dimension. One can use the following construction to handle degenerate coefficients. At each projection in the last variable retain all coefficients, and for each possible degree retain the principal subresultant coefficients with the derivative and with every other possible truncated polynomial. The Sylvester determinant sizes are $O(D)$, so degrees, counts and recursion over the fixed number of variables are polynomial. On a base cell the nonzero polynomial degrees and degrees of the relevant greatest common divisors are constant. This gives constant numbers of distinct roots, hence continuous real root sections with constant multiplicities by local separation of the distinct roots; the pairwise greatest common divisors prevent changing coincidences. A polynomial identically zero in the fiber on that cell is discarded there. Cutting in the ordered sections gives the next level of cells. Thus the indicated existential projection to the first two variables is a union of polynomially many planar sections, bands and vertical pieces. Refine its planar sections into monotone arcs. For instance factor their defining polynomials into square-free irreducible factors first, then split at critical points in either projection and at intersections by the ordinary polynomial degree bound. Horizontal and vertical pieces need no such split. Inside the unit disk each monotone arc has length bounded by its total coordinate variation, at most four. One may include the unit disk and a bounding square among the original tests. The closure of a planar band between monotone sections has connecting paths of bounded length using its boundary and vertical segments. Since the projected set is compact, all these cell closures stay inside it. The finite union of closures in a connected component is connected by a chain of pairwise meeting closures, with no repeats needed. This proves the length bound, also for the lower-dimensional components.
+
+The resulting physical length in one disk is at most $C t_0^{3/4}(\log S)^{C'}$. The artificial path remains in the physical domain. On a given replacement the same $q$-analytic determination of $Z_h$ continued in $a$ can be used regardless of which output supplies the estimate. A change of determination in $a$ only changes the cosine sign, and the replacement is homotopic to the original segment within the buffered low disk. No root on an artificially continued sheet is being inserted.
+
+## 3. Two norms and the genuine mixed equation
+
+For each replacement set
+\[
+ M=\sup_{T_0\le |q|\le C_1 S} e^{-\epsilon |q|} |Z_{h,q}(q,a)|.
+\]
+Use $\epsilon=0$ if $t_0\le S^{-1/(3P)}$ and $\epsilon=S^{-1/2}$ otherwise. In the latter case **all** actual outputs in the disk have modulus at most $C S^{1/3}$ by NNT42. At any point on the replacement use the nearby genuine root and (1) of NNT42. The value of $Z_h$ there is bounded by $\exp(H+C\sqrt S+C\log S)$ by the entire sine term, the exact unit plane and bounded low position. Join that root to any test $q$ in the annulus by taking a radial segment to $T_0$, turning on the fixed circle, and proceeding radially to $q$. The integral of the derivative, multiplied by $e^{-\epsilon |q|}$ at its endpoint, gives
+\[
+ \sup e^{-\epsilon |q|}|Z_h(q,a)|
+    \le e^{H+C\sqrt S+C\log S}+C L M,\quad
+ L=\begin{cases}S&\epsilon=0,\\ \sqrt S&\epsilon>0.\end{cases}
+\]
+Indeed the initial leg in the second case costs $O(S^{1/3} e^{C S^{-1/6}})$ and the final one at most $1/\epsilon$. The $q$ annulus and its weight are fixed within the replacement. By the exact equation $Z_{h,qa}=V(q-a)Z_h$ with bounded $V$, Gronwall on this rectifiable path adds at most $C L$ times its physical length to the log cost, up to additive logarithmic constants. Switching norms costs at most $C_1\sqrt S$. Initial data at the fixed start cost $O(\sqrt S+\log S)$ on the far annulus by the compact-anchor estimate of NNT42 and Cauchy. In the first norm $S t_0^{3/4}\le S^{1-1/(4P)}$. Summing over the polylogarithmic list proves (1).
+
+The same reasoning applies up to every point of every prefix, with $H$ the running true signed maximum rather than any bound on the artificial restarts. The estimate has no assertion about locations of inverse ramification. It is compatible with subsequent logarithmic energy averaging, but the exponent $\gamma$ alone does not suffice to resolve the lattice condition at a small terminal end.

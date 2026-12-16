@@ -1,0 +1,27 @@
+# NRY47-6. A necessary through relation in a dense block, and the mixed test
+
+## 1. The finite diagram implication
+
+Under NRY47-5 take an inclusion-minimal nonempty witness $I$ with $e\ge2n$. Every proper nonempty subset spans at most $2|J|-1$ edges. Hence this diagram is connected and has no bridge: a split into two nonempty sets with at most one edge across it would give at most $2n-1$ edges. Every vertex has degree at least three by minimality. All its heights are comparable on the common path.
+
+Some pair of its distinct physical coordinates must have a through-analytic local diffeomorphism almost surely on the indicated events. Indeed use the genuine single-input equations of NSC22-01 and the Lie space of N258, applied to the diagram itself with its marks omitted. Retention of the actual differential and the differentiated identities is as in N161. The diagram consists of distinct projected germs with distinct opposite arguments at every vertex. After folding, the fields and regular equations use the same signed coordinates at both ends by NRS-8 and exchange; N256, N258 use nonzero incidence constants and do not require opposite color classes for their count. Each true coordinate partial on an ordinary edge is nonzero as a germ by independence and Cauchy uniqueness. If all coordinate rows were pairwise nonproportional on the Lie space, N258 §1 and N256 with zero marks would give $e\le2n-1$.
+
+For the proportional pair apply N258 §3. The only use of a retained mark or nonzero closure coefficient there, in deriving throughness for two **low** coordinates, is to secure finite limiting states and regular pivots. These already hold here by NRY47-3 since the actual block has finite reach of an ordinary mark, even if that mark is far outside the block. A genuine analytic control normalized by $D x_i=1$ then has a uniform existence disk near the limiting state. The Lie-space proportionality identifies all Taylor coefficients of the actual $x_j(x_i)$ with those of this flow by N258 (2). This gives the through germ and its local invertibility as there. In particular this step does not apply a count on a larger diagram while ignoring additional unpriced vertices in its right side.
+
+These two low coordinates need not be joined by an edge. A through relation by itself neither extends either input nor identifies any two full profiles in NRY47-1. The comparisons therefore stop before an exclusion of this finite diagram.
+
+## 2. Why the forward-belt mixed test does not have the input estimate
+
+The full profiles in NRY47-1 used an ordinary fixed first coordinate and a large second coordinate $t$. After the unit plane, the sine and cosine compact-source remainder has an upper bound $\exp(C\sqrt{|t|})$, allowing polynomial prefactors. In R998 the input is $p+Hh$ with nonzero smooth zonal $h$ supported in a proper forward belt. The additional entire incident term **cannot** obey this same bound at any fixed low coordinate, even allowing an arbitrary finite constant and polynomial prefactors.
+
+Here is the verification. First let $a=0$ in the entire field itself. In signed coordinates $\rho=(a-t)/2,\ iz=(a+t)/2$, the azimuthal average of the Taylor term of order $l$ of the mixed incident wave is
+\[
+     \frac{(k t/2)^l}{l!}\frac1{2\pi}\int_0^{2\pi}
+      \big(\sigma-i\sqrt{1-\sigma^2}\cos\varphi\big)^l d\varphi
+        =\frac{(k t/2)^l}{l!}P_l(\sigma).
+\]
+Indeed the ordinary generating function of the averaged powers, by the elementary cosine integral for small parameter $q$, is $(1-2\sigma q+q^2)^{-1/2}$. Thus the field's Taylor coefficients at this fixed coordinate include the moments $\int_{-1}^1 h(\sigma)P_l(\sigma)d\sigma$ with the indicated exponential-series factor and the azimuthal constant. A global $\exp(C\sqrt{|t|})$ bound with polynomial factors implies via Cauchy at radius $l^2$ that the $l$-th roots of the absolute moments are $O(1/l)$. The Legendre series then converges normally on every compact complex disk by the same generating function, since on each such disk the Legendre polynomials grow at most geometrically in degree. It equals $h$ on the real segment by orthogonality and polynomial density. The missing open subinterval would force $h=0$.
+
+For general fixed $a$, suppose the estimate held there. The extra **entire** wave exists along a fixed compact path between $a$ and zero, independently of whether zero lies in the physical chart. Weight it by $\sqrt{t-a}$ in the corresponding variable. Take a large common anchor $t_0$ and paths to all large $t$ outside a disk separating them from the compact path, of lengths $O(1+|t|)$. The mixed coefficient is uniformly bounded. The Riemann rectangle iteration for the weighted equation from these two traces has its $n$-th term bounded by the initial supremum times $(C_1(1+|t|))^n/(n!)^2$ by ordering both integrals. Summation costs at most $\exp(C_2\sqrt{1+|t|})$. Both turns of the square root have the same bound. This propagates the proposed estimate to zero, a contradiction. Consequently it also cannot hold after adding a compact-source remainder satisfying that bound on its own.
+
+This is an explicit separation of a premise in the proof, not an assertion that every conclusion of the partial graph lemmas fails under an alternative mixed argument. R998 remains an actual mixed double wall and is not a counterexample to the requested pure experiment.

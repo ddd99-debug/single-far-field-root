@@ -1,0 +1,19 @@
+# NEL55-F1. What the successive test does and does not rule out
+
+Only the finite expanding one-sheet physical option is covered. NEL55-05..07 use N442 §1, N446 part 1 and N456 directly. The earlier exploratory NEL55-01..04 are not prerequisites of that pressure-tail conclusion.
+
+## A selected branch changing type
+
+At an early trial a chosen output that enters the compact cut and is later low at the root hit pays $C p(n-1)$ from that cut, as in NEL55-01. The claim would be false as an inference from the one-coordinate marginal if it were charged whenever it later becomes **high**. Indeed from a fixed physical circle in a punctured disk the chance to reach a very large radius $n$ before the outer disk circle is comparable to $1/\log n$ by harmonicity of the radial log. This cost does not carry the short-pressure factor. Nor can different high motions be declared independent. The worst-case branching bound in NEL55-01 improves the elementary square root only in a range of $\lambda$ or with extra leaf estimates.
+
+NEL55-05 avoids this specific gap. When an input crosses the inner cut by its own intermediate deadline, charge it only for that loss. Irrespective of its subsequent status, another test then starts later in the *same root marginal*. If the initially selected inputs are still in the collar at that deadline, the actual physical transfer and their much smaller updated heights control all later losses by an exponential exception. This leaves a fixed small list on which the true low test is unavoidable. No retroactive orientation of a lost branch is used.
+
+## Why the first argument for amplification alone failed
+
+If the $K$ tests of NEL55-05 were used simultaneously as the only global proof, the first root level would have to be far smaller than the final one. For a spacing ratio $R_0>2$ the root price gain could scale as $R_0^{-K}$, which is smaller than the residual $2^{-K}$ in the conditional amplification. In NEL55-06 the outside earlier root test has a fixed positive level ratio **independent of $K$**. Its last compact-or-moderately-deep outputs each receive a new marginal experiment from their current positions, using arbitrary first levels within that separate experiment. The probability of no initial observation in that new experiment has already been paid as an absolute exception, not as a prefactor demanding growth. This separation is necessary.
+
+## Why a fixed linear exponent or an arbitrary entire test does not yet follow
+
+The bound $e^{-c n/\log^{124} n}$ does not imply $e^{-c'n}$ for any $c'>0$. In the current proof the top input is N456. Its rare missing-count, transverse strip and separation errors are controlled at the stated scale only. Taking $J$ directly proportional to $n$ would allow a high radius proportional to $n^2$ under the strip bound. On that radius the sine and exterior trace log costs of order $\sqrt R$ can be proportional to $n$, whereas the three-circle continuation used in N448 from a diameter of order $n$ to a radius of order $R$ can retain only order $n/\log n$ in the negative exponent. A small fixed proportionality constant does not by itself resolve that mismatch. No uniform improvement of this continuation is claimed here.
+
+In the corresponding scalar tail comparison take a nonnegative variable with survival function $e^{-c\sqrt x/\log^{62}(e+x)}$ for all sufficiently large $x$, monotonically extended below that range. A weaker constant in the displayed weight of NEL55-07 is integrable, but $e^{\epsilon\sqrt x}$ fails for every $\epsilon>0$. This tests only what follows by absolute comparison. It is no admissible incidence or double-wall construction. The critical unweighted square-root exponential and the whole original N problem remain unresolved.

@@ -1,0 +1,28 @@
+# N388. Marked confinement to first death, with doubly exponential exceptional probability
+
+In the one-sheet setting of N386 take a simple finite path from one actual ordinary mark to another. Retain the distinct terminal low positions and regular analytic state of N347. Allow any intervening marks, arbitrary height ratios and no shortest assumption. On almost every terminal path, at any sufficiently late trial start put $r=e^{-N}=\max_i s_i$ in the notation of N376. Run a fresh ordinary trial until first genuine circle loss, $|w_0|=r^{9/10}$, or small fixed state and angular buffers. For some $\gamma>0$ depending on the finite length, except with probability at most $\exp(-\exp(N^\gamma))$, throughout this trial including limits,
+\[
+          \max_i |w_i|+\|\mathcal Z-\mathcal Z_*\|\le \exp(-N^\gamma).
+                                                               \tag{1}
+\]
+In particular fixed buffers are retained. Either endpoint may be used. The initial path and the several trial laws play different roles. The estimate is conditional on a typical initial path, with its terminal data fixed. No uniformity in those data is asserted.
+
+## 1. Stopping and comparison
+
+Use N369 §1 up to the first genuine loss, omitting its last paragraph. Ordinary continuations to that stop still hold since minimality was used only to prohibit proper dying blocks. On the observed path, in every projection the angular argument is $O(s_i\log^4(1/s_i))$ and the remaining physical clock is bounded by $s_i^{2-o(1)}$ by N365 §1. Thus all starting errors in the state are $O(r^{1/2})$ using the combined-clock estimate there and N347. No conversion of a smallest height to its neighbors is involved.
+
+Starting with $M_0=.9N$, choose $n_j,R_j$ from N386 with $M=M_{j-1}$ and set $M_j=-\log(4R_j)$. Thus all $M_i$ grow at least as a fixed positive power of $N$, and each successor is much smaller than the preceding one. Stop also at the first $|w_i|=e^{-M_i}$. As in N378, on each cap the area of the univalent physical image is $\le C e^{-M_i}$, so the chance of accumulating physical clock $e^{-3M_i/4}$ before stop is $\le C\exp(-c e^{M_i/4})$. By N367 §1 with bounded coefficients, each physical position and each independent evaluation memory is within $e^{-M_i/4}$ of its terminal data up to this stop, except with probability $\le C\exp(-c e^{M_i/4})$, changing constants. The whole state is within $e^{-M_m/4}$ by the same bound for combined clocks. Use a finite number of independent evaluation charts. In particular the free inputs need only satisfy this last common bound. These conclusions exclude fixed buffer exit on the retained trials.
+
+If some $j\ge1$ achieves the first angular stop, use exactly the three subtraction formulas of N378 with $M=M_{j-1}$. All non-input errors from the earlier slots are $O(e^{-M/4})$. The final slot uses its **current** intrinsic data, and the starting mark uses its **current** ordinary argument in the terminal profile. The intermediate input increments cancel with the exact incidence factors. Consequently $|H_*(w_j)|\le C e^{-M/4}$ up to the stop. This is valid all the way down to arbitrarily small positive depth since the intrinsic data stay in the stipulated buffers and the current determination belongs to the actual component. From the initial angular bound a crossing of N386 would have occurred, which is impossible. A simultaneous limiting angular exit at circle loss can be treated by taking closed crossings strictly inside $[2,4]$, for example $[2.25,3.75]$, in N386 §3. This proves (1), decreasing $\gamma$.
+
+## 2. Consequences with and without ordering
+
+On shortest paths of N369 there is simultaneous death with comparable initial heights by NRY47-2. For any finite directed path **starting at a mark** in the expanding collar, extend its terminal germ to a second marked endpoint if necessary by N349 §1. In this case $s_i\ge\lambda^i s_0$ persists on the trial and the first loss includes slot 0. The initial maximum at $s_0=e^{-n}$ satisfies $N/n\to1$ by NPR47-07 even for such extended paths. Thus in both cases one can start at first input depth $e^{-n}$ and use a smaller input cap $|w_0|\le e^{-.92n}$ in (1), with $n$ in place of $N$ and a reduced exponent. The argument allows proper initial dying blocks on the longer directed paths.
+
+In particular the N380 conclusion about the actual input driver, independent evaluations and starting mark on $|w_0|<4e^{-n}$ holds with bottom
+\[
+                       \epsilon_n=\exp(-\exp(n^\alpha))
+\]
+for some $0<\alpha<\gamma$, and deviations at most $\exp(-n^\beta)$ with $\alpha<\beta<\gamma$. Indeed use the physical, input and primitive tests of N380 successively. The disk-chain cost to disprove a bound is now at least $\exp(-C\exp(n^\alpha))$, which still beats the trial exception. The loss of the input cap does not enter a disk chain inside $|w_0|<2e^{-.95n}$. The harmonic measure argument gives the same $\epsilon_n$ length exception in the input arc of radius $e^{-n}$ for existence of the retained path **up to first loss**. In the directed case the remaining slots may be ordinary at this loss. The presence of genuinely shorter returns is not ruled out by that length estimate. The shortest case retains the full tuple. Without ordering or simultaneity, the fresh input projection might survive another slot, so no such endpoint conclusion is claimed in general.
+
+Purity here is inherited through N386 and N347 from the actual two-plane profile tests. The distinction from a mixed incident wave is required there even though the stopping estimates by themselves involve only holomorphicity, occupation and area.

@@ -1,0 +1,65 @@
+# NCY43-08. Simultaneous signed calibration on the two actual high ends
+
+Use NCY43-07 with a fixed finite forward low chain, $m\ge1$, and high endpoints $A,C$. In the $m=1$ case they are two distinct actual outgoing lifts at the same low input. All low edge equations are the physical NRS-8 equations on their actual determinations, with the unit incident plane and no omitted regular terms. Set $a=a_1$, $c=a_m$ in physical coordinates and use $h=\sigma k/2$, $\sigma=\pm1$. Let $L$ be uniform on $[S,2S]$ independently, and stop at the **first** hit
+\[
+                         \max(\sigma\Re A,\sigma\Re C)=L.
+\]
+Restrict first to prefixes with $|A|,|C|\le C_0S$ up to that time, where $C_0>3$ is fixed. Then outside probability tending to zero as $S\to\infty$, both ends satisfy
+\[
+       \sigma\Re A,\ \sigma\Re C\in[L-O(1),L].                       \tag{1}
+\]
+For $D=A,C$ write $x_D=a,c$, respectively, and $b_D$ for the derivative at $D$ of its own approximant in NCY43-06, including the constant case. Then
+\[
+ \begin{split}
+ & h(C+c-A-a)-h(Cb_C-Ab_A)+\tfrac12\log\frac{C-c}{A-a}\\
+ &\hspace{35mm}=\frac{\pi i}{2}\,N_h+O(S^{-1-\beta/4}),\qquad
+               N_h\equiv m-1\pmod2,\quad |b_D|\le C S^{-1-\beta}.
+                                                                    \tag{2}
+ \end{split}
+\]
+The logarithm may use a bounded argument. Both signs have these estimates at their respective race times, but those are generally different points and different approximants.
+
+## 1. Low transfer at a truncated running maximum
+
+Use the regular formulas of NBC41-01 §1, not its assumption on through coordinates. At each neighboring pair of low vertices the endpoints are distinct a.s. by N297, so fix separated terminal disks and ordinary restarts. Use the same remote test $T$ for the opposite anchor on every slot. The exact weighted odd inputs $E_j=\sqrt{T-a_j}W_h(T,a_j)$ satisfy on each of the $m-1$ edges a relation of the form
+\[
+              E_i=\theta_i E_{i+1}+R_i+\sum_{\ell=i,i+1}
+                   \int K_{i\ell}(a_i,a_{i+1};s) E_\ell(s)\,ds ,
+                 \qquad \theta_i=\pm i_{\mathbb C}.                \tag{3}
+\]
+These kernels are scalar analytic on buffered polydisks and the regular terms are bounded for the fixed restart. The unit factor times $i_{\mathbb C}$ comes from the square-root exchange. Both the plane and the true regular sine term are included in $R_i$. The construction is by opposite compact paths and local separated terminal disks as in NBC41-01. It uses neither an analytic relation between the terminal coordinates nor a finite terminal trace. Use countable buffered localizations and the Hilbert spaces of analytic functions of the first two evaluation arguments on slightly larger disks, so evaluations and the kernels as vectors are bounded. Terms from all earlier fixed compact paths are absorbed in the regular parts.
+
+With $H=|h|L$, $U_S=\sqrt S e^H$, apply NCY43-07, terminating no later than the race time. Its signed interval is from the first contact $\sigma\Re C=L-M$ to the race time if that contact occurred. Put $F=0$ before this interval, and throughout if it was never reached. On the interval use $F$ of NCY43-07 evaluated at $C$. In particular $(E_m-F)/U_S=O(S^{-1-\beta/2})$ uniformly on the full prefix except for probability tending to zero. We claim that for every low slot
+\[
+         E_j/U_S=(\theta_j\cdots\theta_{m-1})F/U_S
+                                    +O(S^{-1-\beta/4})               \tag{4}
+\]
+up to the race outside probability tending to zero. Empty products mean one. Below every estimate on a stochastic integral refers to the whole prefix maximum. The signs or square root choices in the approximants need not be predictable when only known up to a fixed factor on this interval: take both possible signs in the estimates on the two analytic candidates and then use the applicable one.
+
+### The integrated common forcing
+
+First, for each kernel of (3), its integral with the common forcing $F(C)/U_S$ in place of $E_\ell$ is $o_{\Pr}(S^{-1-\beta/3})$. Only the high interval is relevant. Fix the evaluation arguments in the buffered disks. Replace the last kernel argument by $a_{\ell,*}(C)$ using (1) of NCY43-07. The error integrand is $O(S^{-40})$ as a Hilbert-space vector; the low physical martingale clock and drift variation are finite a.s. by NCY43-03 and localizations. Under the corresponding conditioned low law, stop at deterministic bounds for those characteristics and at the displayed integrand bound. The Hilbert square estimate and drift variation then prove the assertion for this error. As usual one can impose the error bound by stopping the integral at its first failure, then take probabilities on the event where it holds. The integration interval may be random and the buffered chart choices at its beginning are adapted as in NCY43-07.
+
+Next replace $da_\ell$ by $d a_{\ell,*}(C)$ in the integral with the replaced kernel. Integration by parts gives endpoint terms of size $O(S^{-40})$ and an integral of $a_\ell-a_{\ell,*}(C)$ against the differential of $K(\cdot\,;a_{\ell,*}(C))F(C)/U_S$. No holomorphic quadratic correction occurs because both varying functions are locally analytic in the same conformal parameter. On this gate interval the latter analytic function and its first derivative are bounded uniformly on the actual path: use the explicit exponential, $\sigma\Re C\le L$, the derivative bounds and Cauchy on unit disks with the stated larger buffers. In the $C$ clock the pole law has quadratic variation at most $S^6$ and drift variation at most $C S^6$ up to the stop except for probability tending to zero. To check this, restrict to the tail $|C|>2T_0$ and stop at the prescribed outer radius. The $g(C)$ change of measure up to that exit or the inner one has bounded density by $O(\log S)$ from a fixed ordinary start. Ordinary expected exit time is $O(S^2)$ by comparison with a disk; the drift $|\nabla\log g|$ is bounded on the exterior. The square estimate after localization proves the required smallness, now using the pole law and the $S^{-40}$ factor.
+
+The remaining integral is the ordinary primitive in $C$ of
+\[
+            K(\cdot\,;a_{\ell,*}(q)) F(q)a_{\ell,*}'(q)/U_S .
+\]
+Integrate first vertically from the lower gate point, then horizontally to the current $C$. The vertical contribution is exponentially small and the horizontal contribution is $O(S^{-1-\beta})$, since $|F(q)|/U_S\le C e^{|h|(\sigma\Re q-L)}$ there. If the horizontal direction decreases the signed coordinate, the whole segment is exponentially small. These paths fit the common disks of (1) of NCY43-07. This proves the claim for the integrated forcing.
+
+### Stability of (3)
+
+Here it is important that the differentiated memory equations for **all** slots can be estimated in a single law; separate marginal high-probability bounds on each error are not by themselves a stability estimate for coupled equations. One can use the following localization. Work with the common path portion and a fixed ordinary start on a chain chart. For each low slot use the $P\gamma_j$ law dominating the event as in N297, where $\gamma_j$ is a restricted measure satisfying the log estimate there. Before death this is a harmonic transform, and its projected drift variation and clock are finite on the relevant event. For the drift assertion, the log gradient of a positive harmonic function in disk coordinates is $O(1/t)$ by Harnack. Therefore the projected physical drift total on the conditioned tail is at most $C\int |\psi'(x)|t^{-1}d\tau_x$, finite by the Cayley bounds of NCY43-03. These are compact-prefix laws stopped on the genuine chain. The ratios of any two such laws converge on the common event to finite positive limits, by the likelihood argument in N297. Stop when any ratio or reciprocal leaves $[1/J,J]$, or when the integrated square of its stochastic logarithm exceeds $J$. This last quantity is finite on the common event: the logarithm is a continuous martingale minus half its quadratic variation, hence goes to minus infinity on infinite quadratic variation by the Brownian time change. One may work with normalized probability laws and enlarge $J$. On these stopped charts a change to one chosen low law changes the drift variation of another slot by at most the square root of its real clock times $\sqrt J$, componentwise, by the harmonic change of measure and Cauchy–Schwarz on covariations. Stop also at large fixed bounds on these clocks and drift variations under their original laws. Thus **under one law** the sum of the low martingale clocks and drift variations is bounded by a fixed constant up to stopping, losing arbitrarily little of the common event. The announced estimates for the forcing, derived separately, transfer as high-probability estimates on that common event by absolute continuity.
+
+Subtract the proposed common terms in (4) and divide by $U_S$. At every current time the residual inputs are bounded linear combinations of the residual memory states and the terminal residual $(E_m-F)/U_S$, plus bounded linear combinations of the just-estimated forcing integrals and $O(1/U_S)$, since (3) is triangular when read from the last vertex. The residual memory states here are integrals of the kernels against the residual inputs. They satisfy linear stochastic integral equations with bounded coefficients and those small forcing terms. To make this precise with possible sign choices, use each of the two adapted candidates for $F$ and stop at first failure of its prescribed error bounds, taking the finite union at the end. The residual equations with a fixed candidate are adapted, including the step at the lower gate. For any fixed localization the square estimate on successive time intervals where the sum of clock and drift variation increments is below a small fixed $\eta$ bounds the expected squared maximum of the residual states by a constant times $S^{-2-2\beta/3}$. Indeed on each such interval the contribution from the state itself is at most $C(\eta+\eta^2)$ times its expected squared maximum, which can be absorbed, and there are a bounded number of intervals. The starting states vanish by the fixed lower integration limits. This proves (4) after weakening the exponent by $\beta/12$ and removing the localizations. The preceding stopped error tests are used on the common event, where their failure probabilities tend to zero; no assertion that a sign selected retrospectively is adapted is needed.
+
+## 2. Matching the two true high anchors
+
+For $A$ use the single-edge estimate NCY43-07 on its own truncated interval. This gives the analogue of (2) of that note for $E_1$ with the same normalization, using its own low coordinate and its own gate contact. If either end has not yet reached its lower gate, its corresponding approximated value is zero. But at least one end is at the final gate. Its anchor has modulus bounded above and below by fixed positive multiples of $U_S$, by $L\asymp S$, $|A|,|C|\le C_0 S$ and the bounded low positions, with the small exponential correction. Thus (4) implies both ends have reached the lower gate and both are within a bounded signed distance of $L$. This proves (1). At these endpoints (4) is a relative error estimate. Substitute the two anchor formulas, divide, square, and take the logarithm near one after removing $(-1)^{m-1}$. The individual corrections involving $T$, $1/(T-x_D)$ and $1/(D-x_D)$ are $O(S^{-1-\beta})$. This proves (2).
+
+## 3. Size of the removed outer truncation
+
+For each slot individually the probability (in its pole law) to reach $|Q|=C_0 S$ before the signed gate is $O(1/C_0)$ in upper limit as $S\to\infty$, from a fixed ordinary start. In ordinary law the probability to reach $|Q|=3S$ before the inner boundary is $O(1/\log S)$ by the exterior Green function. From there the probability to reach $C_0 S$ before the line is $O(1/C_0)$ for $C_0$ large by the half-disk harmonic measure estimate from distance $O(S)$ to that line; a circle centered on the line with radius $(C_0-3)S$ suffices. The transform density at the distant circle is $O(\log(C_0 S))$. Thus the failure of both radial buffers has vanishing upper limit as $C_0\to\infty$ also on the common event by absolute continuity and union bound. This is an iterated truncation, not a uniform polynomial tail assertion under an arbitrary restricted law.
+
+Formula (2) goes beyond equality of the two running records, with error smaller than the radial logarithmic term for bounded differences. It does **not** permit adding the two signed equations at different stopping times. The moving odd corrections have been retained for this reason. A general finite chain of actual angular terminal germs has not thereby been shown to satisfy the lattice test of N299.
