@@ -1,0 +1,9 @@
+Let $A,B$ be bounded nonempty connected open materials with connected exteriors and compact connected smooth embedded one-sided full boundaries, $\overline A\subset B$. Both are invariant about the same axis parallel to the unit vector $d=e_z$ and both meet the axis in their open material. Fix any $k>0$. Suppose the full real axisymmetric Dirichlet eigenspace E at $k^2$ on $\Omega=B\setminus\overline A$ has dimension two. In particular this includes the doublet at the N2 spectral position. Use $\gamma_D$ for the material-outward normal derivative from the shell, $\nu=(a,b)$ in $(\rho,z)$ coordinates, $\tau=(-b,a)$, $H=\mathrm{div}_\Gamma\nu$, and $\Lambda_D=X_D+iR_D$ for the three-dimensional outgoing exterior Dirichlet-to-material-normal map separated on smooth real axial data. Write
+\[
+ L_D r=X_D(br)+Hb r-a\partial_\tau r,\qquad K_D r=kr+R_D(br).
+\]
+Consider the real map on $E\oplus E$ with values a pair of full smooth wall functions
+\[
+ \mathcal D(v,w)=\big(L_D\gamma_D v-K_D\gamma_D w\big)_{D=A,B}.
+\]
+Then its real rank is at least two. Rank exactly two is equivalent to equality of complete complex far fields for the two sound-soft obstacles with the same coefficient-one plane $e^{ikd\cdot x}$ and three-dimensional Sommerfeld outgoing scattered waves. In that case the kernel automatically consists of $(v,Jv)$ for one real $J^2=-I$ on E and both complete imaginary residuals $L_D\gamma_D Jv+K_D\gamma_D v$ vanish. In particular two independent real pairs in the joint real kernel suffice. A nonmatch has rank three or four. This does not assert that rank two occurs or is impossible.

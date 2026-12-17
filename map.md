@@ -2,7 +2,14 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[碰轴最低共振 N₂](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[单涡旋与纯入射](#n2sv-20261217) · [N₂ 前一阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2sv-20261217"></a>
+## 2026 年 12 月 17 日 N₂ 单涡旋分支与指定纯入射
+
+**INCOMPLETE — OPEN**。[本阶段导读](research/cb3d-n2sv-20261217/README.md) · [命题](research/cb3d-n2sv-20261217/problem.md) · [审核范围](research/cb3d-n2sv-20261217/status.json) · [离线包](research/cb3d-n2sv-20261217/CB-N2SV-20261217.zip)
+
+[边界相位同胚](research/cb3d-n2sv-20261217/review-boundary/manuscript.md)和[完整出射判据](research/cb3d-n2sv-20261217/review-outgoing/manuscript.md)已独审。[有序远场矩](research/cb3d-n2sv-20261217/review-moments/manuscript.md)排除了外壁按包含关系足够接近任一固定球的目标壳，无须互补边界符号条件。[双壁实残差](research/cb3d-n2sv-20261217/review-rank/manuscript.md)的秩为二当且仅当发生匹配。一般壳仍缺少[指定方向的严格排除](research/cb3d-n2sv-20261217/EF-gap.md)。本阶段独立归档，保持暂停。
 
 <a id="n2-20261217"></a>
 ## 2026 年 12 月 17 日碰轴严格嵌套 N₂
