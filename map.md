@@ -2,7 +2,14 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[一般轴向严格嵌套 N 导读](research/cb3d-nested-20261216/README.md) · [上一阶段轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[碰轴最低共振 N₂](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2-20261217"></a>
+## 2026 年 12 月 17 日碰轴严格嵌套 N₂
+
+**INCOMPLETE — OPEN**。[本轮导读](research/cb3d-n2-20261217/README.md) · [完整命题](research/cb3d-n2-20261217/problem.md) · [四次尝试的缺口](research/cb3d-n2-20261217/native/n2/failed_paths.jsonl) · [离线包](research/cb3d-n2-20261217/CB-N2-20261217.zip)
+
+若同远场且恰有一个较低轴对称本征值，[强化二分](research/cb3d-n2-20261217/review-g4/manuscript.md)推出 $k^2$ 恰为二重，每个实投影在开子午域内都没有闭合节点线。变号双涡旋分支已排除。[结构定理独审](research/cb3d-n2-20261217/review-g4/verification.json)通过。严格同号的单涡旋分支仍未排除，[两壁出射检验](research/cb3d-n2-20261217/P2-radiation.md)尚未给出矛盾。N₂ 和一般 N 均暂停。
 
 <a id="nested-20261216"></a>
 ## 2026 年 12 月 16 日一般轴向严格嵌套 N
