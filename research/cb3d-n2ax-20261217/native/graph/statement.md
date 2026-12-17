@@ -1,0 +1,10 @@
+Assume the conditional structural and physical hypotheses of Parts I and II, with the following open-piece conclusions of the frozen boundary theorem explicit: the oriented angle has strictly positive arclength derivative in the clockwise direction on each open wall and each open free axis segment. No nonzero arclength derivative at a pole is assumed. Write $x=\rho$ and let d denote inward distance to one of the walls in a sufficiently thin three-dimensional shell collar, used separately on each wall.
+
+Then $s/(x^2d^3)$ extends smoothly and is strictly positive on the closed collar (in signed radial coordinates near the axis). In particular along either open wall in the clockwise direction T, $(\partial_T\theta)/x$ extends to a strictly positive smooth even radial function at each pole. The angle is a smooth regular parameter in the meridian wall area coordinate $\int x\,dl$ including the poles.
+
+For the normalized inequality (15) proved above let $\mathscr D_t(g)$ denote left side minus right side, with $t\in I_A$, $h_t=e^{-ikt}G_t$, $w=g-P[g]h_t$. Let $\mathcal G$ consist of smooth axial shell test solutions whose two traces are also the traces of one Helmholtz solution in the whole exterior of A, smooth up to A, with purely outgoing Sommerfeld condition and no exterior sources. Only the traces need agree with this exterior solution. There exists $\kappa>0$ for the fixed configuration, independent of t and g, such that
+\[
+ \mathscr D_t(g)\ \ge\ \kappa\,\|\mu_w\|_{H^{-1}(\mathbb S^1)}^2
+       \qquad(t\in I_A,\ g\in\mathcal G).
+\]
+In particular for another constant $\kappa'>0$ the right side can be replaced by $\kappa' |V[g]-b(t)P[g]|^2$. This covers finite outgoing combinations of interior axial sources and their source derivatives, as well as the test p under the matching assumption. In the derivative test (16) the difference of the two sides is at least $\kappa' |b'(t)|^2$. No geometry-independent constant, no similar bound for arbitrary exterior point-source tests, and no resolution of N2 is asserted.

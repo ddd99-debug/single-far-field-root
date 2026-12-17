@@ -2,7 +2,16 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[单涡旋与纯入射](#n2sv-20261217) · [N₂ 前一阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2ax-20261217"></a>
+## 2026 年 12 月 17 日 N₂ 的两壁相位与轴上连续点源
+
+**INCOMPLETE — OPEN**。[本阶段导读](research/cb3d-n2ax-20261217/README.md) · [命题](research/cb3d-n2ax-20261217/problem.md) · [独审范围](research/cb3d-n2ax-20261217/status.json) · [离线包](research/cb3d-n2ax-20261217/CB-N2AX-20261217.zip)
+
+承接 5f6557a6 的单涡旋分支。[整圈二次型](research/cb3d-n2ax-20261217/review-circle/manuscript.md) 保留两壁混合项和自由轴补偿原子。[物理远场](research/cb3d-n2ax-20261217/review-physical/manuscript.md) 与[单体检验](research/cb3d-n2ax-20261217/review-sweep/manuscript.md) 给出联合采样、移动圆盘和长壁惯性限制。重点读[跨半圆的统一不等式](research/cb3d-n2ax-20261217/review-jet/manuscript.md)和[两端角区间修订稿](research/cb3d-n2ax-20261217/review-capv2/manuscript.md)，角度下界初稿已驳回。
+
+[两组源的下确界](research/cb3d-n2ax-20261217/review-trace/manuscript.md) 为零。[固定内体出射迹的余量](research/cb3d-n2ax-20261217/review-graph/manuscript.md) 则有正下界，依赖几何和归一化。两种测试空间不能互换。[最后两次物理代入](research/cb3d-n2ax-20261217/physical-gap.md) 均未证明真实纯入射必违反这些必要条件。没有合法反例，保持暂停。
 
 <a id="n2sv-20261217"></a>
 ## 2026 年 12 月 17 日 N₂ 单涡旋分支与指定纯入射
