@@ -1,0 +1,9 @@
+Fix $k>0$, a unit direction d and the single coefficient-one incident plane $p=\exp(ikd\cdot x)$. Consider nonempty bounded connected open sound-soft A and B in three dimensions, each with connected exterior and compact connected smooth embedded one-sided full boundary, $\overline A\subset B$. The inner body is rotationally invariant about a fixed axis parallel to d and meets it in open material. Use the actual exterior Helmholtz totals with full Dirichlet trace zero and three-dimensional Sommerfeld outgoing scattered fields. A match means equality of the complete complex far fields. Count eigenvalues of the shell Dirichlet Laplacian in azimuthal order zero, with multiplicities. Use the frozen structural implication that a match forces B to be coaxial, and if exactly one axial eigenvalue is strictly below $k^2$ then $\lambda_2^{\rm ax}=k^2$ and the physical $W_A,W_B$ have strict opposite signs throughout their open meridians.
+
+For coaxial pairs the match with exactly one lower axial eigenvalue is excluded in each of the following cases, without a phase-span restriction.
+
+1. $T_A\cap T_B\ne\varnothing$, or the walls fulfill (R4) but fail the necessary separation or the sharper common-v test of G1. In particular (G1) is an explicit necessary bound.
+2. Both are spheroids of revolution with transverse and axial semiaxes $R_D,h_D$ satisfying $R_D^2\le 2h_D^2$, with arbitrary centers along the axis consistent with strict nesting.
+3. The open families of nonquadratic walls with separated T sets in G3.
+
+For each fixed reference pair in these classes there is $\delta>0$ such that the same exclusion holds for all legal strictly nested pairs $A',B'$ with $D^{-\delta}\subset D'\subset D^{+\delta}$ for $D=A,B$ and inner rotation axis as above. Only these two inclusion bounds and the original hypotheses on the varying pair are required. This result does not assert a uniform radius over all reference pairs or resolve the count for arbitrary walls.

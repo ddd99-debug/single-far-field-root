@@ -2,7 +2,16 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2rm-20261218"></a>
+## 2026 年 12 月 18 日 N₂ 的转动通量与正压力矩
+
+**INCOMPLETE — OPEN**。[阶段导读](research/cb3d-n2rm-20261218/README.md) · [完整命题](research/cb3d-n2rm-20261218/problem.md) · [独审范围](research/cb3d-n2rm-20261218/status.json) · [离线包](research/cb3d-n2rm-20261218/CB-N2RM-20261218.zip)
+
+承接 6692e9f4。[转动通量 (R1)–(R2)](research/cb3d-n2rm-20261218/review-rotationv2/manuscript.md)给出三项真实压力矩的绝对值。先看[几何定理 P1–P3 和 G1–G4](research/cb3d-n2rm-20261218/review-geometryv2/manuscript.md)。四个轴向高度迫使同一二次多项式三次变号，排除满足一阶条件 (P) 的双壁及固定对的双侧包含邻域。精确椭球已有覆盖，见[历史比较](research/cb3d-n2rm-20261218/history.md)。[同点微分积分](research/cb3d-n2rm-20261218/review-jets/manuscript.md)在假设匹配的完整实轴对称二重空间上恢复绝对复振幅。
+
+一般壁看[全纯矩和有限对偶](research/cb3d-n2rm-20261218/review-upperv2/manuscript.md)、[角方差](research/cb3d-n2rm-20261218/review-angular/manuscript.md)及[按壳模态标定的截面上界](research/cb3d-n2rm-20261218/review-link/manuscript.md)。[回折反检验](research/cb3d-n2rm-20261218/review-folds/manuscript.md)中几何依赖预定有限轴点，放宽的正测度没有实现物理场。仍缺[对所有候选的比较 (G-R)](research/cb3d-n2rm-20261218/physical-gap.md)。转动初稿漏列公共壳解轴对称条件，包括该句的旧合并稿均已被替代。保持暂停。
 
 <a id="n2sw-20261218"></a>
 ## 2026 年 12 月 18 日 N₂ 的单壁有序积分与真实远场
