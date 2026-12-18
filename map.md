@@ -2,7 +2,17 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2vc-20261218"></a>
+## 2026 年 12 月 18 日 N₂ 的两支试函数与共同复零点
+
+**INCOMPLETE — OPEN**。[本轮导读](research/cb3d-n2vc-20261218/README.md) · [完整题面](research/cb3d-n2vc-20261218/problem.md) · [审核状态](research/cb3d-n2vc-20261218/status.json) · [缺口 J 与停机记录](research/cb3d-n2vc-20261218/physical-gap.md) · [离线包](research/cb3d-n2vc-20261218/CB-N2VC-20261218.zip)
+
+- [固定高度与半径](research/cb3d-n2vc-20261218/review-fieldv3/manuscript.md)及[联合代价](research/cb3d-n2vc-20261218/review-jointv2/manuscript.md)适用于两种实秩。每个 $0<T<R_B-R_A$ 都要在 $\rho>R_B$ 出现实际总场的共轭高度零点。由同一内壁的真实压力、前向量及倏逝谱得半径排除区间。实秩一还要支付伴随场两行的角谱代价。
+- [零迹试函数](research/cb3d-n2vc-20261218/review-trial/manuscript.md)给出异号支的定量谱下界和通量的严格扣除。[复接触](research/cb3d-n2vc-20261218/review-contact/manuscript.md)区分管边共同零值与更外侧仅属整实投影的实重根。
+- [实伴随层势](research/cb3d-n2vc-20261218/review-companion/manuscript.md)把已对齐的匹配检验化为任一壁全迹及有限个标量，另有单点压力排除。[载体定理](research/cb3d-n2vc-20261218/review-source/manuscript.md)要求所有零面积紧延拓载体共有同一圆或轴区间，前提是该族非空且存在所述整实零壁。
+- [原始依赖及旧结果](research/cb3d-n2vc-20261218/history.md)按冻结点 5470be9 核对。没有排尽任一实秩分支，未得合法精确反例。连续两次回到同一伴随零值缺口，按指令停机。没有开启 X 或恢复长期任务。
 
 <a id="n2of-20261218"></a>
 ## 2026 年 12 月 18 日 N₂ 的有序通量矩阵与精确谱壳
