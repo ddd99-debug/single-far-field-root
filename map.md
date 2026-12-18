@@ -2,7 +2,16 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2of-20261218"></a>
+## 2026 年 12 月 18 日 N₂ 的有序通量矩阵与精确谱壳
+
+**INCOMPLETE — OPEN**。[本轮导读](research/cb3d-n2of-20261218/README.md) · [完整命题](research/cb3d-n2of-20261218/problem.md) · [独审与版本](research/cb3d-n2of-20261218/status.json) · [离线包](research/cb3d-n2of-20261218/CB-N2OF-20261218.zip)
+
+承接 37c63bf7。先读[有序 Gram、相位退化与绝对恢复](research/cb3d-n2of-20261218/review-orderedv2/manuscript.md)及[低阶转动压力](research/cb3d-n2of-20261218/review-pressurev2/manuscript.md)。将完整实模态角函数作为输入，可在候选相关的有限阶恢复复系数。实秩二有[长内体同时不定](research/cb3d-n2of-20261218/review-small/manuscript.md)及[回折外壁不超过 14 次的核违反](research/cb3d-n2of-20261218/review-kernel/manuscript.md)。实秩一见[整实模态、谱计数与单壁反射](research/cb3d-n2of-20261218/review-rank/manuscript.md)及[有精确双重谱位和光学等式仍违反混合项的构造](research/cb3d-n2of-20261218/review-opticalv2/manuscript.md)。上述实际壳族均被排除。
+
+[局部形变证明](research/cb3d-n2of-20261218/review-local/manuscript.md)在任一假想匹配处给出任意多条独立有限阶通量约束，维持精确谱位，容许回折及降秩。仍允许原基点存在。[最后未证比较 (Q)](research/cb3d-n2of-20261218/physical-gap.md)需要同一分隔函数下的出射 Gram 下界超过完整消迹代价。按两次返回规则暂停。请保留[历史对照与归一化](research/cb3d-n2of-20261218/history.md)，不要把局部余维、数值复算或必要条件包装成 N₂ 判定。
 
 <a id="n2rm-20261218"></a>
 ## 2026 年 12 月 18 日 N₂ 的转动通量与正压力矩
