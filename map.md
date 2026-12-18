@@ -2,7 +2,16 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2sw-20261218"></a>
+## 2026 年 12 月 18 日 N₂ 的单壁有序积分与真实远场
+
+**INCOMPLETE — OPEN**。[阶段导读](research/cb3d-n2sw-20261218/README.md) · [完整命题](research/cb3d-n2sw-20261218/problem.md) · [审核范围](research/cb3d-n2sw-20261218/status.json) · [离线包](research/cb3d-n2sw-20261218/CB-N2SW-20261218.zip)
+
+承接 5edff6c3。先读[单壁公式 (1)–(4)](research/cb3d-n2sw-20261218/review-wall/manuscript.md)，再读[逐壁余量和同一远场的格点下界](research/cb3d-n2sw-20261218/review-grid/manuscript.md)。[尺度排除](research/cb3d-n2sw-20261218/review-size/manuscript.md)的式 (21) 要求两壁相位跨度和至多为 $\pi$。其余情形须保留 (19) 或 (20) 的相应条件。[多源核修订稿](research/cb3d-n2sw-20261218/review-kernelv2/manuscript.md)给出单源全部失效时仍成立的连续核判据。[长壁和整圈检验](research/cb3d-n2sw-20261218/review-long/manuscript.md)区分向量锥条件和跨壁非负性。
+
+[偶极子与双壁修订稿](research/cb3d-n2sw-20261218/review-extrav2/manuscript.md)保留真实远场、压力相位导数和两个单壁余量，在上一阶段 (16) 右侧增加除孤立点外严格为正的一项。只引用 kernelv2 和 extrav2 对应的修订结论，勿引用 kernel、dipole 或 extra 旧稿。[未证比较 (G)](research/cb3d-n2sw-20261218/physical-gap.md)仍缺相反方向的物理上界，有限网格的符号不够。没有 N₂ 全链证明或合法精确反例。保持暂停。
 
 <a id="n2ax-20261217"></a>
 ## 2026 年 12 月 17 日 N₂ 的两壁相位与轴上连续点源
