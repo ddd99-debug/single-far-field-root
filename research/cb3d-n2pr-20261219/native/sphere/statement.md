@@ -1,0 +1,6 @@
+For a sound-soft ball of radius $a$ centered at the origin take $k>0$, $x=ka$ and the sole incident wave $p=e^{ikz}$. Use the unit-sphere pullback with $L^2(d\omega)$ norm. Let $S=C+iJ$ be the outgoing single layer with physical area and kernel $e^{ik|X-Y|}/(4\pi |X-Y|)$, $H=2(\partial_\nu^- C + k\nu_z J)$ with the outward normal and interior limit, and $R=(I-\Pi_p)S$ on the wall, $\Pi_p$ the Hermitian projection onto the plane trace line. Put $e_0=1/\sqrt{4\pi}$ and $e_1=\sqrt3\cos\theta\,e_0$. For every real axial density $h$ the following statements hold.
+At $x=\pi$ or $2\pi$ one has $\|H h\|\ge\|h\|/312$. At the first positive zero $x_*$ of $j_1$, the whole real axial kernel of $H$ equals $\mathbb R(e_0-\delta e_1)$ with $\delta=x_*^2/(\sqrt3(1+x_*^2))$, and
+\[
+ \left(\|Hh\|^2+|k\langle e_0,Rh\rangle|^2\right)^{1/2}\ \ge\ \|h\|/5000 .
+\]
+Thus a required nonzero second column satisfying $Hh=0$ and $S h=-i\alpha p$ for some $|\alpha|=1$ is excluded at all three radii, without a short-wall premise. No claim of existence or exclusion of an arbitrary nested pair follows here.

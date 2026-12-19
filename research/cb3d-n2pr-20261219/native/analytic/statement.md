@@ -1,0 +1,6 @@
+Under Lemma 3, for any integer $N\ge1$ choose either collection of N velocities as there. For $a\in\mathbb R^N$ small let $D(a)$ be the solid under normal graph $\sum a_i v_i$. Let j be **any** ordered axial Dirichlet index of the reference material at $k^2$, counting multiplicity. Scale $D(a)$ about the origin by $\sqrt{\lambda_j^{\rm ax}(D(a))}/k$ and use the scaled geometry at the same prescribed k. Then for fixed finite m and constants $c,C>0$ independent of small a,
+\[
+ c|a|\le\inf_{\|h\|=1}
+ \big(\|H(a)h\|^2+k^2\|P_mR(a)h\|^2\big)^{1/2}\le C|a|.              \tag{A4}
+\]
+The scaled walls have exact material resonance, remain legal, and in the analytic choice are real analytic. Thus for each nonzero sufficiently small a this wall on either side excludes a strict nested real rank-one match with any other legal coaxial wall for which the shell total's two real components span the full axial shell eigenspace. There is no assertion that such a reference exception exists. The analytic-arc observation theorem of Lemma 2 is unconditional under its own hypotheses.

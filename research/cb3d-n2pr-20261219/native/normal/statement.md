@@ -1,0 +1,7 @@
+In the single-body setting of Lemma 1, write $\Pi_p$ for complex Hermitian projection onto $\mathbb Cp|_\Gamma$, $R=(I-\Pi_p)S$ and use the real quadratic form on $X$
+\[
+ Z[h]=\|Hh\|^2+k^2\|Rh\|^2.
+\]
+Its real operator is identity plus compact. Its real kernel has dimension one if some $\Re(\alpha U_D)$, $|\alpha|=1$, extends to an entire real Helmholtz solution, and zero otherwise. This is equivalent in the nonzero case to $\alpha f_D(\omega)=-\overline{\alpha f_D(-\omega)}$ for some such phase, with outgoing coefficient $f_D$ in front of $e^{ikr}/r$.
+
+For two nested bodies as in Lemma 2 assume only that both walls are zero walls of the same $W=\Re(\alpha_0p)+H_\chi$, a real wave with $|\alpha_0|=1$ and real-analytic angular density $\chi$ in $H_\chi(x)=\int_{S^2}e^{ik\omega\cdot x}\chi(\omega)d\omega$. Then both real kernels are nonzero iff the full complex far fields match **with** $\Re(\alpha_0 U_D)=W$ on both exteriors. Use as a frozen theorem R430, the uniqueness up to scalar on one complete wall of the line of two antipodal atoms plus real-analytic diffuse density vanishing there. For calibrated doublets of Lemma 2, a match alone suffices for this condition with $\alpha_0=\alpha$. The eliminations of Lemma 3 on either wall thus exclude such a match regardless of shortness.

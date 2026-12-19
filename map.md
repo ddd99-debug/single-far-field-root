@@ -2,7 +2,17 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[压力反射与有限观测](#n2pr-20261219) · [跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2pr-20261219"></a>
+## 2026 年 12 月 19 日 N₂ 的单壁法向算子、压力反射与有限观测
+
+**INCOMPLETE — OPEN**。[本轮导读](research/cb3d-n2pr-20261219/README.md) · [完整题面](research/cb3d-n2pr-20261219/problem.md) · [版本与审核](research/cb3d-n2pr-20261219/status.json) · [物理缺口及止损](research/cb3d-n2pr-20261219/physical-gap.md) · [复算](research/cb3d-n2pr-20261219/checks.md) · [离线包](research/cb3d-n2pr-20261219/CB-N2PR-20261219.zip)
+
+- 两种实秩先看[有序稿修订版引理 4](research/cb3d-n2pr-20261219/review-orderedv2/manuscript.md)。四个小球瓣用细轴管连接，四个有序赤道带的压力实部交替。任一壁满足条件即可排除恰一低值匹配。复行的正确展开见引理 1，[初稿误号](research/cb3d-n2pr-20261219/review-ordered/verification.json)已单列。
+- 实秩一先看[法向稿](research/cb3d-n2pr-20261219/review-normal/manuscript.md)的实核刻画及共同 W 推论，再看[有限行稿](research/cb3d-n2pr-20261219/review-rows/manuscript.md)的构造与任意指定材料谱序号的解析回折族。[球面反检验](research/cb3d-n2pr-20261219/review-sphere/manuscript.md)在首个 $j_1$ 根给出全实核，增加常数行后拼接下界 $1/5000$。
+- [解析形变](research/cb3d-n2pr-20261219/review-analytic/manuscript.md)给出紧参数段上的统一有限行相对估计，并在假设存在单体例外时构造任意有限维的保持材料共振的排除族。[局部两两比较](research/cb3d-n2pr-20261219/review-local/manuscript.md)证明有限复角系数控制内壁面积积分与外壁上确界，内壁上确界另保留可能的极点值。
+- 对任意幸存的已校准双重壳，尚不能迫使一壁的真实 $Z_D$ 严格正定。两个实秩分支都未判定。各分项回执仅覆盖明示范围，没有 N₂ 全链审核。旧长期 Goal、旧队列和 X 均保持暂停。
 
 <a id="n2cs-20261219"></a>
 ## 2026 年 12 月 19 日 N₂ 的跨壁层势、压力次序与有限变号
