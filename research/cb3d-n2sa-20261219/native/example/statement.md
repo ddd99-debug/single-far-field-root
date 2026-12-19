@@ -1,0 +1,9 @@
+
+Fix $k>0$, a real unit direction d and the sole incident field $p(x)=e^{ikd\cdot x}$ of coefficient exactly one. Use the three-dimensional Helmholtz Dirichlet total with Sommerfeld outgoing correction and equality tested on the full complex far fields. A legal body is a nonempty bounded connected open material with compact connected embedded one-sided smooth complete boundary and connected exterior. In units of $1/k$ use cylindrical coordinates about a line parallel to d, with height y measured from a chosen horizontal plane. Let R be as in Lemma 2 and fix $\delta>0$. There is $\sigma>0$ with the following property.
+
+Take **any fixed** legal rotational body A meeting its axis in open material, lying below $y=0$, whose uppermost wall over $\rho\le R+6\delta$ is a smooth graph $y=g(\rho)$ in $[-\sigma,0]$ with material locally beneath it. The graph is smooth also in Cartesian coordinates at the axis. No uniform derivative bound on g, size bound on A, or assumption on its interior spectrum is needed. There exist legal coaxial B with $\bar A\subset B$ meeting the axis and with
+\[
+                \lambda_1^{\rm ax}<\lambda_2^{\rm ax}
+                  =\lambda_3^{\rm ax}=k^2<\lambda_4^{\rm ax}
+\]
+on $B\setminus\bar A$, for which on the **actual** doublet, normalized as in Lemma 1 in the scaled coordinates, (E1) holds on a family of regular closed streamlines in a compact interior region. More precisely this holds for every sufficiently sharp chamber index and every sufficiently small positive gap in the construction below, using the three local side controls. The far fields are different. The comparison uses both columns and requires no choice of real far-field rank. It persists for sufficiently small smooth wall perturbations retaining the exact doublet at a fixed positive gap.
