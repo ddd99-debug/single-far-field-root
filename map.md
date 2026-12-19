@@ -2,7 +2,19 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[轴向通量与壁压次序](#n2af-20261219) · [压力反射与有限观测](#n2pr-20261219) · [跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[双壁外域辐射与壁压方向](#n2er-20261219) · [轴向通量与壁压次序](#n2af-20261219) · [压力反射与有限观测](#n2pr-20261219) · [跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2er-20261219"></a>
+
+## N₂ 的双壁外域辐射与壁压相位方向 · 2026-12-19
+
+**INCOMPLETE — OPEN · 已暂停。** 同远场必同轴碰轴，至少有一个低值。恰一低值时的实秩一、二均未整体排除。
+
+[本轮导读](research/cb3d-n2er-20261219/README.md) · [冻结题面](research/cb3d-n2er-20261219/problem.md) · [历史去重](research/cb3d-n2er-20261219/history.md) · [独审范围](research/cb3d-n2er-20261219/status.json) · [原位缺口](research/cb3d-n2er-20261219/physical-gap.md) · [复算](research/cb3d-n2er-20261219/checks.md) · [离线包](research/cb3d-n2er-20261219/CB-N2ER-20261219.zip)
+
+* [两壁矩阵](research/cb3d-n2er-20261219/review-matrix/manuscript.md) 取每条实模导数迹的独立出射解，匹配要求同一复结构。[平台腔与小孔](research/cb3d-n2er-20261219/review-shellv2/manuscript.md) 在精确谱位上比较两壁辐射。
+* **任意精确双重谱基点。** [固定外体](research/cb3d-n2er-20261219/review-novel/manuscript.md) 可在任意内壁开片上作保谱形变，使横向行列式在至多八阶内非零。[固定内体](research/cb3d-n2er-20261219/review-outer/manuscript.md) 有六矩阵的二次下界。这些邻近非零参数可为实秩二。另见 [保持实秩一的条件与例子](research/cb3d-n2er-20261219/review-rank/manuscript.md)。邻近点排除不能回推起点。
+* [完整压力核与单壁方向](research/cb3d-n2er-20261219/review-kernel/manuscript.md) 将整壁法向收缩与有限投影分开。方向结论有监测面或几何条件。
 
 <a id="n2af-20261219"></a>
 

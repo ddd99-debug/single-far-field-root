@@ -1,0 +1,10 @@
+
+For every prescribed $k>0$ and real unit direction d, consider only the coefficient-one plane $p(x)=e^{ikd\cdot x}$, the three-dimensional zero-Dirichlet exterior total on each complete wall and the Sommerfeld condition on its correction. There exist strictly nested nonempty bounded connected open materials with compact connected embedded one-sided smooth complete boundaries and connected exteriors, rotational about the same line parallel to d and meeting it in open material, with exactly one lower axial shell Dirichlet eigenvalue and an axial doublet at $k^2$, separated from index four. On the full doublet the transverse radiation tests of Lemma 1 satisfy
+\[
+                   2\sqrt{\det M_B}> |J|,\qquad M_B-M_A>0.          \tag{S6}
+\]
+Consequently the full complex far fields are different. The construction includes every fixed platform A of Lemma 3 as the inner material, with some outer material depending on it.
+
+There are also examples with both walls real analytic in space, both nonspherical, both having arbitrarily many prescribed strict height reversals in the sense of at least that many turns, without a common horizontal reflection, and with A containing a ball of arbitrarily prescribed radius. One can require real rank two of the inner physical pressure transform of the real shell space. The strict tests persist on an open neighborhood relative to the exact spectral equations. These examples admit nonconstant real analytic parameter families of fixed positive separation bounded below along a compact parameter interval, still at the exact doublet. No wavelength-uniform lower bound on the separation is asserted.
+
+On any connected finite-dimensional real analytic parameter manifold of exact doublets as above, locally realized by smooth ambient diffeomorphisms analytic in the parameters in every finite smooth norm, if $\det Z\ne0$ at one parameter then all matches lie in a proper real analytic zero set, discrete on a one-dimensional parameter manifold.
