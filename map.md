@@ -2,7 +2,17 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2cs-20261219"></a>
+## 2026 年 12 月 19 日 N₂ 的跨壁层势、压力次序与有限变号
+
+**INCOMPLETE — OPEN**。[本轮导读](research/cb3d-n2cs-20261219/README.md) · [题面](research/cb3d-n2cs-20261219/problem.md) · [审核状态](research/cb3d-n2cs-20261219/status.json) · [缺口 U 与停机记录](research/cb3d-n2cs-20261219/physical-gap.md) · [离线包](research/cb3d-n2cs-20261219/CB-N2CS-20261219.zip)
+
+- [精确闭包定理](research/cb3d-n2cs-20261219/review-density/manuscript.md)在实秩一已校准前提下给出匹配与失配的两种零化子。失配等价于两张源壁分别存在至多一次变号的非零有限组合。多重内域共振时保留两组有限补充行。长壁即使匹配也允许正组合。
+- [显式构造](research/cb3d-n2cs-20261219/review-geometry/manuscript.md)用双极差与有限非极观测排除两类几何，含任意多次回折。[有序复核](research/cb3d-n2cs-20261219/review-ordered/manuscript.md)给两种实秩共用的非球相位面及其夹逼邻域排除。[三矩稿](research/cb3d-n2cs-20261219/review-moments/manuscript.md)给长壁也可用的误差门槛和内部有限差的构造。
+- [载体加强](research/cb3d-n2cs-20261219/review-carrier/manuscript.md)把上轮的共同圆或轴区间加强为共同非退化轴区间，仍须零面积紧载体族非空。另有厚内体截面条件。
+- 没有排除任一完整实秩分支。未证的 U 是在任意已校准幸存候选上独立构造所需有限组合。见[前件与查重](research/cb3d-n2cs-20261219/history.md)。两次返回同一缺口后停机，未开启 X 或旧 Goal。
 
 <a id="n2vc-20261218"></a>
 ## 2026 年 12 月 18 日 N₂ 的两支试函数与共同复零点
