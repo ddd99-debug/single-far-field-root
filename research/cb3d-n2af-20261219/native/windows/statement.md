@@ -1,0 +1,11 @@
+Assume Lemmas 1–3. For the three-dimensional sound-soft problem with the sole coefficient-one plane $p=e^{ikz}$ and strictly nested materials $\bar A\subset B$, assume A is rotational about the z-axis and meets the axis in open material. A match means equality of the complete complex far fields. Use as frozen N2 inputs that under a match with exactly one axial shell Dirichlet eigenvalue strictly below $k^2$ counting multiplicity, the pressures on the two walls are nowhere zero and have strictly monotone phase lifts from south to north of opposite signs and spans summing to less than $2\pi$.
+
+Suppose the ordered reference list of Lemma 3 has four strictly alternating signs of one real projection. Then for every sufficiently large n, $D_n$ cannot be either member of such a one-lower match, with the other wall unrestricted under the problem conditions. This is a direct single-wall exclusion for both real ranks of the real shell-mode far transform. The same holds if no orientation satisfies the necessary phase bounds of Lemma 4 with budget $2\pi$. If both members have their own limiting data of Lemma 3, they must admit opposite orientations with combined variation budget at most $2\pi$ along a subsequence. In particular two independently forced identical strict directions exclude the sequence.
+
+This applies to a reference ball of radius R at $k=1$ whenever there are $-1<\mu_1<\mu_2<\mu_3<1$, a unit $\zeta$ and $R<Z\le H$ such that
+\[
+ \Im\big(\zeta q_R(\mu_1)\big),\quad \Im\big(\zeta q_R(\mu_2)\big),\quad
+ \Im\big(\zeta q_R(\mu_3)\big),\quad \Im\big(\zeta U_R(0,Z)\big)
+                 \quad\text{have signs } -,+,-,+.                    \tag{W2}
+\]
+Here $\mu$ denotes cosine of polar angle. In particular the inputs for the fixed example are $R=3/2,\ H=9/2,\ Z=4$, $\mu_i=-0.9,0,0.9$, $\zeta=e^{2.13i}$. For an arbitrarily short extension take $H=Z=R+s$ with fixed $s>0$ whenever (W2) is supplied. If the reference north axis total is nonzero on $z>R$, Lemma 5 additionally excludes **all** strictly nested matches with the same geometric approximation. The sphere signs and axis nonvanishing are explicit hypotheses here, to be checked separately. The exclusions have a uniform neighborhood version with the touching condition made explicit, and there are examples with arbitrarily many meridian height reversals and no isometry reversing $e_z$.

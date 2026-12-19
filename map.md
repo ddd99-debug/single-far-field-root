@@ -2,7 +2,19 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[压力反射与有限观测](#n2pr-20261219) · [跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[轴向通量与壁压次序](#n2af-20261219) · [压力反射与有限观测](#n2pr-20261219) · [跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="n2af-20261219"></a>
+
+## N₂ 的轴向通量与壁压次序 · 2026-12-19
+
+**INCOMPLETE — OPEN · 已暂停。** 同远场推出同轴碰轴及至少一个低值。恰一低值的实秩一、二都仍开放。
+
+[本轮导读](research/cb3d-n2af-20261219/README.md) · [题面](research/cb3d-n2af-20261219/problem.md) · [独审范围](research/cb3d-n2af-20261219/status.json) · [依赖与去重](research/cb3d-n2af-20261219/history.md) · [缺口与止损](research/cb3d-n2af-20261219/physical-gap.md) · [复算](research/cb3d-n2af-20261219/checks.md) · [离线包](research/cb3d-n2af-20261219/CB-N2AF-20261219.zip)
+
+* **先看固定单体。** [光滑凹腔](research/cb3d-n2af-20261219/review-direct/manuscript.md) 的实际侧壁压力有四个依序交替符号，能排除其作为任一壁的恰一低值匹配。[轴向流反向](research/cb3d-n2af-20261219/review-reversal/manuscript.md) 给非球背景。
+* **通量与极限。** [合并证明](research/cb3d-n2af-20261219/review-combined/manuscript.md) 串接 [首返负通量配对](research/cb3d-n2af-20261219/review-flux/manuscript.md)、[分布轴源](research/cb3d-n2af-20261219/review-integrable/manuscript.md) 和 [单体有限例外高度](research/cb3d-n2af-20261219/review-growth/manuscript.md)。外壁轴向塌缩的几何排除与旧非扁平定理重叠。
+* **有序窗口。** 用 [修订稿](research/cb3d-n2af-20261219/review-windowsv2/manuscript.md)，初稿因回折正则性被驳回。配合 [球例](research/cb3d-n2af-20261219/review-ball/manuscript.md) 的北轴下界，细延伸内体可迫使外壁塌缩，进而排除所有谱位。[任意竖线交点及贴近弧长](research/cb3d-n2af-20261219/review-vertical/manuscript.md) 仅用于实秩一。
 
 <a id="n2pr-20261219"></a>
 ## 2026 年 12 月 19 日 N₂ 的单壁法向算子、压力反射与有限观测
