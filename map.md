@@ -2,7 +2,29 @@
 
 **PAUSED · OPEN · NOT_LEAN_FORMALIZED**
 
-[纯平面波与固定几何](#fix-20261219) · [两带相位与有限衰减](#band-20261219) · [完整原题与通量检验](#global-20261219) · [闭合流线与散射分量](#n2sa-20261219) · [双壁外域辐射与壁压方向](#n2er-20261219) · [轴向通量与壁压次序](#n2af-20261219) · [压力反射与有限观测](#n2pr-20261219) · [跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+[半转横截与径向临界区](#ht-20261220) · [纯平面波与固定几何](#fix-20261219) · [两带相位与有限衰减](#band-20261219) · [完整原题与通量检验](#global-20261219) · [闭合流线与散射分量](#n2sa-20261219) · [双壁外域辐射与壁压方向](#n2er-20261219) · [轴向通量与壁压次序](#n2af-20261219) · [压力反射与有限观测](#n2pr-20261219) · [跨壁层势与有限变号](#n2cs-20261219) · [零迹试函数与共同复零点](#n2vc-20261218) · [有序通量矩阵与精确谱壳](#n2of-20261218) · [转动通量与正压力矩](#n2rm-20261218) · [单壁积分与真实远场](#n2sw-20261218) · [轴上连续点源](#n2ax-20261217) · [单涡旋与纯入射](#n2sv-20261217) · [N₂ 起始阶段](#n2-20261217) · [严格嵌套 N](#nested-20261216) · [轴向结果](#axial-20261215) · [历次归档](#archive-20261214) · [合并索引](map-index.tsv)
+
+<a id="ht-20261220"></a>
+## 2026-12-20 · 半转横截、两深度试验与近半波长径向匹配
+
+**INCOMPLETE — OPEN，已暂停。** [本轮导读](research/cb3d-ht-20261220/README.md) · [第一条未证式](research/cb3d-ht-20261220/physical-gap.md) · [选参表](research/cb3d-ht-20261220/parameters.md) · [原生受审稿](research/cb3d-ht-20261220/review-tilt/manuscript.md) · [回执](research/cb3d-ht-20261220/review-tilt/verification.json) · [作者文档索引](research/cb3d-ht-20261220/author-index.md) · [离线包](research/cb3d-ht-20261220/CB-HT-20261220.zip)
+
+任意预定 $k>0,d\in S^2$ 和系数恰为一的 $p=e^{ikd\cdot x}$。若两件不同的**共中心光滑正径向图**具有相同完整复远场，设 $W=k\max|a-b|$ 为归一化最大径向差，$V=k^3\min(|A|,|B|)$。则 $W>\pi$。当 $R=(1-\pi^2/W^2)^{-1}$ 充分大时，
+
+$$
+ \min\left\{\log V,\ \log\left(\max_{D=A,B}\sup_y k^3
+ \int_{G_D\cap B_{1/k}(y)}|U_D|^2\,dx\right)\right\}\ge cR^{.01}\log R .
+$$
+
+[受审定理及核对](research/cb3d-ht-20261220/theorem-check.md)还在 §6 指定的每个倾斜极大点附近强迫真实自身场大值。包括嵌套和交叉，**不要求半转**。没有得到与尺度无关的宽度余量。作者后续的[共同场极限](research/cb3d-ht-20261220/author/directed-limit.md)仍缺真实外域放大上界，未纳入回执。
+
+用 $\mathscr R$ 表示绕入射轴的半转。仍未给出合法 $A\ne\mathscr RA$ 且 $F_A(\omega)=F_A(\mathscr R\omega)$ 的例子，也未普遍排除。查阅反例工作请沿以下三条线索，均按作者材料处理。
+
+* [两圈环室](research/cb3d-ht-20261220/author/spectrum-evidence.md)两次构造真双重谱，局域盒和整段带的完整模态空间仍有正压力失配。[形导](research/cb3d-ht-20261220/author/pressure-evidence.md)只有一条实主方向，不能代付正交实行。
+* [共同内球出射级数](research/cb3d-ht-20261220/author/roots.md)达到整圈并根与统一围道，同一试验场在实性或外帽整壁条件上失败。[七个解析形状邻域](research/cb3d-ht-20261220/computations.md)另有区间证书和真场否决。
+* [两深度构形](research/cb3d-ht-20261220/author/roots-evidence.md)在同一件有限实体上实现真双重谱和纯入射双相激发。[共侧修正](research/cb3d-ht-20261220/author/roots-side.md)使全远场差满足 $0<\|F_A-F_{\mathscr RA}\|_2\le P(L)e^{-5\sigma L/2}$。几何随深度扩大，严格正误差不能取成同一合法紧族的零点。
+
+本段以 [7321a5d2](https://github.com/ddd99-debug/single-far-field-root/tree/7321a5d2aca6ced62a99476d2f90f97a220bf9c5) 为基线，见[历史版本核对](research/cb3d-ht-20261220/history.md)和[本轮状态](research/cb3d-ht-20261220/status.json)。原生 Rethlas 仅审核合并后的径向定理。CB、一般 N、X、轴向 N₂ 及半转等式均 OPEN。索引中的 HT- 前缀定位文件，HT: 前缀定位各原生账本行。未恢复长期 Goal。
 
 <a id="fix-20261219"></a>
 ## 2026-12-19 · 指定纯平面波与固定正孔宽的实迹检验
