@@ -1,0 +1,18 @@
+{
+  "verification_report": {
+    "summary": "AUDIT_FINDING_ONLY。按原文顺序完成 79 项核查。球面外向算子漏写波数，合并论证又把压力下界与匹配等式写反。两处均可局部修正，未发现其他推导缺口。这一判定针对所提交的证明，未否定定理本身。对全部 L²(I) 输入的联合下界来自 (J4) 和远场差异，球内的单项下界来自 (Y18)–(Y19)。定理检索接口返回 HTTP 500，已通过 [Colton 定理 3.1](https://library2.msri.org/books/Book47/files/colton.pdf#page=14) 核对 Rellich 引理。使用本地原生 Rethlas 887cc46，上游为 e7e48a6，保留了本地修改。",
+    "critical_errors": [
+      {
+        "location": "B · ports.md, Weak and strong traces, line 1444",
+        "issue": "这里把半径 R 上的外向 Dirichlet-to-Neumann 乘子写成 h_l^{(1)′}(R)/h_l^{(1)}(R)，与第 1369 行固定波数 k 的公式冲突。取 l=0，外向径向解 e^{ikr}/r 的对数导数为 ik−1/R，文中此处给出的却是 i−1/R。选定的 k 满足 k²+1/4 无理，故 k≠1。按此处的乘子截断，不能推出与波数 k 的真实外向解具有相同的法向导数。"
+      },
+      {
+        "location": "C · §4, line 2029, compared with Y17 and Y19",
+        "issue": "句子“the full physical pressure fails (Y19)”按字面否定了所需的正下界。第 2006 行的 (Y19) 断言球内残差至少为 c√N/2，第 2039、2047、2049 行又要求它成立。被这一估计排除的是 (Y17) 的第二个匹配等式。上下文能辨明意图，但这里把被排除的等式与用来排除它的不等式写反了。"
+      }
+    ],
+    "gaps": []
+  },
+  "verdict": "wrong",
+  "repair_hints": "将第 1444 行的乘子统一为 k h_l^{(1)′}(kR)/h_l^{(1)}(kR)，并在截断方程、入射载荷和外向延拓中使用同一算子。将第 2029 行改为“由 (Y18)，真实输入属于该范数球。由 (Y19)，球内每个输入的正侧压力残差至少为 c√N/2，故 (Y17) 的第二个等式不成立。”"
+}

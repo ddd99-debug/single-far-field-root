@@ -1,0 +1,76 @@
+"""Reproduce the full physical countercheck manuscript. No service invocation."""
+from pathlib import Path
+import re
+def document(n):
+ name=n+'.md'
+ if 'O' in globals():primary=Path(globals()['O'])
+ elif '__file__' in globals() and (Path(__file__).resolve().parents[2]/'author').is_dir():primary=Path(__file__).resolve().parents[2]/'author'
+ else:primary=Path.cwd()
+ p=primary/name
+ if not p.exists():p=next(primary.parent.glob('hm-*/'+name))
+ return p.read_text('utf8').strip()
+def cut(n,a,b=None):
+ return '\n'.join(document(n).splitlines()[a-1:b]).strip()
+def manuscript():
+ s=document('tree-theorem')+'\n'
+ sections=['# theorem thm:physical-room-pressure','## statement\n'+s.strip(),'## proof']
+ a,b,c,d,e,f,g,h,i=map(str.strip,document('tree-links').split('%%%'))
+ put=sections.append
+ put(a)
+ r=document('loops-opening')
+ r=r[r.index('We start with the geometry'):r.index('In the construction of scatterers')].strip()
+ r=r.replace('with $k^2+1/4$ irrational','(here $k=1$)')
+ put(r)
+ put('### mirror-tree.md')
+ r=cut('mirror-tree',5,18)
+ r=r.replace('of guide-iteration.md §2','above').replace('Complete it as in guide-smooth.md','Complete it as above').replace(' and $J$ symmetry in the completion',' in the completion')
+ put(r)
+ put(cut('mirror-tree',28,50))
+ put(b)
+ put('### ports.md')
+ put(c)
+ put(cut('ports',5,30).replace('On either chamber','On each connected chamber meeting the disk').replace('from $Q_-$ to $E$','from the appropriate room to $E$'))
+ put(d)
+ put('### mirror-tunnel.md')
+ put(cut('mirror-tunnel',5,106).replace(' for (Y12)',''))
+ put('### rooms-oblique-cloud.md')
+ r=cut('rooms-oblique-cloud',16,27).replace('Only the lower $N$ balls are removed from $L_*$, and every one has zero Dirichlet data on its entire surface.', 'Use the negative list for the own problem, and both lists for the filled exterior, before connection.')
+ put(r)
+ put('### focus.md')
+ put(e)
+ r=cut('focus',1)
+ r=r[r.index('## 4.'):r.index('## 5.')].strip()
+ r=r.replace('multiply out the four sampling densities (F15). Apart from the factor $R^{-4} Z_R^{-4}$ there are finitely many oscillatory integrals','use the product of the four fixed sampling densities. Apart from the factor $R^{-4}$ there are oscillatory integrals')
+ r=re.sub(r'\n                    \+\\sum_.*\n',' .\n',r)
+ r=r.replace(r'                \qquad \sigma_q\in\{0,\pm1\}.','')
+ r=r.replace('This calculation keeps the coherence modulation of the one-body field during the interaction estimate.', '')
+ r=r.replace('(F12) and (F10)','(F10)').split('The deterministic sequence is merely')[0]
+ put(r.strip())
+ put('### rooms-oblique-cloud.md, continued')
+ r=cut('rooms-oblique-cloud',72,114)
+ r=r.replace('The central source is even, since $W$ in that construction is the even exterior correction. ', '')
+ r=r.replace('and $W_b$ above to the central perturbation','and $W_b$ above is the central correction')
+ put(r)
+ put(f)
+ put(g)
+ put('### helix-global.md')
+ r=cut('helix-global',5)
+ r=r.replace('The focusing argument itself only needs small fixed $a$.','')
+ r=re.sub(r' Any additional smallness requirements of helix-start.md[^\n]+','',r)
+ r=r.replace('oblique.md §2','the spherical calculation at the start of the proof')
+ put(r)
+ put('### rooms-tunnel.md')
+ r=cut('rooms-tunnel',5,214)
+ r=r.replace('by (LC7)–(LC10) of rooms-oblique-limit-check.md. In brief,','as follows. Indeed,')
+ r=r.replace('consequence for the true plane-wave budget in §6','consequence for the true plane-wave budget below')
+ put(r)
+ put(h)
+ put('### helix-tunnel.md')
+ r=cut('helix-tunnel',5,46).replace('by the zero-extension limit of rooms-oblique-limit-check.md §6 (LC10)','by the zero-extension limit at (TN1)')
+ put(r)
+ put(i)
+ put('### helix-affine.md')
+ r=cut('helix-affine',5)
+ r=re.sub(r' One also has a separate absolute exclusion[^\n]+','',r)
+ put(r)
+ return s,'\n\n'.join(sections)+'\n'
