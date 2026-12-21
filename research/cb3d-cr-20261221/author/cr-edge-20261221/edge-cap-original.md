@@ -1,0 +1,47 @@
+# The original twelve-unit ends and unaltered circle profiles
+
+## CU0.1. Scope
+
+Use U, Y, their original regularization and their actual profiles, including (Y.19) with exactly (Y.3). The following observation removes both the larger satellite and the extra factor (CU3) for an obstruction to the *constructed pair itself*. It does not assert the stronger replacement-index conclusion (CU1).
+
+**Proposition CU0.** In U and Y take the original physical radius twelve and the constant normal depth collar of Z2 away from its seam transition. Use the analytic spherical defining function on a buffered piece of the original spherical belt in the Gaussian approximation, and the smooth central scalar extension supported away from that piece. Fix the regularization constant of V1, V4 independently of the final approximation accuracies. Then in the separation and small-scale regime below, retaining arbitrarily small approximation costs on the buffered piece, the constructed pairs cannot match. The obstruction does not require imposing any residual reading, angular marker, change to the data equations or alteration of the control profiles. There is no lower bound on the angular shear parameters across members of the sequence. This is a statement about specific choices within U and Y, not a conclusion from their output assertions in isolation.
+
+We use the physical cap argument CI2–CI5 and the unchanged analytic-belt estimates CU2–CU3. Here "CU2–CU3" refers to sections, not the added damping formula (CU3), which will not be used. We identify the two smallness issues in this application.
+
+## CU0.2. Uniform angular decay on the original far belt
+
+Write $L$ for the axial distance to a sphere center, $B=12$ for its radius, and $L_0$ for the constant in $E_X=\exp(-L_0/\sqrt X)$ of V1. Choose the original outer patch at angular distance from the axis and the attachment, on the far side with a full buffered belt as in CU3. The isolated sphere conormal is nonzero at some point of the patch by CI5. Fix the point. On its positive copy, use the scaled variables $X=x/b$, $R_c=\rho/b$. Choose $L$ large and $b$ small as in CU2. On the real belt $X=(L+O(B))/b$ and $R_c\asymp B/b$. Thus once $b,L,L_0$ are fixed,
+$$
+  \frac{R_c}{\sqrt{R_c^2+E_X}} \le 1-3\eta
+                                                        \tag{CU0.1}
+$$
+for some $\eta>0$, independently of the thin connecting tubes, the chamber and all subsequent accuracies. In fact a constant times $b^2/B^2$ is admissible when $L_0\sqrt{b/L}\le 1/2$ after taking $L$ sufficiently large. The argument only needs positivity. The constant $L_0$ can be fixed before the final choice of connecting tube radius. Its required largeness in V1, V4 concerns a compact scaled central chart with radius bounded below, where the target graphs are controlled. The chart can be kept fixed under tube removal or made smaller. The scalar representation solves the small chart discrepancy exactly.
+
+On a possibly very small but fixed complex subbelt the regularized functions $R_*,s=U_*$ satisfy (CU2), and
+$$
+ \max_{\pm}\left|\frac{z\pm i y}{bR_*}\right|\le 1-2\eta .
+                                                        \tag{CU0.2}
+$$
+Indeed this holds first on the original sphere by continuity, shrinking the complex widths, and persists with $1-\eta$ for the analytic rotational approximations. The belt can be chosen before fixing the connecting tubes because this part of the reference is exactly spherical, uniformly far from the attachments. The proof by translating Gaussian integration contours in CU3 applies to the local defining function and the central scalar extension. The scalar is zero here before Gaussian approximation. Its angular truncation has the same convergence by taking the Gaussian width sufficiently small after fixing the cutoff. This is the accuracy freedom of V4. Neither the complex width nor the convergence rate of a general defining function outside that buffered region is required.
+
+In (Y.19) we now have for *all* $d>0$
+$$
+                 |T_l e^{-d|l|s}|\le (1-\eta)^{|l|}.       \tag{CU0.3}
+$$
+In particular the compact-neighborhood condition in Y9 holds here with room independent of $d_{\min}$. The other factors in that proof involve fixed polynomial powers of $1+|l|$, positive powers and reciprocals of $s$, and the reading-radius estimates of Y8–Y9. On the fixed belt $\Re s>c_1>0$ and $|\arg s|<\pi/4$. The same decay in $\sqrt{s/R_{\mathrm{read}}}$ and polynomial bounds in $1/R_{\mathrm{read}}$ apply, with angular summation supplied directly by (CU0.3). The previous factors (Y.20) have the same finite polynomial costs allowed at that insertion. The belt is thus one of the original compact neighborhoods in Y9. Additional widths away from it can still depend on $d_{\min}$ for that fixed member. In the original V profiles (CU0.2) is more than enough for the compact estimates of V3. Summing the analytic approximation costs in these neighborhoods as in U10 and Y gives the required strict smallness. No rank, strip or iteration estimate near a reading is changed.
+
+## CU0.3. Depth forced by the connecting tube
+
+At the chosen spherical point and with this possibly very small belt width, CI2 and CI5 give a physical inward depth $D>0$ and strict tolerances for the analytic graph and the real outer field. There is a harmless order issue in choosing the real tolerance, because the last analytic width may depend on $b$. To avoid it, first use CI2 on a **fixed larger spherical chart of the exact template**. On that chart the physical derivative at the selected point is bounded away from zero and the solution has a uniform real inward continuation bound, by CU2 for sufficiently large $L$, sufficiently small $b$ and then sufficiently small tubes. This comparison with the isolated sphere uses only the larger chart, since the U2 template is still spherical. Fix $L,b,L_0$ accordingly.
+
+Pass to the smaller width of (CU0.2). The same CI2 estimates on a fixed smaller comparison box give a uniform derivative bound through order two for the continued solutions for small analytic perturbations with bounded outer real norm. This follows from the factorial estimates of CI2 at the fixed physical frequency, or by taking a smaller box in the resulting complex neighborhood. The bound depends only on the chart and the real bound, not on the member. The derivative lower bound at the center persists for perturbations sufficiently close to the exact template solution on the outer side. For this last claim one may fix each template after the tube choice and use the convergence argument of CI2 comparing with *that* solution, with its measured nonzero derivative. The required perturbation accuracy is then allowed to depend on the template. Uniform second derivative upper bound and the fixed positive first derivative lower bound give a uniform lower estimate $c t$ at inward radial distance $0<t<D$ from the new interface along this direction, for some $D>0$ independent of the tube radius. Indeed use the zero trace and the integral of the radial derivative, with the same fixed margin on a small patch. Here the selected direction is radial from the satellite center, agreeing with the normal at the unperturbed point.
+
+U2 uses a straight circular tube of radius $r_{\mathrm{tube}}$ that can be made arbitrarily small after the preceding choices. Take it below $D/8$. In Z2 use the inward unit-normal flow away from the seam, in particular on this straight middle portion and the far spherical patch. An embedded collar of constant parameter depth $h$ there necessarily has
+$$
+                              h\le r_{\mathrm{tube}}.           \tag{CU0.4}
+$$
+Indeed at the central section the inward normals from distinct angular points would meet at that radius. The rounding at the inner arm junction is away from this section. The receiving disks, passages and web are placed toward the attachment and are absent from the chosen spherical patch. Hence the **same** original depth $h>0$ puts the buried wall strictly inside the forbidden slab there. The level, retuning and other smallness choices of U4 can only require a smaller $h$.
+
+After fixing $h$, make the true real shape changes in U10 and Y small compared with this clearance as permitted in those constructions. The buried inner collar can be kept fixed there by using outer tubular extensions of width less than $h/2$. The initial central corrections of U9 and the actual buried retuning do not touch it. Thus the perturbed exposed sheet has a physical inward radial line to a buried wall within $(0,D)$ on the protected patch. The actual exterior field stays close to the template in the real norms by the last argument of CU3, with tolerance chosen now at this fixed geometry. The previous simultaneous analytic controls on the patch give the same strict comparison on the graph. By the first-exit argument in CI4 a matching pair cannot have this contact.
+
+The reason for using (CU0.4) is that the available unmodified complex belt can be much smaller than the relative width used for the large-index assertion. A variable-depth replacement chamber need not put its buried side in the belt slab. No exclusion is claimed for arbitrary such replacements, for arbitrary gauges in Gaussian smoothing, or for uncontrolled analytic costs on that belt. The conclusion concerns the actual constant-depth construction with the original radius and profiles.

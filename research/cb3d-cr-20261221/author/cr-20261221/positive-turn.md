@@ -1,0 +1,30 @@
+# Any rotational open exposed patch is impossible in the circular model
+
+## RF1. Reduction to the symmetry of the entire exterior
+
+Use the one-room circular model of CP1. In a match, **neither** open exposed face can contain a nonempty open patch of a surface of revolution about **any** line. No sector or Taylor assumptions besides the zeroth and first ones of CP1 are needed here.
+
+Indeed both connected open faces are real analytic by L1, since each is an interior smooth zero surface of the opposite true physical field. One may use its real part, which is not identically zero by the incident wave on lines with physical $z=0$. Each exposed face is connected: a collar of the seam is connected on each side, and any other component would be relatively closed in the open face, with closure missing the seam and thus open and closed in the connected complete wall. Reflect if necessary to work on $M\Sigma$ with $x>0$.
+
+On the patch a nonzero rotation generator is tangent. By analytic continuation it is tangent on the whole open face and by smoothness up to the seam also there. Write a Euclidean infinitesimal motion as
+$$
+               (\alpha+w\cdot Y,\ \beta-xw+K Y),
+            \qquad Y=(y_{\rm phys},z_{\rm phys}),\quad K^t=-K.
+$$
+The tangent plane at the circle point $Y=b n$ with $n$ unit has normal $(-1,n)$ since $\rho=b+x+O(x^2)$. Thus $\alpha=0,\ \beta=bw$. This motion fixes the center $(b,0,0)$. If $w\ne0$, on an open subarc where $w\cdot n>0$ its forward flow goes into the open face. This follows by solving the restricted smooth vector equation on the surface with boundary, since the tangency includes its boundary and the inward component is positive. The flow of that arc sweeps an open patch by transversality. It lies on the sphere with center $(b,0,0)$ containing the circle. By analyticity the entire face lies on that sphere, so the generator of rotations about the $x$-axis is tangent everywhere. If $w=0$ this tangency follows at once since $K\ne0$.
+
+Rotation about the $x$-axis therefore preserves the entire face. Its flow preserves $x>0$ and cannot reach the seam in finite time from there; the face is closed on compact subsets of $x>0$. The reflected face is invariant as well. It follows by the unbounded component description that $E$ and the envelope are invariant under all these rotations.
+
+## RF2. Why a rotational Lipschitz envelope suffices
+
+Apply the angular transport proof of R193 reproduced below to **each smooth physical material** $A,MA$. We justify the starting germ independently, since the envelope is only Lipschitz. Use as axial variable the physical $x$ and as cylindrical radial variable $\rho$. Choose the origin at the seam center. The common field on $E$ is $Z$ by the trace, Rellich and exterior uniqueness. The incident direction is perpendicular to the axis and the coefficient is one.
+
+For every $m\in\mathbb Z$ the angular projection of the incident plane has $H^1$ norm on any fixed ball bounded by $C L^{|m|}/|m|!$. Indeed expand $e^{iz_{\rm phys}}$ in powers of $z_{\rm phys}=\rho\cos\theta$; no term of degree below $|m|$ contributes, and its first Cartesian derivatives are bounded by the same exponential type with a linear degree factor absorbed by increasing $L$. One may average rotated polynomials before differentiating, which also treats the axis. The rotation-invariant Dirichlet exterior inverse takes this boundary load to the scattered field with the same type of $H^1$ bound on any larger fixed truncation. The constant does not depend on $m$: it is the full solution operator at the fixed frequency. For Lipschitz walls this is obtained by a boundary lift and a coercive shift on the truncated domain with the exact outgoing sphere map, compact mass and Rellich uniqueness as in G2. The projection commutes with the inverse because both the exterior and the sphere map are invariant.
+
+Evaluate the outgoing representation on a still larger sphere using the field and normal derivative there, bounded in $L^1$ with the same factorial by interior estimates. With real azimuth zero, complex radial coordinate $r$ near infinity and bounded complex height $z$, the distance root to a source point $Y$ on the sphere is $r-Y_1+O(1/r)$ on its physical branch. After multiplication by $r e^{-ir}$ both the outgoing kernel and its source normal derivative are bounded holomorphic functions through $1/r=0$. Thus the coefficients of that normalized scattered field still have the bound $C L^{|m|}/|m|!$ on this entire product. Summation against $\xi^m$ for $\xi=e^{i\theta}\in\mathbb C^*$ gives a single-valued holomorphic germ with bound
+$$
+       C\exp[C(|\xi|+|\xi|^{-1})].
+$$
+The reflected germ has the conjugate incoming version. This is precisely the infinity input in the appended proof: the part about the rotational reference producing this germ has just been replaced by the sphere argument for $E$. In its notation $\mu=(\xi+\xi^{-1})/2$ satisfies $|\xi|+|\xi|^{-1}\le 2|\mu|+2$.
+
+The propagation, meridian path and compact-cut arguments below now apply to the true connected exterior and smooth zero wall of each physical realizer separately. They force both full walls to be invariant about the $x$-axis. Then rotating the equal data gives infinitely many matching incident directions. For clarity in the present model, on $Q$ the restrictions of the physical solutions for $A$ with these rotated incident waves have zero boundary data on both $I,\Sigma$ by the same real equality on the unbounded overlap. They are linearly independent by continuation in $G_A$ and nondecay of any nonzero finite sum of distinct incident planes. For example the mean of the squared modulus over growing balls tends to the sum of squared coefficients by integration of the nonconstant exponentials. A bounded Lipschitz room cannot have infinite Dirichlet multiplicity by compact embedding. This finishes the proof. The rotated directions are consequences of a hypothetical symmetry of both realizers; the datum used to infer that symmetry throughout RF is the one prescribed plane.

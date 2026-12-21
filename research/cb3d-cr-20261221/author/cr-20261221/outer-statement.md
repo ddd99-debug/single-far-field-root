@@ -1,0 +1,8 @@
+Prove existence of a single finite pair in the following geometry, using the given plane and no extra incident field in the physical experiment. The materials may be taken **real analytic**, topological balls, with no open surface-of-revolution patch about any line. They have the five-jet (E7) at the transverse circular seam, and the exposed face breaks $J(x,y,z)=(x,-y,z)$. Simultaneously,
+
+* the full chamber Dirichlet spectrum has $\lambda_1<\lambda_2=\lambda_3=1<\lambda_4$,
+* the leading real pressure vectors of the true exterior on two arcs have the positive two-direction margin in (O.6), and the real $2\times2$ pairing matrix of the two true pressure quadratures with the normal derivatives on $\Sigma$ of a basis of the complete eigenspace at one is nonsingular,
+* the true exterior has no obstruction through order nine but its degree-ten logarithm is nonzero. There is no smooth completion by any other buried wall of the **same envelope** in this single-chamber geometry producing equal complete complex far fields. Prove also the uniform positive lower bound for the auxiliary Robin loss under the explicit priors in O7.
+
+All assertions refer to exact existence. No numerical choice or sign is assumed for the motivating radial trial (T9). The analytic example is the last refinement in O9. The intermediate $J$-symmetric example has a parity obstruction, removed in O8. Positive estimates involving the auxiliary equations can be stated for their $H^1$ solutions. The letter $P$ in (O.11) denotes the pairing matrix. In the pressure and logarithm calculations the indicated model exterior problem is solved on the nonsmooth envelope. The question is an exclusion test for these envelopes, with no assertion of general CB uniqueness.
+

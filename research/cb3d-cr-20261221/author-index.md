@@ -1,0 +1,313 @@
+# 作者稿及计算输入
+
+按来源目录排列。每篇的独审范围以 [逐次送审索引](review-index.md) 内对应的冻结组合稿为准。仅在作者目录出现的草稿没有自动通过。带 before 的历史稿保留修订前原貌。不要运行提交、恢复或重试服务的脚本。
+
+## 整合、真实压力、场与形变代价
+
+[cr-20261221](author/cr-20261221)
+
+- [amplification.md](author/cr-20261221/amplification.md)　Local field cost of the first true exterior logarithm
+- [analytic-example.md](author/cr-20261221/analytic-example.md)　O9. Actual analytic walls with a full projection, and a stronger exclusion
+- [angular-barrier.md](author/cr-20261221/angular-barrier.md)　The local price of a two-phase failure beyond all Taylor orders
+- [angular-marker.md](author/cr-20261221/angular-marker.md)　A sharp angular reach required at a true zero, and what can go wrong with entire curves
+- [annular-bending.md](author/cr-20261221/annular-bending.md)　Annuli of bounded scaled bending at a failed two-phase continuation
+- [automatic-disk.md](author/cr-20261221/automatic-disk.md)　A test of every completion using one smooth chamber with critical sampling
+- [buried-lift.md](author/cr-20261221/buried-lift.md)　Restoring all radial grades while fixing the entire outer envelope
+- [cap-ray.md](author/cr-20261221/cap-ray.md)　The entire exposed pressure can be kept away from zero off the circle
+- [cap_ray.log](author/cr-20261221/cap_ray.log)
+- [cap_ray.py](author/cr-20261221/cap_ray.py)　Ray. All exponentials evaluated at integer multiples of 1/L, with
+- [coding-body.md](author/cr-20261221/coding-body.md)　Encoding the full traces on a pair of arcs
+- [coding-statement.md](author/cr-20261221/coding-statement.md)
+- [collar-body.md](author/cr-20261221/collar-body.md)　The actual buried face
+- [collar-statement.md](author/cr-20261221/collar-statement.md)
+- [combined-cost.md](author/cr-20261221/combined-cost.md)　The unavoidable physical payment on the very same all-jet approximation
+- [contact_series.log](author/cr-20261221/contact_series.log)
+- [contact_series.py](author/cr-20261221/contact_series.py)
+- [departure.md](author/cr-20261221/departure.md)　Local cost where a smooth exposed limit leaves an analytic patch
+- [detune-minima.md](author/cr-20261221/detune-minima.md)　DT6. Interpretation and proof concerning the minima
+- [detune.md](author/cr-20261221/detune.md)　A fixed level, arbitrarily many paid halvings and a sharp motion scale
+- [distortion.md](author/cr-20261221/distortion.md)　A single fixed exterior defeating every finite distortion budget
+- [doublet-control.md](author/cr-20261221/doublet-control.md)　Full two-phase pressure steering on an exact resonant room
+- [edge-statement.md](author/cr-20261221/edge-statement.md)
+- [end-test.md](author/cr-20261221/end-test.md)　Actual open-face and radiation tests on the same all-orders triple
+- [exact-paired.md](author/cr-20261221/exact-paired.md)　Exact simultaneous response of the ordinary full pressure loss, the four-power loss and the entire doublet
+- [finite-cost.md](author/cr-20261221/finite-cost.md)　Finite pressure rows and cumulative payment on moving genuine rooms
+- [fixed-envelope.md](author/cr-20261221/fixed-envelope.md)　A single exterior experiment for all the finite descents
+- [frozen-barrier.md](author/cr-20261221/frozen-barrier.md)　One fixed unattainable exterior and a local lower bound on every completion
+- [glue-statement.md](author/cr-20261221/glue-statement.md)
+- [green-contact.md](author/cr-20261221/green-contact.md)　Automatic approach to the true buried characteristic from the whole physical union
+- [housing.md](author/cr-20261221/housing.md)　An obstruction from the full half of the envelope
+- [inserted-departures.md](author/cr-20261221/inserted-departures.md)　Simultaneous test on actual normal-minimum chambers
+- [late-checks.md](author/cr-20261221/late-checks.md)　Additional author checks after service interruption
+- [lattice-checked.log](author/cr-20261221/lattice-checked.log)
+- [log-gaussian.md](author/cr-20261221/log-gaussian.md)　Crossing the fixed-profile obstruction with nonvanishing inputs at many scales
+- [log-moment.md](author/cr-20261221/log-moment.md)　The unused logarithmic moment on the buried arm alone
+- [mesh-body.md](author/cr-20261221/mesh-body.md)　N1. Fixed problems, signs and the pressure residual
+- [mesh-statement.md](author/cr-20261221/mesh-statement.md)　Screening the true data while retaining both full normal traces
+- [moving-face.md](author/cr-20261221/moving-face.md)　Moving the whole exposed wall to a physical normal minimum
+- [odd-mellin.md](author/cr-20261221/odd-mellin.md)　Separating an ordinary velocity and a transverse carrier without radial moments
+- [one-point-cost.md](author/cr-20261221/one-point-cost.md)　One-point cost of an actual pressure match at all orders
+- [one-sided-jump.md](author/cr-20261221/one-sided-jump.md)　A two-phase obstruction from the end of an analytic patch on the buried arm
+- [outer-statement.md](author/cr-20261221/outer-statement.md)
+- [parabola-check-before-a78bb1863af8.py](author/cr-20261221/parabola-check-before-a78bb1863af8.py)
+- [parabola-check.log](author/cr-20261221/parabola-check.log)
+- [parabola-check.py](author/cr-20261221/parabola-check.py)
+- [parabola.md](author/cr-20261221/parabola.md)　A single rotational arm forces confocal parabolic jets to every order
+- [ports-body-before-8121bfac1bcb.md](author/cr-20261221/ports-body-before-8121bfac1bcb.md)　Z1. Housing and an interior reservoir
+- [ports-body.md](author/cr-20261221/ports-body.md)　Z1. Housing and an interior reservoir
+- [ports-statement.md](author/cr-20261221/ports-statement.md)　Simultaneous approach of the two genuine losses with fixed genus and an unchanged full collar
+- [positive-energy.md](author/cr-20261221/positive-energy.md)　A physical positive energy test after disappearance of the angular diagonal
+- [positive-turn.md](author/cr-20261221/positive-turn.md)　Any rotational open exposed patch is impossible in the circular model
+- [pressure-disk.md](author/cr-20261221/pressure-disk.md)　Continuation of both physical pressure tests in a tangent complex region
+- [real-price.md](author/cr-20261221/real-price.md)　Charging only the height of the real signed wall
+- [recover_update.py](author/cr-20261221/recover_update.py)
+- [relative-price-before-510f209cda19.md](author/cr-20261221/relative-price-before-510f209cda19.md)　Relative price at one point of the fixed rim
+- [relative-price.md](author/cr-20261221/relative-price.md)　Relative price at one point of the fixed rim
+- [release-statement.md](author/cr-20261221/release-statement.md)
+- [resonant-family.md](author/cr-20261221/resonant-family.md)　Arbitrarily many simultaneous exact halvings with the entire resonant eigenspace retained
+- [return-flux.md](author/cr-20261221/return-flux.md)　Recovery of the hidden negative second degree by resonance
+- [robin-body.md](author/cr-20261221/robin-body.md)　Three domains and the two quadratic forms
+- [robin-statement.md](author/cr-20261221/robin-statement.md)
+- [same-cost.md](author/cr-20261221/same-cost.md)　Combining the moving and immovable estimates
+- [scope-repair.md](author/cr-20261221/scope-repair.md)　Explicit common definitions for the sector and the true moving impedance
+- [serve_review.py](author/cr-20261221/serve_review.py)
+- [shell-power.md](author/cr-20261221/shell-power.md)　Confinement of the full physical error and a necessary budget for one level
+- [six-removed.md](author/cr-20261221/six-removed.md)　Releasing the sixth radial moment by an angular phase test
+- [six-return.py](author/cr-20261221/six-return.py)
+- [tandem-body.md](author/cr-20261221/tandem-body.md)　J1. The spectral chart
+- [tandem-statement.md](author/cr-20261221/tandem-statement.md)　Descent while keeping the entire resonant eigenspace at one
+- [touch-moments.md](author/cr-20261221/touch-moments.md)　An isolated contact suffices, with a uniform price for high finite contact
+- [transport_recover.py](author/cr-20261221/transport_recover.py)
+- [transport_retry.py](author/cr-20261221/transport_retry.py)
+- [turn-eight.py](author/cr-20261221/turn-eight.py)
+- [turn-unique-body.md](author/cr-20261221/turn-unique-body.md)　U1. Two roots for the same pair of sheets
+- [turn-unique-statement.md](author/cr-20261221/turn-unique-statement.md)　No hidden monodromy for two matching quadratures on sufficiently wide meridian sectors
+- [unique_response.py](author/cr-20261221/unique_response.py)
+- [wide-application.md](author/cr-20261221/wide-application.md)　From a fixed positive graph to a test for every completion
+
+## 交缝展开、刚性、角带及移动边界
+
+[cr-edge-20261221](author/cr-edge-20261221)
+
+- [edge-actual-readings.md](author/cr-edge-20261221/edge-actual-readings.md)　Actual Fourier readings of the pressure, with a power of growing bandwidth
+- [edge-analytic.md](author/cr-edge-20261221/edge-analytic.md)　Through the circular edge when the exposed graph is analytic
+- [edge-angular-contour.md](author/cr-edge-20261221/edge-angular-contour.md)　Contour separation at widened bandwidth
+- [edge-angular-growth.md](author/cr-edge-20261221/edge-angular-growth.md)　Widening the angular range beyond the reciprocal analytic radius
+- [edge-angular-strip.md](author/cr-edge-20261221/edge-angular-strip.md)　A fixed strip for the physical seam construction
+- [edge-angular-transfer.md](author/cr-edge-20261221/edge-angular-transfer.md)　Real transfer with a short logarithmic interval of radii
+- [edge-axis-fold.md](author/cr-edge-20261221/edge-axis-fold.md)　Every divergent family of tilted sections must have infinite angular rank
+- [edge-cap-index.md](author/cr-edge-20261221/edge-cap-index.md)　A stable cap that forces arbitrarily high chamber index
+- [edge-cap-original-v2.md](author/cr-edge-20261221/edge-cap-original-v2.md)　The original twelve-unit ends and unaltered circle profiles
+- [edge-cap-original.md](author/cr-edge-20261221/edge-cap-original.md)　The original twelve-unit ends and unaltered circle profiles
+- [edge-cap-u.md](author/cr-edge-20261221/edge-cap-u.md)　The slab and index obstruction on members with full seam and circle readings
+- [edge-check.py](author/cr-edge-20261221/edge-check.py)
+- [edge-check.txt](author/cr-edge-20261221/edge-check.txt)
+- [edge-confocal.md](author/cr-edge-20261221/edge-confocal.md)　From a nearly confocal buried arm to an exact exposed paraboloid
+- [edge-critical.md](author/cr-edge-20261221/edge-critical.md)　A critical angle of any finite order, including a zero of the leading field
+- [edge-cut.md](author/cr-edge-20261221/edge-cut.md)　The last complete circle and the angular condition of W
+- [edge-entire-angle.md](author/cr-edge-20261221/edge-entire-angle.md)　Boundedness also obstructs angularly entire sections
+- [edge-expansion.md](author/cr-edge-20261221/edge-expansion.md)　True exterior edge coefficients in the reflected circular geometry
+- [edge-extension-v2.md](author/cr-edge-20261221/edge-extension-v2.md)　Two common graphs continue the physical data through the missing sector
+- [edge-extension.md](author/cr-edge-20261221/edge-extension.md)　Two common graphs continue the physical data through the missing sector
+- [edge-exterior-block.md](author/cr-edge-20261221/edge-exterior-block.md)　A coupled exterior and chamber block with analytic open faces
+- [edge-finite-radii.md](author/cr-edge-20261221/edge-finite-radii.md)　Genuine finite pressure agreement on a shrinking analytic neighborhood
+- [edge-fluid.md](author/cr-edge-20261221/edge-fluid.md)　A test using angular Fourier coefficients only on real fluid circles
+- [edge-geodesic.md](author/cr-edge-20261221/edge-geodesic.md)　Hyperbolic meridian segments and the true limiting rays
+- [edge-highest-log.md](author/cr-edge-20261221/edge-highest-log.md)　The actual highest logarithms and their compression across all grades
+- [edge-highest-pair.md](author/cr-edge-20261221/edge-highest-pair.md)　Compression for both physical phases at the highest logarithms of each power
+- [edge-laplace-scales.md](author/cr-edge-20261221/edge-laplace-scales.md)　A transform obstruction to every completion of the selected envelopes
+- [edge-log-response.md](author/cr-edge-20261221/edge-log-response.md)　The full singular pressure response through growing grades on a fixed real analytic collar
+- [edge-lower.md](author/cr-edge-20261221/edge-lower.md)　A positive Robin mismatch forced by a real exterior logarithm
+- [edge-monodromy-v2.md](author/cr-edge-20261221/edge-monodromy-v2.md)　From a common buried collar to single-valuedness at the circular edge
+- [edge-monodromy.md](author/cr-edge-20261221/edge-monodromy.md)　From a common buried collar to single-valuedness at the circular edge
+- [edge-moving-block.md](author/cr-edge-20261221/edge-moving-block.md)　A growing list of nonlinear blocks on the same material
+- [edge-moving-gap-v2.md](author/cr-edge-20261221/edge-moving-gap-v2.md)　What the enlarged block can and cannot do for the full pressure
+- [edge-moving-gap.md](author/cr-edge-20261221/edge-moving-gap.md)　What the enlarged block can and cannot do for the full pressure
+- [edge-moving-payment.md](author/cr-edge-20261221/edge-moving-payment.md)　Successive enlargement of the paid grades
+- [edge-moving-retention.md](author/cr-edge-20261221/edge-moving-retention.md)　Simultaneous exact retention of the earlier pressure tests
+- [edge-moving-scope.md](author/cr-edge-20261221/edge-moving-scope.md)　真实压力与移动双壁的核对索引
+- [edge-moving-separation.md](author/cr-edge-20261221/edge-moving-separation.md)　Uniform separation on the active annulus
+- [edge-moving-start.md](author/cr-edge-20261221/edge-moving-start.md)　The first paid grade below the reciprocal signed radius
+- [edge-nonlinear-block.md](author/cr-edge-20261221/edge-nonlinear-block.md)　Nonlinear pressure blocks on one actual envelope
+- [edge-paid-repair.md](author/cr-edge-20261221/edge-paid-repair.md)　Author repair after review-paid
+- [edge-poles.py](author/cr-edge-20261221/edge-poles.py)
+- [edge-poles.txt](author/cr-edge-20261221/edge-poles.txt)
+- [edge-prefix-threshold-v2.md](author/cr-edge-20261221/edge-prefix-threshold-v2.md)　A prefix of the actual HE readings that would pay for the full pressure
+- [edge-prefix-threshold.md](author/cr-edge-20261221/edge-prefix-threshold.md)　A prefix of the actual HE readings that would pay for the full pressure
+- [edge-probe.md](author/cr-edge-20261221/edge-probe.md)　A genuine buried-arm obstruction after every exterior logarithm has been removed
+- [edge-quasi-arm.md](author/cr-edge-20261221/edge-quasi-arm.md)　Quasi-rotational buried collars without a restriction on the common profile
+- [edge-quasi.md](author/cr-edge-20261221/edge-quasi.md)　A negative arm close to rotation at a quasianalytic rate
+- [edge-resolvent.md](author/cr-edge-20261221/edge-resolvent.md)　Both confocal indicial sequences and the improved displacement threshold
+- [edge-rings.md](author/cr-edge-20261221/edge-rings.md)　Whole transverse zero rings of the continued field, with sign obstructions between them
+- [edge-sector.md](author/cr-edge-20261221/edge-sector.md)　True exterior calibration with an analytic open exposed face
+- [edge-sign.md](author/cr-edge-20261221/edge-sign.md)　Sign information can replace the decay rate in the confocal case
+- [edge-signed-kernel.md](author/cr-edge-20261221/edge-signed-kernel.md)　Scaled singular tests for one true angular coefficient
+- [edge-signed-moments.md](author/cr-edge-20261221/edge-signed-moments.md)　The cost of the signed moment table across grades
+- [edge-signed-newton.md](author/cr-edge-20261221/edge-signed-newton.md)　Nonlinear implementation while retaining an analytic signed graph
+- [edge-signed-response.md](author/cr-edge-20261221/edge-signed-response.md)　Entire radial profiles realizing the two-sided table to high precision
+- [edge-signed-table.md](author/cr-edge-20261221/edge-signed-table.md)　Analytic signed changes for the true pressure equations
+- [edge-site-bound.md](author/cr-edge-20261221/edge-site-bound.md)　Quantitative cost of a nonzero continued second phase
+- [edge-sphere-slab.md](author/cr-edge-20261221/edge-sphere-slab.md)　A finite pressure slab inside a large sound-soft sphere
+- [edge-star-v2.md](author/cr-edge-20261221/edge-star-v2.md)　Multiplication and integration after characteristic propagation
+- [edge-star-v2.py](author/cr-edge-20261221/edge-star-v2.py)
+- [edge-star-v2.txt](author/cr-edge-20261221/edge-star-v2.txt)
+- [edge-star.md](author/cr-edge-20261221/edge-star.md)　Multiplication and integration after characteristic propagation
+- [edge-star.py](author/cr-edge-20261221/edge-star.py)
+- [edge-star.txt](author/cr-edge-20261221/edge-star.txt)
+- [edge-ten.md](author/cr-edge-20261221/edge-ten.md)　The prescribed five-jet, the actual tenth obstruction and higher triangular terms
+- [edge-ten.py](author/cr-edge-20261221/edge-ten.py)
+- [edge-ten.txt](author/cr-edge-20261221/edge-ten.txt)
+- [edge-threshold.md](author/cr-edge-20261221/edge-threshold.md)　From a vanishing excess over the critical angle to a full analytic germ
+- [edge-turn-square.md](author/cr-edge-20261221/edge-turn-square.md)　The repeated-turn estimate at radius proportional to the inverse square root
+- [edge-turn.md](author/cr-edge-20261221/edge-turn.md)　A true turn through the open exposed wall and a test on the buried arm
+
+## 几何更新、物理估计、反例检验
+
+[cr-flow-20261221](author/cr-flow-20261221)
+
+- [flow-actual-v2.md](author/cr-flow-20261221/flow-actual-v2.md)　Full reentrant jet agreement on finite resonant rooms for a single exterior experiment
+- [flow-actual.md](author/cr-flow-20261221/flow-actual.md)　Full reentrant jet agreement on finite resonant rooms for a single exterior experiment
+- [flow-analytic.md](author/cr-flow-20261221/flow-analytic.md)　A real-analytic buried germ forces the entire exposed continuation at a circular crossing
+- [flow-anchor.md](author/cr-flow-20261221/flow-anchor.md)　How a hypothetical exact wall responds to shrinking perturbations
+- [flow-angle.md](author/cr-flow-20261221/flow-angle.md)　Whole angular discrepancy controls the Robin error on a circular seam
+- [flow-angular-flat.md](author/cr-flow-20261221/flow-angular-flat.md)　A finite angular space of flat buried displacements with a common confocal generator
+- [flow-buried-hardy.md](author/cr-flow-20261221/flow-buried-hardy.md)　Testing old physical readings by flat defects on the buried face alone
+- [flow-compact-buried.md](author/cr-flow-20261221/flow-compact-buried.md)　Radial compactness at a nondegenerate angular patch of a buried wall
+- [flow-core.md](author/cr-flow-20261221/flow-core.md)　The true field of the intersection material controls the moving-envelope objective
+- [flow-corner.md](author/cr-flow-20261221/flow-corner.md)　A necessary condition on the buried arm alone, with infinite rank in every open patch
+- [flow-detect.md](author/cr-flow-20261221/flow-detect.md)　Detecting the true \(2/3\) coefficient for entire classes of buried arms
+- [flow-encoded.md](author/cr-flow-20261221/flow-encoded.md)　A quantitative obstruction to iterating the encoded edge directions
+- [flow-excursion.md](author/cr-flow-20261221/flow-excursion.md)　Actual descent with every reentrant jet exact and the leading trace escaping all fixed tests
+- [flow-flat.md](author/cr-flow-20261221/flow-flat.md)　Exclusion of a smooth rotational buried collar, including a flat error in the confocal parabola
+- [flow-gaussian-gain.md](author/cr-flow-20261221/flow-gaussian-gain.md)　A further power gain with two real carriers of nearby directions
+- [flow-gaussian-release.md](author/cr-flow-20261221/flow-gaussian-release.md)　Removing the hidden degree-two flux and both ends of every fixed profile expansion
+- [flow-gaussian-tail.md](author/cr-flow-20261221/flow-gaussian-tail.md)　A second physical scale after cancellation of the logarithmic Gaussian symbol
+- [flow-germ.md](author/cr-flow-20261221/flow-germ.md)　Shared smooth buried germs restrict all matching completions and incident directions
+- [flow-global.md](author/cr-flow-20261221/flow-global.md)　Releasing the untouched patch by a global real analytic exposed displacement
+- [flow-glue.md](author/cr-flow-20261221/flow-glue.md)　Two-sided physical trace control, both phases and the whole spectral cluster
+- [flow-guide-zh.md](author/cr-flow-20261221/flow-guide-zh.md)　从 Robin 真损失到双壁改形的合流导读
+- [flow-hardy.md](author/cr-flow-20261221/flow-hardy.md)　Angular and meridional costs paid solely by the buried wall
+- [flow-hierarchy.md](author/cr-flow-20261221/flow-hierarchy.md)　A real buried-wall iteration eliminating every nonintegral reentrant exponent
+- [flow-highfreq.md](author/cr-flow-20261221/flow-highfreq.md)　What a fixed-envelope descent estimate cannot promise
+- [flow-integer-check.md](author/cr-flow-20261221/flow-integer-check.md)　Rational check of the two highest angular orders in RI2
+- [flow-integer-v2.md](author/cr-flow-20261221/flow-integer-v2.md)　Prescribing the entire reentrant Taylor series from the true exterior pressure
+- [flow-integer.md](author/cr-flow-20261221/flow-integer.md)　Prescribing the entire reentrant Taylor series from the true exterior pressure
+- [flow-joint-disk.md](author/cr-flow-20261221/flow-joint-disk.md)　Supplying all finite scalar columns for two full physical phases
+- [flow-joint-inverse.md](author/cr-flow-20261221/flow-joint-inverse.md)　The joint angular inverse modulo finitely many scalar directions
+- [flow-joint-sequence.md](author/cr-flow-20261221/flow-joint-sequence.md)　Realizing both complete pairs of jets on finite rooms
+- [flow-joint-symbol.md](author/cr-flow-20261221/flow-joint-symbol.md)　Joint reentrant and chamber rows. Separation by the second logarithm
+- [flow-length.md](author/cr-flow-20261221/flow-length.md)　A lower bound for the total motion with recomputed paired normals
+- [flow-lock.md](author/cr-flow-20261221/flow-lock.md)　What any unchanged exposed patch forces at a successful endpoint
+- [flow-log-descent.md](author/cr-flow-20261221/flow-log-descent.md)　A logarithmic threshold for indefinite continuation of the physical descent
+- [flow-log-transfer.md](author/cr-flow-20261221/flow-log-transfer.md)　Transferring the normalized error to a buried patch at logarithmic cost
+- [flow-mellin.md](author/cr-flow-20261221/flow-mellin.md)　A moving-collar obstruction for fixed radial profiles
+- [flow-mt-order.md](author/cr-flow-20261221/flow-mt-order.md)　The two frozen MT tests, chamber ordering and comparison of exact candidates
+- [flow-normal-defect.md](author/cr-flow-20261221/flow-normal-defect.md)　A nonzero signed normal defect on the actual moving-face rooms
+- [flow-normal-descent.md](author/cr-flow-20261221/flow-normal-descent.md)　Continuous true descent while following the exposed minimum
+- [flow-normal-transport.md](author/cr-flow-20261221/flow-normal-transport.md)　Which buried velocities produce the transverse residual after the exposed minimum?
+- [flow-observe.md](author/cr-flow-20261221/flow-observe.md)　Finite complex observations of the actual far-field difference can vanish on the same port sequence
+- [flow-openarm.md](author/cr-flow-20261221/flow-openarm.md)　Finite-order stability and a genuine monotone correction in the whole exposed-arm chart
+- [flow-ordinary-scales.md](author/cr-flow-20261221/flow-ordinary-scales.md)　Three scales for ordinary buried motion without prescribed moments
+- [flow-paired.md](author/cr-flow-20261221/flow-paired.md)　Simultaneously moving the two arms using the actual physical trace
+- [flow-parameter.md](author/cr-flow-20261221/flow-parameter.md)　Deterministic reentrant restoration in a differentiable family
+- [flow-pay.md](author/cr-flow-20261221/flow-pay.md)　Paying for increasing exact buried-edge conditions without losing a near-optimal true pressure step
+- [flow-phase-descent.md](author/cr-flow-20261221/flow-phase-descent.md)　Paid descent from a visible component of the true Robin error
+- [flow-phase-wave.md](author/cr-flow-20261221/flow-phase-wave.md)　A phase-level term beyond the rank test in the buried shape Hessian
+- [flow-physical-frequency.md](author/cr-flow-20261221/flow-physical-frequency.md)　Physical flux, motion and the conditioning of simultaneous buried controls
+- [flow-pole.md](author/cr-flow-20261221/flow-pole.md)　Nonlinear removal of the entire first reentrant coefficient by a real buried wall
+- [flow-ports.md](author/cr-flow-20261221/flow-ports.md)　Exact cancellation of increasing finite lists of true reentrant coefficients on the resonant port sequence
+- [flow-price.md](author/cr-flow-20261221/flow-price.md)　Sharp cumulative price on shrinking supports for the physical Robin loss
+- [flow-profile.md](author/cr-flow-20261221/flow-profile.md)　A real local descent step when the physical error concentrates at the seam
+- [flow-projected-repair.md](author/cr-flow-20261221/flow-projected-repair.md)　Projected real kernel slots in the reentrant iteration
+- [flow-rank.md](author/cr-flow-20261221/flow-rank.md)　Outgoing flux separates both real quadratures of the reentrant coefficient
+- [flow-resolution.md](author/cr-flow-20261221/flow-resolution.md)　Resolving a descending sequence of buried walls from the actual Robin losses
+- [flow-shell.md](author/cr-flow-20261221/flow-shell.md)　Physical low readings from a shrinking buried collar, and the cost of a single coded level
+- [flow-signal.md](author/cr-flow-20261221/flow-signal.md)　How small pressure error controls the intersection coefficient
+- [flow-strip.md](author/cr-flow-20261221/flow-strip.md)　A positive angular strip through the entire reentrant restoration
+- [flow-tail.md](author/cr-flow-20261221/flow-tail.md)　When the simultaneous two-arm feedback cannot continue
+- [flow-uc.md](author/cr-flow-20261221/flow-uc.md)　An arbitrarily large prescribed cost to reach zero from the simultaneous all-order approximation
+- [flow-uobserved.md](author/cr-flow-20261221/flow-uobserved.md)　Exact pressure jets and actual trace jets at interior sites on the same all-order approximation
+- [flow-window-log.md](author/cr-flow-20261221/flow-window-log.md)　Logarithmic detection in shrinking seam windows and a paid path on one geometry
+- [flow-window.md](author/cr-flow-20261221/flow-window.md)　Paid steps on a union of shrinking seam windows, including the transverse phase
+
+## 外包络、完整谱、通道和射流构造
+
+[cr-outer-20261221](author/cr-outer-20261221)
+
+- [outer-asymmetric.md](author/cr-outer-20261221/outer-asymmetric.md)　The external calibration without reflection in the axial plane
+- [outer-both-close.md](author/cr-outer-20261221/outer-both-close.md)　Passing to the simultaneous exact jets
+- [outer-both-phase.md](author/cr-outer-20261221/outer-both-phase.md)　Removing the phase average on each finite scale
+- [outer-both-positive.md](author/cr-outer-20261221/outer-both-positive.md)　A positive family with independent moment directions
+- [outer-both-principal.md](author/cr-outer-20261221/outer-both-principal.md)　The simultaneous principal system with two boundary inputs
+- [outer-both-quadratic.md](author/cr-outer-20261221/outer-both-quadratic.md)　The quadratic boundary response
+- [outer-both-rank.md](author/cr-outer-20261221/outer-both-rank.md)　Securing the disk columns for two physical projections
+- [outer-both-start.md](author/cr-outer-20261221/outer-both-start.md)　Both components of the physical field and the resonant pair on one envelope
+- [outer-both-step.md](author/cr-outer-20261221/outer-both-step.md)　Uniform estimates for one angularly averaged step
+- [outer-calibration.md](author/cr-outer-20261221/outer-calibration.md)　Simultaneous removal of the exterior logarithms on the whole circle
+- [outer-cap-gap.md](author/cr-outer-20261221/outer-cap-gap.md)　A cap test independent of seam logarithms, chamber parity and topology
+- [outer-circles-all.md](author/cr-outer-20261221/outer-circles-all.md)　Y17. Raising the grade while keeping the observations
+- [outer-circles-bands.md](author/cr-outer-20261221/outer-circles-bands.md)　Simultaneous pressure interpolation in shrinking annuli
+- [outer-circles-cost.md](author/cr-outer-20261221/outer-circles-cost.md)　Critical density and the cost of interpolation in the actual pressure problem
+- [outer-circles-kernel.md](author/cr-outer-20261221/outer-circles-kernel.md)　Local kernels at the moving reading
+- [outer-circles-linear.md](author/cr-outer-20261221/outer-circles-linear.md)　A uniform inverse at a new circle
+- [outer-circles-setup.md](author/cr-outer-20261221/outer-circles-setup.md)　Exact full angular pressure readings on shrinking curves
+- [outer-circles-solve.md](author/cr-outer-20261221/outer-circles-solve.md)　Recovering all readings in the seam iteration
+- [outer-circles-symbol.md](author/cr-outer-20261221/outer-circles-symbol.md)　Three radial profiles for all angular frequencies
+- [outer-circles-weights-2602b05.md](author/cr-outer-20261221/outer-circles-weights-2602b05.md)　Extra sector weights for the added circle profiles
+- [outer-circles-weights.md](author/cr-outer-20261221/outer-circles-weights.md)　Extra sector weights for the added circle profiles
+- [outer-critical-estimates.md](author/cr-outer-20261221/outer-critical-estimates.md)　Estimates for a whole group at critical spacing
+- [outer-critical-real.md](author/cr-outer-20261221/outer-critical-real.md)　Keeping all earlier readings and the seam equations
+- [outer-critical-sector.md](author/cr-outer-20261221/outer-critical-sector.md)　Near-half-plane control and failure of matching
+- [outer-critical-start.md](author/cr-outer-20261221/outer-critical-start.md)　Divergent density on the actual pressures with loss of the radial complex bound
+- [outer-descent-close.md](author/cr-outer-20261221/outer-descent-close.md)　Four exact simultaneous decreases with all physical jet constraints
+- [outer-descent-family.md](author/cr-outer-20261221/outer-descent-family.md)　A parameter family at the first buried annulus
+- [outer-descent-profiles.md](author/cr-outer-20261221/outer-descent-profiles.md)　Three distinct responses on the first annulus
+- [outer-descent-start.md](author/cr-outer-20261221/outer-descent-start.md)　Arbitrary finite four-loss descents with the full physical and modal jets
+- [outer-example.md](author/cr-outer-20261221/outer-example.md)　A real outer pressure test with the complete chamber doublet
+- [outer-fourth-real.md](author/cr-outer-20261221/outer-fourth-real.md)　A physical vanishing-angular-diagonal family with a sharp fourth-order loss
+- [outer-fourth-test.md](author/cr-outer-20261221/outer-fourth-test.md)　A fourth-order obstruction when the angular diagonal disappears
+- [outer-hybrid-close.md](author/cr-outer-20261221/outer-hybrid-close.md)　Closing the simultaneous sequence
+- [outer-hybrid-high.md](author/cr-outer-20261221/outer-hybrid-high.md)　Later rows using only the buried side
+- [outer-hybrid-limit.md](author/cr-outer-20261221/outer-hybrid-limit.md)　Simultaneous scalar columns from the limiting layer
+- [outer-hybrid-log.md](author/cr-outer-20261221/outer-hybrid-log.md)　Logarithmic rows for one smooth wall and one chamber
+- [outer-hybrid-low.md](author/cr-outer-20261221/outer-hybrid-low.md)　Low angular inversion for the simultaneous system
+- [outer-hybrid-physical.md](author/cr-outer-20261221/outer-hybrid-physical.md)　Uniform physical estimates for the simultaneous solver
+- [outer-hybrid-start.md](author/cr-outer-20261221/outer-hybrid-start.md)　A real physical jet and the full resonant pair on one fixed envelope
+- [outer-laplace-cost.md](author/cr-outer-20261221/outer-laplace-cost.md)　Cost of imposing a complete critical group at a fixed starting member
+- [outer-laplace-near.md](author/cr-outer-20261221/outer-laplace-near.md)　A local obstruction on a dense set of actual full-jet members
+- [outer-laplace-start.md](author/cr-outer-20261221/outer-laplace-start.md)　The actual pressure discrepancy on a tangent disk and its inverse transform
+- [outer-laplace-toy.md](author/cr-outer-20261221/outer-laplace-toy.md)　Exploratory comparison only: a two-arm transform in the planar quadrant
+- [outer-late-guide-zh.md](author/cr-outer-20261221/outer-late-guide-zh.md)　真实外场、角点射流与第四阶失配导读
+- [outer-next-carrier.md](author/cr-outer-20261221/outer-next-carrier.md)　The next physical carrier term and a third-order repair
+- [outer-plane-critical.md](author/cr-outer-20261221/outer-plane-critical.md)　The critical weight from the buried characteristic ray
+- [outer-plane-log.py](author/cr-outer-20261221/outer-plane-log.py)
+- [outer-plane-real.md](author/cr-outer-20261221/outer-plane-real.md)　The true mirror-plane derivative from one signed wall
+- [outer-plane-wide.md](author/cr-outer-20261221/outer-plane-wide.md)　Angular propagation for the physical half-space
+- [outer-polar-cost.md](author/cr-outer-20261221/outer-polar-cost.md)　Cost and density on the true two-sided sector
+- [outer-polar-positive.md](author/cr-outer-20261221/outer-polar-positive.md)　Positive logarithmic profiles and the true negative root
+- [outer-polar-real.md](author/cr-outer-20261221/outer-polar-real.md)　Two-arm realization of the polar continuation hypotheses
+- [outer-polar-reference.md](author/cr-outer-20261221/outer-polar-reference.md)　Analytic reference with infinite-dimensional negative sections
+- [outer-polar-wave.md](author/cr-outer-20261221/outer-polar-wave.md)　Actual pressure continuation by rotation of the logarithmic radius
+- [outer-pulse.md](author/cr-outer-20261221/outer-pulse.md)　Effect of an exterior annulus on the physical free coefficients
+- [outer-radial-factor.md](author/cr-outer-20261221/outer-radial-factor.md)　The radial factor in the physical tensor bound
+- [outer-real-carrier.md](author/cr-outer-20261221/outer-real-carrier.md)　A real buried oscillation and its transverse datum for the actual intersection field
+- [outer-resonant-collapse.md](author/cr-outer-20261221/outer-resonant-collapse.md)　Almost zero loss with an exact full doublet and a positive asymmetric volume
+- [outer-rim-balanced.md](author/cr-outer-20261221/outer-rim-balanced.md)　Rotational starting geometry with its fourth chamber row already balanced
+- [outer-rim-control.md](author/cr-outer-20261221/outer-rim-control.md)　Paired annular controls for the true two-phase pressure
+- [outer-rim-four.md](author/cr-outer-20261221/outer-rim-four.md)　Matching the fourth chamber coefficient as well as the leading pair
+- [outer-rim-fourteen.py](author/cr-outer-20261221/outer-rim-fourteen.py)
+- [outer-rim-general.md](author/cr-outer-20261221/outer-rim-general.md)　Finite rows of the actual two-sided pressure problem
+- [outer-rim-infinite.md](author/cr-outer-20261221/outer-rim-infinite.md)　All seam orders for the same actual exterior and actual chamber modes
+- [outer-rim-lattice.py](author/cr-outer-20261221/outer-rim-lattice.py)　Five-jet in scaled variables at zero wave number.
+- [outer-rim-match.md](author/cr-outer-20261221/outer-rim-match.md)　Exact whole-circle matching of the two real leading conormals
+- [outer-rim-prototype.md](author/cr-outer-20261221/outer-rim-prototype.md)　A prototype for the actual two-phase rim equation
+- [outer-rim-sector.md](author/cr-outer-20261221/outer-rim-sector.md)　Analytic positive arm in the two-sided all-order construction
+- [outer-rim-six-start.md](author/cr-outer-20261221/outer-rim-six-start.md)　Starting the sixth-degree comparison and the degree-ten exterior test
+- [outer-rim-six.md](author/cr-outer-20261221/outer-rim-six.md)　Actual pressure alignment through degree six and simultaneous vanishing of the tenth exterior obstruction
+- [outer-rim-transport.md](author/cr-outer-20261221/outer-rim-transport.md)　Higher rows, transverse equations and their scalar compatibility tests
+- [outer-rim-twelve.md](author/cr-outer-20261221/outer-rim-twelve.md)　Uniform small-frequency construction through grade twelve
+- [outer-wide-correction.md](author/cr-outer-20261221/outer-wide-correction.md)　Exact seam correction while retaining the global pressure approximation
+- [outer-wide-room.md](author/cr-outer-20261221/outer-wide-room.md)　Passing the simultaneous approximation through the actual internal room
+- [outer-wide-start.md](author/cr-outer-20261221/outer-wide-start.md)　An internal doublet, all seam grades and full pressure approximation
+
+检索输入、数据表、其他文件以及完整散列见 [author-files.tsv](author-files.tsv)。原稿引用的相对链接参考 [original-links.tsv](original-links.tsv)。
