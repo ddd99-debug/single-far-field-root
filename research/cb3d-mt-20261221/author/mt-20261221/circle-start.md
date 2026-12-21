@@ -1,0 +1,32 @@
+# Starting a whole-circle induction on the actual physical body
+
+## 1. Equations
+
+We make one change in **arc-design** through **arc-induct**. Use
+$$
+           \chi_*\equiv1,\qquad
+           \mathcal I f=\partial_\theta^{-1}(f-\langle f\rangle).
+$$
+Retain (B3) with this convention. Also require the missing scalar at each degree $m>24$:
+$$
+                      \langle l_{m+2}(W)\rangle=0.               \tag{CS1}
+$$
+At $m=24$ the missing scalar is automatic at a physical zero. In fact $W=O_{26}$, and the degree 26 term of its average is harmonic by (B1), because the only term involving the real field in that equation averages to zero. This homogeneous term vanishes at $a=0$ since the actual graph has that tangent and the field has zero boundary trace. Hence it is a multiple of $\Im(u+ia)^{26}$, which is symmetric. At any finite stage the equations on a zero now give symmetry on the whole circle through the indicated orders by the recurrence in **arc-design** §2.
+
+We initialize through $r_0=128$ simultaneously. The integer is just a convenient fixed threshold for the estimates below. Use $p\ge m$ and (B17)–(B21) in the same charts, with $L=24$ throughout. The observation list for this finite start is the given finite prefix only.
+
+## 2. Auxiliary center with all projected equations
+
+Perform **arc-low** §4 at the auxiliary center, stopping before the approximations by actual bodies. We now use all (B3) for $24\le m\le128$ there. First keep only the projected equations (B3), with no (CS1). Add consecutive pairs of (B6) at sufficiently small positive widths. The low system has a regular zero with zero displacement at the center. The residuals use the same artificial local comparison $V$, zero local values near the three spectral controls and zero unshifted endpoint derivatives exactly as there. The center remains an **exact zero** with every added coefficient set to zero, since $V$ is even, real in the dephased coordinates, and all other equations are unchanged there. At each step the triangular comparison (B23) gives invertibility with the same finite normalizations. Lifting to the next integer in **arc-induct** §4 applies also here: the zero itself is smooth, the center derivatives in the unshifted local data are smooth, and all the angular and interior estimates hold for the central inverse and its finite response columns. In fact the regular field diagonal block at the center is the identity. Thus after finitely many choices of widths the full projected system is regular on both scales at $p=128$.
+
+## 3. The finite deficiency for the means
+
+At this same center adjoin (CS1) for $25\le m\le128$. We exhibit a full-rank Schur complement on these 104 rows by adding 104 real auxiliary parameters. First consider arbitrary local infinitesimal pressure data given by imaginary, angularly constant dephased fields $iZ$ on the comparison chart. The scalar $Z$ solves (C2) with zero trace on the analytic sheet (AR3a), and may have arbitrary finite Taylor coefficients of its conormal pressure at transverse degrees $j-1$ for $j=26,\ldots,130$, with all lower ones zero. The analytic Cauchy theorem with a polynomial normal datum in the analytic arclength coordinate gives such germs. Only finite seam derivatives are used, so a smooth wall pressure cut off farther away is enough for the approximation below. Prescribe the unshifted derivatives at the finite endpoints to be zero.
+
+Such perturbations give zero low rows, zero projected rows and zero spectral and endpoint entries. Indeed the low normalizations do not involve the new parameters. At zero displacement the first equation simply adjusts the regular field to the projected local perturbation. After that adjustment a homogeneous perturbation with zero low rows has its original jets in the trial field, and (B3) annihilates these imaginary angular means. The mean rows (CS1) on this family are exactly the scalar rows of **edge-circle-resonance**. For each block $j=26,30,\ldots,126$ the four coefficients at degrees $j,j+1,j+2,j+3$ of the scalar Cauchy family control the four rows of degrees $j+1,\ldots,j+4$. The first three are nonresonant and the fourth has the nonzero compensated coefficient computed there. The coefficient of the next free degree $j+4$ in that fourth row vanishes. Thus the full finite matrix is invertible by forward substitution.
+
+For the genuine auxiliary columns use the open cap density for smooth full-wall pressure and joint point derivatives in **airy-return** §3. Ask for approximation in sufficiently high finite orders (through $p+2L+30$ suffices). The Schur action, including re-solving all projected and low equations, is continuous in those pressure jets and endpoint values. In detail at the center the low residual response is obtained by (AR19), and the effect of the unshifted local field on (B3) and (CS1) after eliminating the field identity block is computed by its seam jets and the lift of its low rows. These jets depend continuously on the prescribed smooth pressure by the homogeneous normal recurrence. The unknown field correction off the seam does not reenter the other differentiated equations, since $K_0=0$. The old bounded inverse handles the rest. Hence approximating the 104 columns closely preserves rank on both scales. Each column can be a fixed linear combination of pair derivatives driven by a single real parameter. All such pairs cancel at the center. The enlarged system now has an isomorphism on the two scales.
+
+## 4. Physical starting solution
+
+Apply **arc-low** §4 with these additional finite controls, fixed widths and higher but finite smooth approximation orders. This uses the same three-entry chamber matrix, the finite prefix, the same actual plate and thickening argument and the smoothing applied last. The estimates (B16)–(B21) at fixed widths give the needed continuity of all 104 new rows and the functional rows. The two small-perturbation contractions therefore give a regular physical zero on both scales, lifted to every fixed higher index by **arc-induct** §§3–4. At this zero the angular mean rows were imposed, with the first scalar supplied by the automatic identity in §1. We do not assume the true field is locally in a pure angular mode. Both analytic open sides belong to the same finite geometry. The true finite prefix, complete spectral projection, strict mismatch and geometric margins can all be kept as in the arc proof.

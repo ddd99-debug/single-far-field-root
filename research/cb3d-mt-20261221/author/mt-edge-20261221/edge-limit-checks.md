@@ -1,0 +1,24 @@
+# Fixed-tilt calculations and countertests
+
+These are author checks and failed shortcuts retained with the fixed-tilt estimates. They are not independent review.
+
+1. **Right-angle seam.** At $\epsilon=\pi/4$ one has $\alpha=\pi/4,q=4$ and $d=0$. For an even resonant $l$, shifts below four have at most one mixed PDE insertion unless both taken shifts are two. A mixed shift $(1,1)$ is radial and drops from the sine test. Through shift four the only nonradial contributions to (Sph6) are $(3,1),(1,3)$. The pure shift one vanishes, pure shift two vanishes, and pure shift three cannot reenter by shift four. Thus
+$$
+ P_l=L S_2\left(\frac1{l+1}-\frac3{l+3}\right)
+                =-\frac{2l L S_2}{(l+1)(l+3)}.
+$$
+This checks the $l^{-1}$ denominator, the absence of a surviving $D$ term and the need for positive frequency at this curvature. At $L=0$ the same terms disappear, so taking a static estimate without the resonance payment would lose this mechanism.
+
+2. **Raw inversion can appear factorial.** In degree $l$ and angular mode $j$, the naive estimate on (4) pays $O((1+j^2)/l)$ repeatedly, even on radial terms which do not generate independent trace information. For $j$ comparable with the terminal degree this estimate alone can give $\exp(C l\log l)$. The identity (H) in **edge-limit-one-path.md** removes precisely that loss. As a direct low-order check, $F_1=s-(D/2)s^3+O(s^5)$ and $F_0=1-Ds^2+O(s^4)$, so $(s^{-1}+s)F_1-F_0=(1+D/2)s^2+O(s^4)$. For $F_{-2}$ the constant term is $D$, and $[s^0]F_{-2}F_0=0$. The singular series is never used at the later obstructed power.
+
+3. **Exact zeros versus estimates.** The coefficient-field embedding in **sp5-circle.md** excludes exact large integer roots. An embedding does not bound a real absolute value of a near-zero polynomial at a prescribed transcendental frequency. The proof of (E) uses the original angle for the numerical smallness estimate, taking only the irrationality of the limiting slopes from field conjugation. For $l$ near a slope it discards exceptional angular indices and estimates the product of the remaining divisors. It never divides by an uncontrolled near-zero at every degree.
+
+4. **Real cancellation.** In a single chosen spherical order one can choose outgoing coefficients in (R4) that cancel the projected real regular coefficient exactly. In particular $\eta s_j=\overline{\eta s_{-j}}=-4\pi\Re(\gamma i^j)$ makes $a_j=b_j=0$. This is a radial-data test, not a claimed realizable obstacle. It rules out using the complex outward-span separation as a lower bound on one real low-frequency coefficient. The growing $j$ Wronskian test on the actual complex field pays for precisely that choice.
+
+5. **Mixed illumination and remote controls.** An incidence with only finitely many azimuthal modes about this axis would have vanishing regular coefficients at the growing $j$ selected by (R2). Even an exact regular mode-wise wall compatibility then does not contradict (R4). The argument keeps the regular coefficients of the prescribed incident plane. It does not prove that every mixed incidence fails, or that adding smooth angular illumination could always compensate a plane.
+
+6. **Finite exact tests and common zero products.** Dividing a sampled nonlinear value by a finite Blaschke product alone gives no estimate on the right inverse of pressure shape derivatives. Those derivatives on an old-constraint kernel may share the same factors. The estimates (S5)–(S7) concern a single physical field with its own lower Taylor coefficient supplied by the incoming test. They are neither a first-variation computation nor an obstruction to solving an isolated finite block at a new geometry.
+
+7. **Degenerating families.** The construction in **edge-ray-multi.md** allows the tilt to approach zero and does not require a fixed field upper bound or one common clear tube throughout changes in the direction set. No constant in the fixed-tilt estimates is asserted uniform when those dimensions collapse. In particular (R) does not contradict that finite construction. For the finite weak-sign bounds there is a separate issue at very well approximable irrational angles. A fixed-angle bound need not have $\mathscr D(l)=O(l)$ because a reduced approximation by an odd numerator over an even denominator can drive one cosine below $\exp(-l^2)$. The exact-ray proof at an irrational angle uses exact vanishing before estimating the analytic tail, and hence avoids this particular small-divisor loss.
+
+8. **Scope of the sphere.** The older C097 checkpoint treated a right-angle crossing in a specified family of curved spherical graphs. The estimates here use an exactly spherical receiving wall on a whole collar, a different explicit radial recurrence and the physical incoming coefficient. They do not infer a spherical continuation for a general smooth graph, or a quantitative bound solely from the qualitative sliding of an exact zero germ.

@@ -1,0 +1,59 @@
+# What still fails after changing the receiver and removing the plate test
+
+## 1. The exposed wall as a holomorphic function of the normal coordinate
+
+We return to the exact physical comparison. Suppose, hypothetically, there is a true mirror match at the circular seam geometry, and at every point of the circle the quadratic transverse leading term of the full physical field is $P(\theta)au$, with $|P|\ge p_*>0$. The real component of $P$ need not have fixed sign. This includes the leading data targeted in (CR1) and the winding data. Then the exposed graph $a=H(u,\theta)$, $u>0$, is the real restriction of
+$$
+      H(u,\theta)=u^2 Z(u,\theta),\qquad
+        Z(\,\cdot\,,\theta)\ \text{bounded holomorphic on}\
+                       \Re u>D|u|^2 .                           \tag{NC1}
+$$
+Here $D$ can be chosen uniformly on the circle. The domain is a disk internally tangent at zero to the imaginary axis. This is a **necessary** condition for full matching. It has exponent one, because the reflected exposed arm approaches the true wall in its normal direction. It is distinct from the critical exponent two at the positive diagonal of the common fluid. In deriving it the complex field is used after physical equality, not as a replacement for real observations before equality.
+
+Indeed the reflected field $U_A\circ M$ solves Helmholtz on $u>H(a,\theta)$ near the circle. It vanishes on the positive arm of the actual graph by continuity from the unbounded common fluid, since this arm is in the open reflected fluid except at its end. The assumption about accessibility of the diagonal suffices: for each small $u>0$ increase $a$ from $H(u,\theta)$ to $u$ in the local band, always remaining in $u>H(a,\theta)$. Freeze $\theta$ and use the physical **linear** coordinates of that meridian based at its seam point. The reflected fluid has inward normal $e_u$. Its local defining graph over the full two-dimensional tangent plane is $O(|y|^2)$ where $y$ has the two tangential coordinates.
+
+For any fixed large $C$ and $D$ sufficiently large, the reflected field $Y$ has a holomorphic continuation to
+$$
+       \Re u>D|u|^2,\qquad |a|<C |u|^2
+$$
+in these two variables, with uniformly bounded derivatives through any one fixed order selected in advance. We supply details since the full disk in (NC1) is important. First continue in the normal coordinate alone. Write $u=p+iq$. The two tangential variables are in a disk of radius $|q|$ about the seam meridian center when using the wave formula (LV5) in the $e_u$ direction. The distance to the true reflected wall of every such evaluation point is at least $c(p-C_0 q^2)$. On the indicated region this is comparable to $p$ for large enough $D$. The same construction permits real tangential center shifts of size a sufficiently small multiple of $p$ and the same clearance. The wave formula for any fixed derivative uses only bounded derivatives one order higher, since the true solution is smooth up to its own wall. As in (LV5) it is holomorphic in the normal coordinate. At points of clearance $c p$ each such derivative and the next one have extensions in the tangential coordinates to radius $c' p$ with uniform bounds. This follows by lifting the derivative times an exponential in one extra variable to a harmonic function and expanding the ball Poisson kernel on a fixed smaller complex ball after scaling. Thus integrate the wave formula also at complex tangential shifts of size $c''p$. The extension is holomorphic there, and the Cauchy–Riemann equations in $u$ persist by uniqueness from the real tangential shifts locally. Differentiating the continued field agrees with continuing the differentiated fields by the same uniqueness and the wave formula, first around real $u$ and then on the connected disk with its small fibers. This proves the assertion since $C|u|^2\le Cp/D$.
+
+On a parabolic path $(s u,s^2 u^2 z)$, $0<s\le1$ and $|z|<C$, these derivatives tend to their genuine wall values at zero. Indeed the evaluation points converge, the imaginary tangential shift is a bounded fraction of the clearance and the shift error tends to zero by the next derivative bound. In the wave formula all terms with the explicit imaginary factor tend to zero. Integrate Taylor's formula on that path through degree three with the next derivative bounds. Uniformly for $|z|\le C/2$,
+$$
+           u^{-3} Y(u,u^2 z;\theta)=P(\theta)z+B(\theta)+O(|u|),
+                                                                    \tag{NC2}
+$$
+where $B$ is the pure normal cubic coefficient. Choose $C/2>2+\sup|B/P|$ and large enough to include the bounded real wall quotient uniformly. Increase $D$ further. Rouché's theorem on that circle in $z$ gives a unique simple root. It depends holomorphically on $u$ and continuously on real $\theta$, by the implicit function theorem or the contour integral. For small real $u>0$ the actual wall is that root. This proves (NC1).
+
+Consequences include the following.
+
+* Any two such exposed profiles (even for different matched materials) at chosen angles, or one and an analytic comparison graph with the same zero tangent, must agree as germs if their difference has positive real zeros $u_j\to0$ of orders $m_j$ with $\sum m_j u_j=\infty$. Indeed use the half-plane $w=1/u-D$ and divide by $u^2$. The images of the zeros have Blaschke costs comparable to $u_j$. The same argument applies to any Fourier coefficient of the graph difference with an angular reference having a uniform extension, by integration.
+* With the same hypotheses, if along a positive real interval tending to zero the absolute difference is $O(\exp[-c/(u\log(1/u))])$, this alone does **not** force identical germs by bounded half-plane holomorphy. The bounded function $\exp(-1/u)$ satisfies such a bound. A sufficient rate is $\exp[-\omega(u)/u]$ with $\omega(u)\to+\infty$, as proved next. In particular a difference bounded by a critical flat remainder for (10) in the positive transverse direction suffices.
+
+For the last assertion let $g(w)$ be the bounded transformed difference divided by a constant to have norm at most one. Then $-\log|g|$ on $[R,2R]$ is bounded below by $A_R R$ with $A_R\to\infty$. A fixed positive multiple of
+$$
+         v_R(w)=\int_1^2\log\left|\frac{w+Rs}{w-Rs}\right|ds
+$$
+is at most one on that slit, by scaling and the integrable logarithmic singularity. It is harmonic on the slit right half-plane, vanishes on the imaginary axis and at infinity, and is bounded with continuous boundary values. By the minimum principle $-\log|g|\ge c A_R R v_R$ off the slit. For fixed $w$ with positive real part one has $v_R(w)\sim (2\log 2)\Re w/R$ as $R\to\infty$. Thus $g$ is identically zero. A flat estimate of the form (10) at exponent two gives at least $\exp[-c/(u^2\log(1/u))]$ by taking the Taylor order to be the integer part of a sufficiently small multiple of $1/(u^2\log(1/u))$ and using $N!\le N^N$. This application requires agreement of the actual Taylor coefficients.
+
+## 2. Removing the artificial retreat and the fixed sides
+
+Retain the actual full-circle seam, leading **real** coefficient one, and the analytic comparison $h_0$ of (PC11). The chamber spectrum, distant plates, control operators and auxiliary extension are all unnecessary. If a mirror match existed, the following possibilities would all be excluded:
+
+1. The actual graph equals $h_0$ on the positive side on any open meridian interval common to the whole circle within a sufficiently small geometric chart where $|H(u,\theta)|,|h_0(u)|<|u|/8$ off zero and the analytic reference is defined.
+2. At every longitude the two graphs have a common set, or individual sets, of positive radial coincidences as in the first consequence after (NC2), with divergent $\sum m_j u_j$.
+3. Uniformly in angle the graph differs from $h_0$ by at most $\exp[-\omega(u)/u]$ for all small $u>0$, $\omega(u)\to+\infty$.
+
+In item 1 the interval need not belong to the very small disk obtained from (NC2). The real analytic restriction of the **reflected physical field** to $(u,h_0(u),\theta)$ for $u>0$ in the indicated chart vanishes on the interval by physical matching. This curve lies inside the reflected fluid for the full positive chart by the small graph bounds. Analytic continuation gives the same vanishing down to zero. The local uniqueness of the root in (NC2) identifies the actual graph on a smaller whole positive side. Items 2 and 3 give this same conclusion by (NC1). In every case the actual graph equals $h_0$ for all sufficiently small $u>0$ at every angle, with a common interval.
+
+If the match holds, all the real mirror jets agree. The actual conjugated real jet has leading $\sqrt b\,au$, and on the common graph jet it must be exactly the jet of $T$ by the uniqueness in (PC12). The real solution $Z=\Re U_A-T/\sqrt\rho$ in the positive wedge between the exposed graph and its reflection is flat at the edge, smooth up to both walls there and has zero Dirichlet trace on both. On the second wall this uses equality, and for the comparison it uses actual local evenness. We verify that this forces $Z=0$ there.
+
+Use $s,t'$ for first-quadrant coordinates in the transverse plane, with actual signed pair $(u,a)$. Seek
+$$
+                   (u,a)=(s,t')+D(s,t').
+$$
+On $t'=0$ prescribe $D=(0,h_0(s))$ and $\partial_{t'}D=(-h_0'(s),0)$, and interchange coordinates for the data on $s=0$. At nonzero radius $r$ take the cubic Hermite interpolant of the two endpoint values and **angular** derivatives in the polar angle on $[0,\pi/2]$ componentwise. The angular derivatives are $r$ times the prescribed $t'$ derivative at the first endpoint and $-r$ times the prescribed $s$ derivative at the second. All data are $O(r^2)$ with radial derivatives $O(r)$ and second radial derivatives bounded. Hence the map is identity plus a $C^{1,1}$ perturbation with derivative $O(r)$, and a diffeomorphism on a small quadrant. Its coordinate tangent vectors are orthogonal on each positive axis by construction. In the three-dimensional tube the angular coordinate of longitude and in the harmonic lift the extra coordinate remain orthogonal to these two.
+
+Lift $Z$ to $e^v Z$ and use the chart in the real divergence equation. At each axis the mixed normal-tangential block is zero. Extend oddly in the dependent variable and by the reflected matrices at the two faces, that is, conjugate the reflected coefficients by the diagonal matrices reversing the relevant coordinate. Each extended matrix is uniformly elliptic and Lipschitz by vanishing of the mixed entries at the corresponding face. Fluxes agree and one has the weak equation across both faces, including the edge, by integration over sectors with bounded gradients. Rescale the longitude coordinate by $b$ locally so the coefficient at the vertex is identity. The frequency calculation under **Boundary nonflatness** applies. The solution is $C^1$ and piecewise regular with matching flux, and a cutoff tube of radius shrinking to zero at the common edge produces no boundary term by boundedness. Flatness gives zero locally.
+
+Consequently $\Re U_A$ is rotational about the $x$ axis on an open subset of its own fluid. The angular generator commutes with Helmholtz. Continuation gives rotational independence locally throughout the connected exterior. On a large circle in $x=0$, compare $z=0$ and $z=\pi$ with positive $y$. The values are $1+O(1/\rho)$ and $-1+O(1/\rho)$ by the specified incident and radiation condition. This contradiction proves all three exclusions. It applies also to the actual three-level construction, which retains a positive comparison interval outside its displaced strip. It still applies when no such interval is kept but the weaker coincidence or superexponential condition holds. There is no exclusion of a general unknown asymmetric smooth graph.

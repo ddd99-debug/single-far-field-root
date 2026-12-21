@@ -1,0 +1,12 @@
+Let $K=1$, $p=e^{iz}$ with coefficient one, $M(x,y,z)=(-x,y,z)$. Use the whole connected exterior of a bounded nonempty path-connected open solid $A$ in Euclidean three-space with smooth compact connected embedded one-sided entire boundary. Denote by $U_A$ its actual Dirichlet total field, i.e. the solution of Helmholtz with zero whole trace and outgoing scattered part with leading term $e^{ir}F_A(\omega)/(4\pi r)$. Prove the following simultaneous existence result, including the geometric rate and the actual nonlinear estimates paying for the infinite blocks.
+
+There exist fixed $b,D>0$ such that for any fixed finite prefix length there are one legal solid $A$, one finite integer $p_*>2$ and positive constants $c,C$ with the following properties. Set $P=(0,0,b)$, $t=z-b$, $s=y$, $N=(t-x)/\sqrt2$, $u=(t+x)/\sqrt2$. The fixed projection is $L_A=\Re\partial_xU_A$.
+
+* The walls of $A,MA$ meet transversely exactly along $x=0,y^2+z^2=b^2$ at right angles. At $P$ the tangent wall is $N=0$ with fluid towards positive $N$. The symmetric difference has positive volume. Their common exterior and the Lipschitz difference room $Q=MA\setminus\bar A$ are connected. The full real Dirichlet multiplicity of $Q$ at 1 is exactly two.
+* The true normal pressure directed into the fluid has zero value at $P$ and linear term $(1+i)u$ in tangent projection coordinates $(u,s)$. Every true fluid-side $\partial_t^a\partial_s^j\partial_x\Re U_A(P)$ is zero for $a,j\ge0$. Both height graphs $H$ at this point have, on one fixed disk, for all $n\ge1$,
+$$
+ |H(Y)-T_{n-1}H(Y)|\le C^{n+1}(n!)^{p_*}|Y|^n,
+$$
+where truncation is at the marked point.
+* For $j=2^m(2r-1)$, $r\ge1$, put $\lambda_m=\pi/[12(m+1)]$, $e_m=\cos\lambda_m\,e_z+\sin\lambda_m\,e_y$. Use the two visible mirror endpoints $P+(D+(2j+v)^{1/3})^{-1} e_m$, $v=0,1$. The prefix has $L_A=0$ at all minus endpoints. For each fixed $m$ and every sufficiently large $H_1$ there are at least $c_m H_1^{1/(3p_*)}$ distinct $j\le H_1$ with that $m$ and **both** real readings exactly zero, for some $c_m>0$. The selected indices can have finite sum of reciprocals, and the total count up to $H_1$ across directions is at least $c H_1^{1/(3p_*)}$.
+* At some exposed reflected wall point $|U_A|>1/2$, so $F_A\ne F_{MA}$. The wall exponent is not the critical exponent $1/2$ with logarithmic allowance. No decision of the original inverse problem is claimed.
