@@ -1,28 +1,29 @@
-# How the research was run
+# My role in the project
 
-[Research timeline](../history/README.md) · [Workflow implementation](system.md) · [Reproduce the review](replay.md)
+I directed this project under the GitHub handle [ddd99-debug](https://github.com/ddd99-debug). I chose which questions to pursue, how much context to give a new reader, and when to stop exploring and ask for a review. Codex proposed mathematical ideas, worked out arguments, wrote programs and drafted the manuscript. Some of my instructions put proposals from earlier AI conversations into practice.
 
-The project owner split construction and adversarial review into separate stages. That separation made it possible to ask a precise question after a reader found a fault. Which version did each review cover?
+[Read the October case](case.md) · [Inspect the engineering work](system.md) · [中文](zh.md)
 
-## Decisions with a record
+## Deciding what counted as progress
 
-| Stage | Owner's role | Evidence of what followed |
-| --- | --- | --- |
-| C093 · construction | Set a bounded task and authorize a private addition to the research record. | The [control record](../examples/limits.json) distinguishes authorization from the setting that disabled automatic redispatch. The observed dispatch count rose from zero to one. One return completed the request. |
-| C094 · adversarial reading | Authorize a separate review of the submitted work and keep distribution private. | [Five reports](../examples/c093.json) address that submission. The review exposed the [derivative error](../paper/erratum.md). |
-| December edition | Select the disconnected construction for presentation, keep the connected problem separate, and require the computations and formal checks to be reported at their actual scope. | The [proof map](construction.md), [finite checks](../verification/README.md) and [Lean declarations](../formal/FiniteData.lean) have different inputs and different conclusions. These editorial choices date to December. |
+On 8 September I gave a new research session the original scattering problem. I asked it to record its own first assessment before consulting earlier explanations of why the work had stalled. That order left room to disagree with the older sessions. I kept the existing proofs and failed attempts available for comparison.
 
-The October decisions have fingerprints in [limits.json](../examples/limits.json). The first two rows report the scope the owner authorized and the outcomes recorded by the system. The last row describes how the owner scoped this edition.
+By mid-September the project had accumulated results about narrower classes of obstacles. I changed how we chose the next task. After a useful lemma, the lead could test its consequences, combine it with another approach or drop the line of inquiry. I wanted each stage to answer two questions separately. Is the argument sound? How much closer does it bring us to a proof or a counterexample for the original incident wave?
 
-## What changed during review
+That distinction mattered on 1 October. I gave [priority to rigidity](https://github.com/ddd99-debug/single-far-field-root/blob/b4967d7ef36138eab49376563c45348ac0b0be41/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_093/USER_EXECUTION_AUTHORIZATION.json) and kept a competing construction effort alive. One group found a limitation of the proposed rigidity test. The construction group found the pair illustrated on the [front page](../README.md).
 
-1. **Check the claim as well as the bytes.** A C080 file answered a different question. A reader caught the mismatch. A second delivery recovered 36 inputs from C035. Inspect [the first three events](../examples/c093.json) and [the checks](../replay/core.py).
-2. **Separate drafting from challenge.** A lead Codex session linked 14 subordinate contexts over three stages. Roles included construction, analysis, review and editing. Two complete readings and one Rethlas service response concerned the original submission. The later audit split the argument by mathematical responsibility. Some readers had seen earlier context.
-3. **Bind each verdict to its input.** The revised estimate changed the proof. [Version checks](../replay/revision.py) and [failure tests](../tests/test_revision.py) keep a verdict on the submission from being counted as a verdict on the revised text.
-4. **Rerun finite claims.** The [interval programs](../verification/README.md) produce two byte-comparable outputs. A separate [translation](../formal/bind.py) turns selected decimal bounds into integer statements for Lean.
+## Designing the review
 
-## Attribution
+In September I tried a similar review process on our software. I commissioned two separate reviews of the research dispatcher, each tied to a particular revision of [PR 66](https://github.com/ddd99-debug/single-far-field-root/pull/66). For the second review I asked the reader to infer the behaviour from the running code and try its own experiments. [One test](system.md) showed how a successful review could follow a changed branch.
 
-The owner directed the stages above. The mathematical construction and reviews were AI-assisted project work. The [historical scheduler](system.md) supplied role locks, isolated worktrees and review tracking. Its source locations establish which mechanisms existed. The case record identifies which actions occurred. Individual authorship of those functions and of particular estimates is unresolved.
+For the proof I [specified the draft and the parts to reconstruct](https://github.com/ddd99-debug/single-far-field-root/blob/97593d915cfe8ff095c889f64cd5d113aa6d0c26/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_094/USER_EXECUTION_AUTHORIZATION.json). I asked readers to keep an open mind about the earlier verdict. The local analysis and whole-proof readers found a false statement about derivatives. My next instruction separated the [minimal mathematical correction](../examples/line-1364.diff.txt) from the rewrite for specialists. That gave the next readers a short comparison to start from.
 
-The offline replay, timeline checker and tests were prepared with AI assistance on 25 December 2026. They run against a reduced record. They make no model calls. The October model reviews were internal checks. External specialist assessment is still open.
+## Who did the mathematical work?
+
+The [lead notes](https://github.com/ddd99-debug/single-far-field-root/blob/b4967d7ef36138eab49376563c45348ac0b0be41/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_093/phase087/LEAD_STATIC_AND_RETURN_ATTEMPTS.md) attribute the distant reflector proposal to a Codex research role. The lead identified the symmetry problem with ordinary mirrors. Other model sessions derived and tested the torus estimates. The lead integrated the earlier shell construction and the return from the rings into a single proof. The [case study](case.md) follows those contributions through the correction.
+
+I directed the research and review process. In particular, my decision to look for a counterexample in parallel is distinct from the models’ work on the geometry. The project history also documents [software I asked to be tested](system.md), without establishing personal authorship of each function. The repository uses my GitHub handle for project responsibility. The manuscript remains unsigned while individual paper authorship is unsettled.
+
+## Where the account comes from
+
+[Eleven dated decisions](../history/decisions.tsv) summarize the instructions I sent in the outer conversations. The October lead received longer working briefs. Their separate times and digests appear in the [research record](../history/evidence.json). This distinction matters when reading the timeline. The initial instruction, the model run and the GitHub comment happened at different times.

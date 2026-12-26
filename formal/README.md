@@ -1,6 +1,10 @@
-# Five numerical consequences in Lean
+# Five arithmetic checks in Lean
 
-This is new work dated 25 December 2026. It addresses the finite data used in [Appendix A](../paper/appendices/infinite_inverse.tex) and [E.1](../paper/appendices/certificate.tex). It uses Lean 4.29.1 and the bundled Std library only. Use an installed matching toolchain. No Lake project or package download is required.
+The interval programs produce decimal bounds. [FiniteData.lean](FiniteData.lean) asks what follows from those numbers. For example, if the residual and preconditioner norms obey the computed bounds, does the resulting inverse bound stay below 7.9?
+
+## Run the checks
+
+Use Python 3.12 and Lean 4.29.1 with its bundled Std library. Run the following from the repository root.
 
 ~~~sh
 python -B verification/check.py
@@ -9,18 +13,23 @@ cd formal
 lean -j1 FiniteData.lean
 ~~~
 
-[The binding script](bind.py) reads the supplied decimal strings as exact rationals and regenerates the statements in memory. It fails if [the Lean source](FiniteData.lean) differs. The Lean kernel then checks integer inequalities after clearing positive denominators. The Python translation and interval programs remain outside the kernel.
+[The Python translator](bind.py) reads the decimal strings as exact rationals, clears positive denominators and compares the regenerated statements with the Lean file. Lean checks the resulting integer inequalities. The interval programs and the translation run outside the Lean kernel.
 
-| Declaration | Exact interpretation |
+| Declaration | What it proves |
 | --- | --- |
-| `inverseData` | For the reported upper bounds $q,p$ on the parameter cell, $q<0.288140$, $p<5.623$, $q<1$ and $p/(1-q)<7.9$. Here $q$ denotes the preconditioned residual bound. |
-| `residualScale` | The analogous cross-multiplied estimate for any smaller nonnegative upper bounds represented in millionths. |
-| `zero`, `left`, `right` | The two endpoints of each determinant enclosure are ordered and strictly inside the three integer intervals of Proposition E.1. |
+| `inverseData` | For the reported bounds $q,p$, we have $q<0.288140$, $p<5.623$, $q<1$ and $p/(1-q)<7.9$. |
+| `residualScale` | The cross-multiplied estimate holds for any smaller nonnegative bounds expressed in millionths. |
+| `zero`, `left`, `right` | At each of the three parameter values the determinant endpoints are ordered and lie inside the integer bounds in [Proposition E.1](../edition/main.pdf#page=44). |
 
-[The axiom printout](axioms.txt) shows no axioms for the four closed numerical results. The general natural-number lemma uses `propext` and `Quot.sound`. There are no admitted goals, custom axioms or native evaluation shortcuts. These declarations cannot establish invertibility of an operator without the analytic estimates relating it to these bounds.
+The [axiom output](axioms.txt) lists no dependencies for the four closed numerical statements. The general lemma on natural numbers uses `propext` and `Quot.sound`. There are no admitted goals or custom axioms.
 
-## Earlier formal work
+The five declarations date from 25 December 2026. The argument connecting these numbers to an infinite-dimensional inverse is in [Appendix A](../edition/appendices/infinite_inverse.tex). The full scattering theorem remains unformalized.
 
-A discovery snapshot at `7a0e1423a4ee468bb715884724e70793f1a06f0c` includes an exponential-polynomial argument. It requires a nonzero frequency and nonzero last coefficient for nonvanishing. Extension from an open set requires nonemptiness. A separate flat-gap file uses a homogeneous leading term, a small remainder and a tangent condition. Neither result supplies the local analytic selection or torus feedback step.
+<details>
+<summary>Earlier formal work on other questions</summary>
 
-Four archived source and axiom-print files were inspected for declarations and placeholders. No custom axiom or admission was found in their active statements. The exponential-polynomial project pins Lean 4.33.1 and mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. A bounded recovery located both upstream revisions. The Windows toolchain download remained incomplete. The earlier sources are outside this build and have no new kernel verdict.
+The [discovery snapshot](https://github.com/ddd99-debug/single-far-field-root/commit/7a0e1423a4ee468bb715884724e70793f1a06f0c) treats exponential polynomials and flat gaps. The nonvanishing result assumes a nonzero frequency and a nonzero last coefficient. Extension from an open set requires that set to be nonempty. The flat-gap argument uses a homogeneous leading term, a small remainder and a tangent condition.
+
+The older project pinned Lean 4.33.1 and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The earlier Windows recovery did not complete the toolchain download. Those files were inspected separately and are outside the five checks above.
+
+</details>

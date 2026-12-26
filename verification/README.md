@@ -1,38 +1,46 @@
-# What has actually been checked
+# Recomputing the shell calculation
 
-The [proof map](../docs/construction.md) identifies the exact passages. All work in the first two columns below concerns the October versions. The last column identifies the new offline checks.
+The construction starts with a spherical shell that resonates in degrees 0 and 3. We need to rule out other resonances and invert a system that couples these modes to the rest. Two short programs compute the finite bounds used in [Appendix A](../edition/main.pdf#page=11).
 
-| Claim | Mathematical text and historical review | Current check and its limit |
+From the repository root, use CPython 3.12 with the standard library.
+
+~~~sh
+python -B verification/check.py
+~~~
+
+The [runner](check.py) copies the two programs into a temporary directory, runs each with assertions enabled and compares the results with the saved JSON files. The checked Windows build used Python 3.12.14. A change in line endings is reported separately.
+
+| Output | Expected result | Where it enters the proof |
 | --- | --- | --- |
-| Shell and infinite inverse | Appendix A, E.1. The matrix reader built a separate implementation after seeing part of the author's code. | Recomputed seed and radial intervals. [Lean](../formal/README.md) checks numerical consequences. The tail inequalities, space change and summability remain analytic. |
-| Local analytic selection | §2 and Appendix B. The section reader and terminal synthesis identified the scope of the differentiated estimate. | [Corrected product rule](../paper/erratum.md) and v003 version binding. No kernel proof of the iteration. |
-| Physical torus response | §3.1 and Appendix C. The torus report concerns the frozen proof. | Source comparison and [estimate locators](../docs/construction.md). No numerical solve of the final geometry. |
-| Joint zero | §3 and Appendix D. The degree reader examined the boundary homotopy and compact limit. | The manuscript records the orientation and uniform tail. No computer proof of the degree calculation. |
-| Return to one plane wave | (3.9)–(3.11), Propositions 3.5–3.6. The terminal report checks the interfaces. | The reader edition retains the exact argument. External specialist assessment remains outstanding. |
-| Version control | Two complete readings and one fresh C093 service response. C094 had five roles. C095 had two editorial readers in addition to its editors. | [Ten records](../examples/c093.json) checked for subject and order. These counts are not independent votes on the theorem. |
+| [Seed computation](programs/seed_interval.py) · [data](expected/CERT.json) | Determinant signs `+ + −` at $0,0.08,0.09$. The residual bound is below $0.288140$. | [Proposition E.1](../edition/main.pdf#page=44) and the inverse bound in [Proposition A.6](../edition/main.pdf#page=15) |
+| [Radial computation](programs/radial_replay.py) · [data](expected/radial_replay.json) | Signs `+ + − − −` at degrees $1,2,4,5,6$, with $b^2<49$. | For degrees at least 7 the energy estimate excludes all remaining resonances. |
 
-The two complete C093 readings had prior context. The C094 matrix reader saw embedded operator code before assembling a separate check. Neither stage warrants a claim of blind testing. The C095 readers checked equivalence and completeness. A verdict on one statement never migrates to a new text.
+## How the enclosures work
 
-## Recompute the interval data
+The programs use 100-digit decimal arithmetic with rounding towards the lower and upper endpoints. Square roots are enclosed by neighbouring decimal values. An alternating series with 200 terms gives rational endpoints for the arctangents in Machin’s formula.
 
-Use `python -B verification/check.py` with CPython 3.12.14 from the root. The [runner](check.py) checks the portable sources, stages both in a temporary directory, starts isolated interpreters with assertions enabled and compares every output field. It rejects any serialization difference except line endings. The original radial program uses the platform's text newline.
+The trigonometric series use a remainder bound of $8^{402}/402!$ on the radial interval. A geometric majorant bounds the rest of the regular spherical series. The irregular values follow from a three-term recurrence.
 
-| Program | Reference and SHA-256 on the tested Windows build |
+For the matrix calculation a midpoint inverse supplies a candidate preconditioner. Directed products then bound the residual throughout the parameter interval, including the columns that couple to higher modes. [Lemma A.5](../edition/main.pdf#page=14) supplies the analytic estimate for the remaining rows.
+
+## Which parts still require mathematical reading?
+
+The [five Lean lemmas](../formal/README.md) check arithmetic implications of the reported numbers. For the rest of the proof, start with these three passages.
+
+- [Lemma B.11](../edition/main.pdf#page=25) differentiates the boundary operator and its input. The [erratum](../paper/erratum.md) explains the regularity needed here.
+- [Appendix C](../edition/main.pdf#page=33) treats scattering among all the tori. The programs above do not compute the final arrangement of the rings.
+- [Proposition D.4](../edition/main.pdf#page=43) obtains a joint zero. [Proposition 3.5](../edition/main.pdf#page=9) checks the boundary conditions for the original plane wave.
+
+<details>
+<summary>Program versions and reference files</summary>
+
+The original seed block contained 9,249 bytes. Its export omitted one final LF. The portable version adds a guard on the Windows output path. The radial program is unchanged. [Appendix E](../edition/appendices/certificate.tex) lists the input hashes. Run the wrapper above to keep output away from the sources.
+
+| Reference output | SHA-256 on the Windows build |
 | --- | --- |
-| [Seed](programs/seed_interval.py) | [CERT.json](expected/CERT.json) · `0dbadaf54a48a6a4a174cf1b17858734b97ad4ef00f11a09c8b02b6c4db5393d` |
-| [Radial](programs/radial_replay.py) | [radial_replay.json](expected/radial_replay.json) · `a54dfa7d97715c4a62e2e0e62ecb190178b20873d8f828cb039dbdfa7d2799c5` |
+| `CERT.json` | `0dbadaf54a48a6a4a174cf1b17858734b97ad4ef00f11a09c8b02b6c4db5393d` |
+| `radial_replay.json` | `a54dfa7d97715c4a62e2e0e62ecb190178b20873d8f828cb039dbdfa7d2799c5` |
 
-The expected signs in increasing parameter order are $+,+,-$ at $0,0.08,0.09$. The five radial signs are $+,+,-,-,-$ at degrees $1,2,4,5,6$. The Windows replay matched both reference files byte for byte.
+</details>
 
-### Arithmetic audit
-
-* The interval class uses 100-digit decimal floor and ceiling operations. Square roots take neighbouring decimal values around the rounded roots. Rational endpoints for a Machin identity use alternating arctangent sums with an even 200 terms.
-* The trigonometric series use an explicit $8^{402}/402!$ remainder on the stated radial range. The regular spherical series bounds its omitted part by a geometric majorant from the next ratio. The irregular values use a three-term recurrence.
-* A midpoint inverse proposes a preconditioner. Directed products then bound the actual residual on the entire parameter cell, including coupling to tail columns. The midpoint calculation alone carries no certification.
-* Inspect [Appendix A](../paper/appendices/infinite_inverse.tex) before using a calculated row bound beyond the computed indices. The code evaluates constants in analytic inequalities. It does not prove the inequalities or infer a nonlinear endpoint from floating-point diagnostics.
-
-### Version boundary
-
-The literal seed fence had 9,249 bytes. The historical export omitted one final LF and had 9,248. The portable C095 seed adds an operating-system guard to the output path. The radial program is unchanged. [Appendix E](../paper/appendices/certificate.tex) records all three input hashes. This edition supplies the portable copies and a new runner. Run the runner only. Direct execution of the old programs writes beside the scripts.
-
-[Back to the case](../README.md)
+[Proof guide](../docs/construction.md) · [Review history](../docs/revision.md) · [Home](../README.md)

@@ -1,40 +1,42 @@
-# From local walls to a single incident wave
+# How the single-wave construction developed
 
-[Search the stage index](index.tsv) · [Inspect a reduced evidence record](../examples/c093.json) · [Read the corrected proof](../paper/main.pdf)
+[Browse 158 research stages](index.tsv) · [Project decisions](decisions.tsv) · [Read the case study](../docs/case.md) · [中文](../docs/zh.md)
 
-## Research decisions and dead ends
+## Before the rings
 
-| Stage | Result and limit | Relation to the construction |
+The early investigations approached uniqueness from the outside. If the measured fields agree, what can we say about the surfaces of the two objects? The construction that eventually worked approached the same question from inside the region between two candidate surfaces.
+
+| Stages | Question | Outcome |
 | --- | --- | --- |
-| Early work | The control branch tracked claims. A separate discovery branch explored obstructions, including exponential polynomials and flat gaps. | [Local formal work](../formal/README.md) has a different target. |
-| C001 and C030 | Early results rolled forward in a shared file. Exposed-wall work from C030 was later called C033_COMPLETE. | The latter name does not denote the separate continuation C033. |
-| C031 | Modes 0 and 3 give a first-order response for real mixing. Pure imaginary mixing fails the compatibility test. | An inverse precursor. A first variation alone cannot realize a second obstacle. |
-| C034 | The local construction gives two analytic walls with two remaining real controls. | The local solution still has auxiliary input. |
-| C035 | A winding argument on a parameter cylinder removes the controls for an auxiliary family. One submission lacked an explicit definition and bound for $q_0$. The later P3c version adds it. | The submitted October proof embeds and reconstructs the earlier analytic argument. It cannot inherit a plane-wave endpoint from this step. |
-| C064 | A local-only checkpoint retained the unresolved physical return. | Absent at the earlier remote catalogue revision. Its recovered local version is indexed separately. |
-| C080, C081 and C084 | A finite-response result was mislabelled. Bounded-component and rotational restrictions helped test the approach. | Context for an earlier attempt. [The actual correction](../docs/replay.md) identifies the required delivery. |
-| C088, C091 and C092 | Auxiliary small-amplitude limits, poor conditioning and a separated-seed test each fall short of exact matching at unit incident amplitude. | Failure diagnostics. No use as a missing lemma in the submitted proof. |
-| C093 | Local inputs, finite interacting tori and joint degree give a complete proof draft for the class allowing disconnected material. | Complete submission. |
-| C094 and C095 | The audit exposed an overstatement. A minimal patch and the v003 manuscript make the needed estimate explicit. | [Correction and its scope](../paper/erratum.md). |
-| Subsequent work | Shared-wall rigidity, topology tests and connected-material investigations have different hypotheses. | No later result is a premise of the October proof. |
+| C001–C030 | What do identical data force on exposed boundaries, contacts and hidden regions? | Results on exposed components and special reference shapes still left room for a second surface. |
+| C031–C035 | Could a field vanish on two nested surfaces? | Real mixing of degrees 0 and 3 led to a local construction with two controls. Winding removed the controls for an auxiliary family of incident fields. The revised C035 argument supplied a missing bound for $q_0$. |
+| C036–C063 | Could the required illumination be produced with the prescribed plane wave? | Shielding sequences brought a residual towards zero. The limiting configurations did not yield a pair of admissible obstacles. |
+| C064–C087 | Could one correct the remaining error or exclude all competing surfaces? | Finite response and restrictions on contacts narrowed the choices. Correcting finitely many quantities still left the full boundary condition open. |
+| C088–C092 | Could a small incident amplitude, improved conditioning or a test for stationary pairs settle the question? | These tests left open the possibility of a strictly positive mismatch for distinct shapes. |
+| C093–C095 | Could distant scatterers illuminate the shell while accounting for the returning wave? | The [torus construction](../docs/construction.md) yielded the draft. A review found an overstatement in an operator bound. The [correction](../paper/erratum.md) keeps the derivatives of the input. |
+| C096–C158 | How much survives if the material must be connected? | These later investigations have different hypotheses. C132, for example, matched coefficients of degrees 0 and 1. The full far field contains all degrees. |
 
-The index covers 158 stages. Search by ID to find a private source witness where available. Each entry identifies work done, including failed routes. Stage numbers, native phase numbers and later reference numbers are separate namespaces.
+The [index](index.tsv) gives search terms and a source blob for each stage, including unsuccessful attempts. It is a guide to the questions investigated. C030 also appears as C033_COMPLETE in the old records. C033 itself is a different continuation. C064 survives in a local copy. Stage numbers and internal phase numbers use different sequences.
 
-## Three rounds on 1 October 2026
+## 1 October 2026, UTC
 
-The table gives UTC times. One native Codex lead session spans all three stages. The child count includes writers as well as reviewers. The two Git timestamps agree for each commit. Their values were set locally. GitHub recorded two workflow runs for each matching head and one comment per stage on private Issue #89.
+The first column after the stage is the time of the instruction in the outer conversation. The lead session began work later. Its 14 associated sessions included researchers, readers and editors. The Git times are local commit metadata. The last two columns come from GitHub.
 
-| Stage | Native execution · children | Git | First matching workflow | Comment · created |
-| --- | --- | --- | --- | --- |
-| C093 | 12:33:23–14:17:09 · 5 | 14:58:32 | 36882945504 · 15:16:29 | 5934505518 · 15:21:05 |
-| C094 | 16:26:51–17:19:47 · 5 | 17:57:38 | 36906507263 · 18:23:48 | 5937818669 · 18:24:48 |
-| C095 | 19:12:18–20:19:37 · 4 | 20:38:22 | 36925852231 · 21:01:48 | 5940523434 · 21:04:31 |
+| Stage | Instruction | Native work | Commit | First workflow | Issue 89 comment |
+| --- | --- | --- | --- | --- | --- |
+| C093 | 12:11:41 | 12:33:23–14:17:09 | [14:58:32](https://github.com/ddd99-debug/single-far-field-root/commit/b4967d7ef36138eab49376563c45348ac0b0be41) | [15:16:29](https://github.com/ddd99-debug/single-far-field-root/actions/runs/36882945504) | [15:21:05](https://github.com/ddd99-debug/single-far-field-root/issues/89#issuecomment-5934505518) |
+| C094 | 16:14:35 | 16:26:51–17:19:47 | [17:57:38](https://github.com/ddd99-debug/single-far-field-root/commit/97593d915cfe8ff095c889f64cd5d113aa6d0c26) | [18:23:48](https://github.com/ddd99-debug/single-far-field-root/actions/runs/36906507263) | [18:24:48](https://github.com/ddd99-debug/single-far-field-root/issues/89#issuecomment-5937818669) |
+| C095 | 19:02:58 | 19:12:18–20:19:37 | [20:38:22](https://github.com/ddd99-debug/single-far-field-root/commit/d7f9ef175a4f5cb9b2b5474d73e645a9c8bf7dd5) | [21:01:48](https://github.com/ddd99-debug/single-far-field-root/actions/runs/36925852231) | [21:04:31](https://github.com/ddd99-debug/single-far-field-root/issues/89#issuecomment-5940523434) |
 
-| Historical commit | What its evidence binds |
-| --- | --- |
-| C093 · `b4967d7ef36138eab49376563c45348ac0b0be41` | Complete submitted proof. The comment gives the proof digest. The service request contains the same bytes. |
-| C094 · `97593d915cfe8ff095c889f64cd5d113aa6d0c26` | Frozen input exactly matches C093. The comment links to the audit at this commit. The [finding](../paper/erratum.md) concerns line 1364. |
-| C095 · `d7f9ef175a4f5cb9b2b5474d73e645a9c8bf7dd5` | [The patch](../examples/line-1364.diff.txt) yields the corrected proof. The edited v003 manuscript follows. The comment records the PDF and ZIP digests. |
+The draft comment identifies the proof by its digest. The C094 readers examined those same bytes. The C095 comment gives the digests of the edited PDF and ZIP. The cover of the original manuscript bears 2 October. The table uses the UTC dates of the events.
+
+The corrected manuscript was complete by 1 October UTC, before [Wu and Yang’s first submission](https://arxiv.org/abs/2612.38266v1) on 23 December 2026 at 03:54:23 UTC. The October work was private. The chronology supports independent completion, while publication priority cannot be inferred from private dates. [Compare the constructions](../docs/comparison.md).
+
+## Following the original files
+
+- [C093 · `b4967d7ef36138eab49376563c45348ac0b0be41`](https://github.com/ddd99-debug/single-far-field-root/commit/b4967d7ef36138eab49376563c45348ac0b0be41)
+- [C094 · `97593d915cfe8ff095c889f64cd5d113aa6d0c26`](https://github.com/ddd99-debug/single-far-field-root/commit/97593d915cfe8ff095c889f64cd5d113aa6d0c26)
+- [C095 · `d7f9ef175a4f5cb9b2b5474d73e645a9c8bf7dd5`](https://github.com/ddd99-debug/single-far-field-root/commit/d7f9ef175a4f5cb9b2b5474d73e645a9c8bf7dd5)
 
 | Evidence | SHA-256 |
 | --- | --- |
@@ -44,14 +46,16 @@ The table gives UTC times. One native Codex lead session spans all three stages.
 | Original 47-page PDF | `6ad27ab3c21e6997ee481a1652713f13498971033ac32e48afd0250bd5536426` |
 | Original ZIP | `8b626c9388b5515f60a8777398a89b05bc40d8c1e34bd2a6d4ef75a1f819e7d7` |
 
-## Development and disclosure
+The [25 December copy](../paper/main.pdf) and its [source changes](edits.tsv) belong to the first reading edition. The [26 December text](../edition/main.pdf) expands the introduction and revises the English. Neither PDF is the original October binary.
 
-The private record supports **independent completion of the construction and a corrected manuscript by 1 October UTC**, before [Wu and Yang, v1](https://arxiv.org/abs/2612.38266v1) was submitted on 23 December 2026 at 03:54:23 UTC. The historical cover bears 2 October. The comparison uses server events in UTC. See the [comparison of the two constructions](../docs/comparison.md).
+## Checking the dates
 
-The [PDF here](../paper/main.pdf) is the 25 December reading edition. [Twelve source files](editions.tsv) and [ten edited passages](edits.tsv) describe its relation to v003. The replay tools and the new repository belong to this later edition. No public release date is established by these records. They do not establish global priority.
+~~~sh
+python -B -m replay.timeline
+~~~
 
-## How to check the dates
+The [program](../replay/timeline.py) checks the [saved chronology](evidence.json), including the three parent links, six workflow heads, comment order, proof versions, patch bytes and 25 December PDF. The native lead digest identifies its compressed archive. Each child digest identifies the decoded log. The individual lead prompts have their own hashes.
 
-Run `python -B -m replay.timeline`. The [checker](../replay/timeline.py) tests the [summary](evidence.json), including parent links, 15 native log identities, work intervals, six workflow heads, comment order, proof versions, patch bytes and the current PDF. Children are identified by the digest of decoded log bytes. The shared lead uses the digest of its archived compressed stream. Each lead event is bound to its own prompt digest.
+The [decision table](decisions.tsv) contains summaries of eleven user messages. For each original message we joined the text fields of its content in order and hashed the UTF-8 bytes without trimming whitespace. These hashes refer to the outer instructions. The lead later received longer prompts prepared for execution.
 
-The workflow and comment times come from one service. They corroborate when that service saw each matching head. An authorized examiner can compare the private commit objects, native prompts and child links, comment bodies and list responses, checkout logs, proof bytes and historical binaries. The local checker tests consistency. Authentication of private events requires access to those originals.
+The local checks establish consistency. A reader with repository access can inspect the commits and comments above. Verifying the conversations calls for the restricted native logs. Both columns of GitHub times come from the same service.

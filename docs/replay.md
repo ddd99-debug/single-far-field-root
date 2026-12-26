@@ -1,50 +1,36 @@
-# When the right bytes carry the wrong label
+# A file that passed the checksum and proved the wrong thing
 
-Run `python -B -m replay case c093` at the repository root. Compare the result with [the expected transcript](../examples/c093.txt). Then run `python -B -m unittest discover -s tests -v`. Everything uses Python's standard library.
+The draft needed an earlier argument about constructing two zero surfaces. One delivery contained a result on finite response along a path. The bytes matched the manifest. The statement answered a different question.
 
-[Inspect the real patch](revision.md) and run `python -B -m replay.audit` to see which reports apply to each version.
+At 12:38 UTC on 1 October the [coordinator’s note](https://github.com/ddd99-debug/single-far-field-root/blob/b4967d7ef36138eab49376563c45348ac0b0be41/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_093/phase087/ROOT_INPUT_SCOPE_NOTICE_001.md) flagged the mismatch. The request used the labels G001–G004. Request 4 of C080 covered E1–E3/F. A search found no separate package under the first labels. The researchers then asked for the earlier analytic construction itself.
 
-### A historical failure
+The [second delivery](https://github.com/ddd99-debug/single-far-field-root/blob/b4967d7ef36138eab49376563c45348ac0b0be41/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_093/phase087/INPUT_DELIVERY_002.json) brought back 36 files from C035 at 13:08 UTC. The draft included the full 181,220 bytes of item D02. The project compared each of the 36 source blobs to the corresponding staged file. The discrepancy concerned the choice of input.
 
-The intake record asked for G001–G004. The supplied C080 request 4 covered E1–E3/F, a finite-response and path result. Its bytes were exactly the ones staged. A comparison of the statement with the requested scope exposed the error. The source search did not locate a separately labelled G package. This is a reason to refuse that attribution, not evidence that the mathematics is false.
+## Replay the decision
 
-The notice at 12:38:47 UTC on 1 October records the correction. The first search result followed at 12:40:35. The surviving request list is a later snapshot at 13:01:01. It asks separately for the earlier analytic construction. The 13:08:36 delivery supplied 36 C035 files. Item D02 is an entire 181,220-byte dependency embedded in the submission. The proof made no appeal to the missing G labels.
+~~~sh
+python -B -m replay case c093
+~~~
 
-**What was measured privately.** For each of 36 rows in that delivery, the source Git blob, recorded length and SHA-256, and staged file were compared. All 36 matched. The full embedded text was checked by byte inclusion. This denominator concerns one delivery only.
+Compare the output with the [saved transcript](../examples/c093.txt). The first line shows why C080 was excluded. The [case file](../examples/c093.json) stores both labels, the file sizes and digests, the reviewed versions and the event times. A reader supplied the comparison of the two statements. The program can detect an inconsistent decision once that comparison is recorded.
 
-**What anyone can replay.** [The reduced record](../examples/c093.json) keeps digests, sizes, labels, review targets and event times. It omits personal conversations and full service bodies. [The checker](../replay/core.py) pairs ten records to their subjects and enforces twelve event positions. It can reproduce the exclusion decision from the recorded labels. It cannot read a proof and discover those labels independently.
+The [checker](../replay/core.py) also pairs each review with its manuscript and checks the order of twelve events. The record contains a later copy of the request list, made at 13:01 UTC. The earlier search at 12:40 therefore precedes the saved list.
 
-### Input contract
+## Try a failure
 
-| Field | Meaning |
+[The tests](../tests/test_replay.py) change one fact at a time. Each starts from the intact record.
+
+| Change | Why the checker stops |
 | --- | --- |
-| `staged` and `manifest` | Two observations of the statement digest |
-| `scope_requested` and `scope_observed` | The editorial comparison that the checker must respect |
-| `antecedents` | Ordered triples of delivery alias, byte count and digest |
-| `reviews` | Stage, function, reviewed version digest and report digest |
-| `events` | Name, UTC instant and commit or content reference |
-| `v003` | SHA-256 of the twelve original source hashes, each followed by LF, in sorted source-path order |
+| Accept the file despite the different labels | The recorded scope still differs. |
+| Attach an October draft review to the edited manuscript | The reviewed version has changed. |
+| Move the request after its response | The event times are inconsistent. |
+| Move line 1364 outside the patch | The cited passage is no longer in the change. |
 
-The line 1364 finding is a historical annotation. Two first reports mention the line and the Leibniz estimate. The recorded line hash includes its final LF. The replay checks both report references, the patch base and the hunk range. It cannot independently diagnose the mathematical error.
+~~~sh
+python -B -m unittest discover -s tests -p test_replay.py -v
+~~~
 
-The fixture fingerprint in the loader binds the whole serialization. The structural functions `check_events` and `check_reviews` accept explicit policies for other workflows. A self-consistent false semantic label could pass a generic structural policy. The recorded comparison is therefore an input to this experiment.
+To try another change, edit a copy and pass `--input changed.json` to the replay command. The command also compares the complete file with its stored digest. The original files and private conversations stay outside this exercise.
 
-### Synthetic failures
-
-[Tests](../tests/test_replay.py) change one field or relationship at a time. The unmodified case is the control.
-
-| Mutation | Expected diagnostic |
-| --- | --- |
-| Replace one input digest | input bytes |
-| Retain the digest and accept the wrong label | wrong scope |
-| Attach a submission review to v003 | stale review |
-| Append an existing event | duplicate event |
-| Drop a first report | review coverage |
-| Move dispatch after the response | chronology |
-| Remove a delivery row | delivery coverage |
-| Apply the patch to the wrong version | revision base |
-| Move the cited line outside the patch | finding outside patch |
-| Substitute a different first report | finding reports |
-| Substitute a syntactically valid opaque line digest | fixture fingerprint at the CLI |
-
-To try a mutation, edit a copy of the fixture and supply `--input changed.json`. The command exits nonzero and leaves the reference untouched. No dispatcher, model, server or old session is started. The separate [certificate command](../verification/README.md) actually runs numerical code.
+[Inspect the patch](revision.md) · [Run the numerical programs](../verification/README.md)
