@@ -1,18 +1,18 @@
 ![AI for Math · Different obstacles. Same far field. The central body changes while the rings stay fixed.](docs/cover.png)
 
 <p align="center">
-  <strong><a href="edition/main.pdf">Paper&nbsp;(PDF)</a></strong> &nbsp;·&nbsp;
-  <a href="docs/construction.md">Construction</a> &nbsp;·&nbsp;
-  <a href="docs/case.md">AI&nbsp;case&nbsp;study</a> &nbsp;·&nbsp;
-  <a href="verification/README.md">Reproduce</a> &nbsp;·&nbsp;
+  <strong><a href="edition/main.pdf">Paper&nbsp;(PDF)</a></strong> ·
+  <a href="docs/construction.md">Construction</a> ·
+  <a href="docs/case.md">AI&nbsp;case&nbsp;study</a> ·
+  <a href="verification/README.md">Reproduce</a> ·
   <a href="docs/zh.md">中文导览</a>
 </p>
 
 ## Can one plane wave identify an obstacle?
 
-Choose a plane wave, then measure the amplitude and phase of the scattered wave in every direction. In three dimensions [two different sound-soft obstacles](edition/main.pdf#page=3) can produce **exactly the same complex far field** in this experiment.
+Fix any one plane wave in advance. In three dimensions we can construct [two different sound-soft obstacles](edition/main.pdf#page=3) that produce **exactly the same complex far field**. Measuring both amplitude and phase in every direction still leaves the two indistinguishable.
 
-In the drawing, the amber body on the left fits inside the one on the right. The blue rings stay fixed. With the smaller body in place, the total pressure vanishes on its surface and also on the surface where the larger body would end. Filling the space between them leaves the field outside the larger body and the rings unchanged.
+In the drawing, the amber body on the left fits inside the one on the right. The blue rings stay fixed. With the smaller body in place, the total pressure vanishes on its surface and on a second surface enclosing it. Filling the gap gives the larger body and leaves the field outside it and the rings unchanged.
 
 This gives a negative answer to the single-wave uniqueness question for obstacles that may consist of several pieces. Both exteriors are connected and both boundaries are real analytic. Requiring the material itself to be connected leaves a different problem open.
 
