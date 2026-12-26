@@ -1,10 +1,10 @@
 ![AI for Math · Different obstacles. Same far field. Only the amber centre changes between the two panels.](docs/cover.png)
 
 <p align="center">
-  <strong><a href="paper/main.pdf">Read the proof</a></strong> &nbsp; · &nbsp;
-  <a href="docs/construction.md">Construction</a> &nbsp; · &nbsp;
-  <a href="history/README.md">Timeline</a> &nbsp; · &nbsp;
-  <a href="verification/README.md">Reproduce</a> &nbsp; · &nbsp;
+  <strong><a href="paper/main.pdf">Proof&nbsp;(PDF)</a></strong> &nbsp;·&nbsp;
+  <a href="docs/construction.md">Construction</a> &nbsp;·&nbsp;
+  <a href="history/README.md">Timeline</a> &nbsp;·&nbsp;
+  <a href="verification/README.md">Reproduce</a> &nbsp;·&nbsp;
   <a href="docs/zh.md">中文导览</a>
 </p>
 
