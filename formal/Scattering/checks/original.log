@@ -1,0 +1,46 @@
+repo/formal $ lean --version
+Lean (version 4.29.1, x86_64-w64-windows-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+
+repo/formal $ lean -j2 FiniteData.lean
+'FiniteData.inverseData' does not depend on any axioms
+'FiniteData.residualScale' depends on axioms: [propext, Quot.sound]
+'FiniteData.zero' does not depend on any axioms
+'FiniteData.left' does not depend on any axioms
+'FiniteData.right' does not depend on any axioms
+
+repo/formal $ python3 -B bind.py
+PASS   exact integer statements match CERT.json
+
+repo/verification $ python3 -B check.py
+CERT.json identical bytes 0dbadaf54a48a6a4a174cf1b17858734b97ad4ef00f11a09c8b02b6c4db5393d
+radial_replay.json identical bytes a54dfa7d97715c4a62e2e0e62ecb190178b20873d8f828cb039dbdfa7d2799c5
+PASS   finite data only   det signs + + -   radial signs + + - - -
+
+repo/formal/Scattering $ python3 -B boxes.py
+PASS: exact cell and all 24 compatibility endpoints agree with CERT.json 0dbadaf54a48a6a4a174cf1b17858734b97ad4ef00f11a09c8b02b6c4db5393d
+
+repo/formal/Scattering $ python3 -B start32.py
+All 62 propagation steps agree with Start32.lean
+
+repo/formal/Scattering $ python3 -B finite.py
+checked RadialTable
+checked RatioTable
+computed upper bounds 0.28813970717420756 5.622419962421829
+checked CheckedRows
+checked Preconditioner
+
+repo/formal/Scattering $ python3 -B endpoints.py
+checked RadialTable
+checked RatioTable
+computed upper bounds 0.28813970717420756 5.622419962421829
+checked CheckedRows
+checked Preconditioner
+checked JTable
+lc [(240.29090709461434, 240.42192353529177), (-872.0455956843357, -871.9215563041056)]
+ls [(262.2716291274823, 262.4026455681597), (-729.7600286612779, -729.635989281048)]
+rcx [(202.13184696540213, 202.27289441790734), (-406.6464854829176, -406.5178099451722)]
+rsx [(317.4775032617646, 317.6185507142701), (-842.2513043450662, -842.1226288073204)]
+checked RadiiTable
+checked EndpointData
+
+PASS legacy proofs, arithmetic binding, numerical replay and generation checks

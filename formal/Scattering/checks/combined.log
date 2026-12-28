@@ -1,0 +1,194 @@
+lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+e5e89846fe9773193ca4bb803bd99ad9a4d103704cb8797ea4846100c652489a Illumination.lean
+lean -o Illumination.olean Illumination.lean
+e362370442bd0a4d87d7066a8f291033b968e55eb051ffd316aaadbd9f19d70a PositiveKernel.lean
+lean -o PositiveKernel.olean PositiveKernel.lean
+c3c501eb728fa1e97119bc9aff943b0d5194b018518723fb992e80360b532302 BeamDensity.lean
+lean -o BeamDensity.olean BeamDensity.lean
+e00e2c4da7cf0353bd72fb20e9cda361ed810e53164b07b24453fa89c74597ad UniformSynthesis.lean
+lean -o UniformSynthesis.olean UniformSynthesis.lean
+bdf056795259b439f4a67b6c0cc5b014f1ae2b12cae4ec4e2780dfeb43d7d873 BeamAssembly.lean
+lean -o BeamAssembly.olean BeamAssembly.lean
+4ed66de22dde4fbc5099bb9cd4b04b340c137fd32df126f42ce27c9bafc42d67 SourceOrders.lean
+lean -o SourceOrders.olean SourceOrders.lean
+7d4f65c7a5588aea45a6769c85b49a420110b8449218ce2452cb9bb022a4254f DirectionalPDE.lean
+lean -o DirectionalPDE.olean DirectionalPDE.lean
+68dab42dee7cd79d42877ed194c54040bcfe5bea166ed83104a43e9b0d934137 JetEquation.lean
+lean -o JetEquation.olean JetEquation.lean
+812fcd45b21e8cfc18830fcf67f38d5f6707ad1af70ee2d49c87c9b29abe1924 JetChart.lean
+lean -o JetChart.olean JetChart.lean
+24cfd38bd6741df4791761d6f1758b0a8ddace350778e20f0f8afe111387f644 AxialFields.lean
+lean -o AxialFields.olean AxialFields.lean
+92261a1503168faa31117f518e8a25ddca06698333a1566b964118771c80c786 ArrayCorrections.lean
+lean -o ArrayCorrections.olean ArrayCorrections.lean
+3ea83927b4b2fa233114b95a5f82f0744193078658039fa513278acec079f3ef WallCorrection.lean
+lean -o WallCorrection.olean WallCorrection.lean
+29d710c2a80c98ef0ec0ae36454186799776385cb51151b15ceef16385bb3adc ResonantRepair.lean
+lean -o ResonantRepair.olean ResonantRepair.lean
+886513c3efaffc146caa5718554f54afb98a7570f0fbc1b69468e6fbb38e52f5 WallFamily.lean
+lean -o WallFamily.olean WallFamily.lean
+f71aeb63248d81e657d540bd52847ff90df57f88f26b68de6ab9683592428cec InspectCombined.lean
+leanchecker -v SourceOrders DirectionalPDE JetEquation JetChart AxialFields ArrayCorrections WallCorrection ResonantRepair WallFamily
+replaying WallFamily
+replaying ResonantRepair
+replaying WallCorrection
+replaying ArrayCorrections
+replaying AxialFields
+replaying JetChart
+replaying JetEquation
+replaying DirectionalPDE
+replaying SourceOrders
+PASS independent source and wall kernel replay.
+Checking the unconditional theorem independently
+@SingleWave.Physics.Toroidal.Duality.all_orders : ∀ {C : SingleWave.Body},
+  SingleWave.Rings SingleWave.axis C →
+    ∃ S,
+      (∀ (q : SingleWave.Wave),
+          SingleWave.Physics.Toroidal.Duality.inClass C q → SingleWave.Physics.Toroidal.Duality.Response C q (S.S q)) ∧
+        ∀ (U : SingleWave.Body),
+          IsCompact U →
+            U ⊆ SingleWave.Exterior C →
+              ∃ M,
+                0 ≤ M ∧
+                  ∀ (q : SingleWave.Wave),
+                    SingleWave.Physics.Toroidal.Duality.inClass C q →
+                      SingleWave.Physics.Toroidal.Duality.Estimate C S.S U M q
+'SingleWave.Physics.Toroidal.Duality.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.jet_pde : ∀ {x : SingleWave.Space} {t : ℝ} (n : ℕ),
+  x ≠ t • ↑SingleWave.axis → SingleWave.Helmholtz 1 (SingleWave.Physics.Toroidal.Duality.pointLoad n t) x
+'SingleWave.Physics.Toroidal.Duality.jet_pde' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Physics.Toroidal.Duality.point_exterior : ∀ (n : ℕ) (t : ℝ),
+  SingleWave.ExteriorWave 1 {t • ↑SingleWave.axis} (SingleWave.Physics.Toroidal.Duality.pointLoad n t)
+    (SingleWave.Physics.patternAt (SingleWave.Physics.Toroidal.Duality.atInfinity n t))
+'SingleWave.Physics.Toroidal.Duality.point_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Physics.Toroidal.Duality.emitted : SingleWave.Physics.Toroidal.Duality.emitters ≤
+  SingleWave.Physics.Toroidal.Duality.emission ⊓ SingleWave.Physics.Toroidal.Duality.generated
+'SingleWave.Physics.Toroidal.Duality.emitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.all_corrections : ∀ {J : Type} [inst : Fintype J] [Nonempty J] {β : J → ℝ} {B : ℝ}
+  (P : SingleWave.RingArray.Plan β B),
+  ∀ᶠ (R : ℝ) in Filter.atTop,
+    ∀ (z : J → ℂ),
+      ∃ S,
+        (∀ (U : SingleWave.Body),
+            IsCompact U →
+              U ⊆ SingleWave.Exterior (P.union SingleWave.axis R z) →
+                ∃ M,
+                  0 ≤ M ∧
+                    ∀ (q : SingleWave.Wave),
+                      SingleWave.Physics.Toroidal.Duality.inClass (P.union SingleWave.axis R z) q →
+                        SingleWave.Physics.Toroidal.Duality.Estimate (P.union SingleWave.axis R z) S.S U M q) ∧
+          ∀ (L : ℝ),
+            30 ≤ L →
+              ∀ u ∈ SingleWave.parameter,
+                ∀ (v : ↥SingleWave.Modes),
+                  SingleWave.Physics.Central.Deform.Small v →
+                    ∀ (χ : ℝ),
+                      ∀ q ∈ SingleWave.Physics.Toroidal.Duality.emitters,
+                        SingleWave.Physics.Central.Deform.coupled (P.union SingleWave.axis R z) S L u χ v q
+'SingleWave.Physics.Central.Deform.all_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Physics.Central.Deform.small_path : ∀ (u : ℝ),
+  ∀ᶠ (t : ℝ) in nhds 0, SingleWave.Physics.Central.Deform.Small (SingleWave.Physics.Central.Deform.perturb u t)
+'SingleWave.Physics.Central.Deform.small_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.missing_trace : ∀ {L u s t : ℝ},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      s = SingleWave.Seed.a ∨ s = SingleWave.Seed.b →
+        SingleWave.Physics.Central.Deform.Small (SingleWave.Physics.Central.Deform.perturb u t) →
+          ∀ (θ : SingleWave.Direction),
+            SingleWave.Physics.Central.Deform.rest L u s (SingleWave.Physics.Central.Deform.perturb u t) θ =
+              t * SingleWave.Seed.j₀ s
+'SingleWave.Physics.Central.Deform.missing_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.nonzero_inner : ∀ {L u t : ℝ},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      SingleWave.Physics.Central.Deform.Small (SingleWave.Physics.Central.Deform.perturb u t) →
+        t ≠ 0 →
+          ∀ (χ : ℝ) (θ : SingleWave.Direction),
+            SingleWave.Physics.Central.Deform.load L u χ (SingleWave.Physics.Central.Deform.perturb u t)
+                  (SingleWave.Physics.Central.Deform.site L u SingleWave.Seed.a
+                    (SingleWave.Physics.Central.Deform.perturb u t) θ) +
+                SingleWave.Physics.w 0 SingleWave.axis u χ
+                  (SingleWave.Physics.Central.Deform.site L u SingleWave.Seed.a
+                    (SingleWave.Physics.Central.Deform.perturb u t) θ) ≠
+              0
+'SingleWave.Physics.Central.Deform.nonzero_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.repaired : ∀ {L u s t : ℝ},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      s = SingleWave.Seed.a ∨ s = SingleWave.Seed.b →
+        SingleWave.Physics.Central.Deform.Small (SingleWave.Physics.Central.Deform.perturb u t) →
+          ∀ (χ : ℝ) (θ : SingleWave.Direction),
+            have x := SingleWave.Physics.Central.Deform.site L u s (SingleWave.Physics.Central.Deform.perturb u t) θ;
+            SingleWave.Physics.Central.Deform.load L u χ (SingleWave.Physics.Central.Deform.perturb u t) x +
+                SingleWave.Physics.Central.Deform.adjusted u χ (SingleWave.Physics.Central.Deform.repair u t χ) x =
+              0
+'SingleWave.Physics.Central.Deform.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.resonant_family : ∀ {L u : ℝ},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      ∀ᶠ (t : ℝ) in nhds 0,
+        ∀ (χ : ℝ),
+          have v := SingleWave.Physics.Central.Deform.perturb u t;
+          have W := SingleWave.Physics.Central.Deform.adjusted u χ (SingleWave.Physics.Central.Deform.repair u t χ);
+          SingleWave.Physics.Central.Deform.Small v ∧
+            SingleWave.Physics.Central.Deform.repair u t χ ∈ SingleWave.Physics.Toroidal.Duality.emitters ∧
+              (t ≠ 0 →
+                  ∀ x ∈ frontier (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v),
+                    SingleWave.Physics.Central.Deform.load L u χ v x + SingleWave.Physics.w 0 SingleWave.axis u χ x ≠
+                      0) ∧
+                (∃ f,
+                    SingleWave.ExteriorWave 1 (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v) W f ∧
+                      SingleWave.ExteriorWave 1 (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v) W
+                        f) ∧
+                  ∀ x ∈ SingleWave.Physics.Central.Deform.walls L u v,
+                    SingleWave.Physics.Central.Deform.load L u χ v x + W x = 0
+'SingleWave.Physics.Central.Deform.resonant_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.feedback_residual : ∀ {L u : ℝ},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      ∀ {J : Type} [inst : Fintype J] [Nonempty J] {β : J → ℝ} {B : ℝ} (P : SingleWave.RingArray.Plan β B),
+        ∀ᶠ (R : ℝ) in Filter.atTop,
+          ∀ (z : J → ℂ),
+            ∃ S,
+              ∀ᶠ (t : ℝ) in nhds 0,
+                ∀ (χ : ℝ),
+                  have v := SingleWave.Physics.Central.Deform.perturb u t;
+                  have G := SingleWave.Physics.Central.Deform.repair u t χ;
+                  SingleWave.Physics.Central.Deform.coupled (P.union SingleWave.axis R z) S L u χ v G ∧
+                    ∀ x ∈ SingleWave.Physics.Central.Deform.walls L u v,
+                      SingleWave.plane 1 SingleWave.axis x + SingleWave.Physics.Central.Deform.fullField S u χ G x =
+                        SingleWave.plane 1 SingleWave.axis x +
+                            S.returned
+                              (SingleWave.plane 1 SingleWave.axis + SingleWave.Physics.Central.Deform.adjusted u χ G)
+                              x -
+                          SingleWave.Physics.Central.Deform.load L u χ v x
+'SingleWave.Physics.Central.Deform.feedback_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Illumination.finite_illumination : ∀ {D : Type} [inst : Fintype D] {a : ℝ},
+  0 < a →
+    ∀ (F : D → Illumination.V) {ε M : ℝ},
+      0 < ε →
+        0 ≤ M →
+          ∀ (d : SingleWave.Direction) (L : ℝ),
+            ∃ s,
+              s.Nonempty ∧
+                ∃ c K P,
+                  ∀ᶠ (R : ℝ) in Filter.atTop,
+                    ∀ (z : D → ℂ),
+                      ∑ i, ‖z i‖ ≤ M →
+                        have w := fun y => Illumination.amplitude c z ↑y;
+                        SingleWave.Rings d (P.union d R w) ∧
+                          SingleWave.Gap (Metric.closedBall 0 L) (closure (P.union d R w)) ∧
+                            ∀ (x : ↑Illumination.I),
+                              ‖∑ y, Illumination.leading P R w y * ↑((Illumination.inside a ↑y) x) -
+                                    ∑ i, z i * ↑((F i) x)‖ <
+                                ε
+'Illumination.finite_illumination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.from_finite : ∀ {τ δ A K H L : ℝ} (w : SingleWave.Newton.Iterates SingleWave.verifiedSystems τ δ A K H),
+  0 < L →
+    (∀ (s : SingleWave.Selected SingleWave.verifiedSystems w.control τ δ),
+        ∃ N P, Nonempty (SingleWave.Scattering.Realization P L s.ρ (w.control s.t))) →
+      SingleWave.MainStatement
+'SingleWave.from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 5140 project declarations. The annular continuation positive control passed.
+InspectCombined.lean:45:0: error: OPEN. No declaration has the required unconditional type up to definitional equality.

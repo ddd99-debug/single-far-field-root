@@ -1,0 +1,49 @@
+lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+e5e89846fe9773193ca4bb803bd99ad9a4d103704cb8797ea4846100c652489a Illumination.lean
+lean -o Illumination.olean Illumination.lean
+e362370442bd0a4d87d7066a8f291033b968e55eb051ffd316aaadbd9f19d70a PositiveKernel.lean
+lean -o PositiveKernel.olean PositiveKernel.lean
+c3c501eb728fa1e97119bc9aff943b0d5194b018518723fb992e80360b532302 BeamDensity.lean
+lean -o BeamDensity.olean BeamDensity.lean
+e00e2c4da7cf0353bd72fb20e9cda361ed810e53164b07b24453fa89c74597ad UniformSynthesis.lean
+lean -o UniformSynthesis.olean UniformSynthesis.lean
+bdf056795259b439f4a67b6c0cc5b014f1ae2b12cae4ec4e2780dfeb43d7d873 BeamAssembly.lean
+lean -o BeamAssembly.olean BeamAssembly.lean
+6a39eae60506b5ee8f52eea04e25bfc0b5b43c94a71f23fd1d2b1e573790d8fe Inspect.lean
+leanchecker -v Illumination PositiveKernel BeamDensity UniformSynthesis BeamAssembly
+replaying BeamAssembly
+replaying UniformSynthesis
+replaying BeamDensity
+replaying PositiveKernel
+replaying Illumination
+PASS isolated illumination build and kernel replay.
+Checking the unconditional theorem independently
+@Illumination.finite_illumination : ∀ {D : Type} [inst : Fintype D] {a : ℝ},
+  0 < a →
+    ∀ (F : D → Illumination.V) {ε M : ℝ},
+      0 < ε →
+        0 ≤ M →
+          ∀ (d : SingleWave.Direction) (L : ℝ),
+            ∃ s,
+              s.Nonempty ∧
+                ∃ c K P,
+                  ∀ᶠ (R : ℝ) in Filter.atTop,
+                    ∀ (z : D → ℂ),
+                      ∑ i, ‖z i‖ ≤ M →
+                        have w := fun y => Illumination.amplitude c z ↑y;
+                        SingleWave.Rings d (P.union d R w) ∧
+                          SingleWave.Gap (Metric.closedBall 0 L) (closure (P.union d R w)) ∧
+                            ∀ (x : ↑Illumination.I),
+                              ‖∑ y, Illumination.leading P R w y * ↑((Illumination.inside a ↑y) x) -
+                                    ∑ i, z i * ↑((F i) x)‖ <
+                                ε
+'Illumination.finite_illumination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.from_finite : ∀ {τ δ A K H L : ℝ} (w : SingleWave.Newton.Iterates SingleWave.verifiedSystems τ δ A K H),
+  0 < L →
+    (∀ (s : SingleWave.Selected SingleWave.verifiedSystems w.control τ δ),
+        ∃ N P, Nonempty (SingleWave.Scattering.Realization P L s.ρ (w.control s.t))) →
+      SingleWave.MainStatement
+'SingleWave.from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 5047 project declarations. The annular continuation positive control passed.
+Inspect.lean:22:0: error: OPEN. No declaration has the required unconditional type up to definitional equality.

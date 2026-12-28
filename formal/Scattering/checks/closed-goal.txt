@@ -1,0 +1,32 @@
+from_construction : ∀ (h : Construction), MainStatement
+@from_iterates : ∀ {τ δ A K H L : ℝ} (w : Newton.Iterates verifiedSystems τ δ A K H),
+  0 < L → (∀ t ∈ Set.Ioo 0 τ, ∀ ρ ∈ Set.Ioc 0 δ, Nonempty (Device L ρ (w.control t))) → MainStatement
+def SingleWave.MainStatement : Prop :=
+∀ (k : ℝ), 0 < k → ∀ (d : Direction), Counterpair k d
+checks/ClosedGoal.lean:6:27: error: Type mismatch
+  from_construction
+has type
+  ∀ (h : Construction), MainStatement
+but is expected to have type
+  MainStatement
+checks/ClosedGoal.lean:7:27: error: Type mismatch
+  @from_iterates
+has type
+  ∀ {τ δ A K H L : ℝ} (w : Newton.Iterates verifiedSystems τ δ A K H),
+    0 < L → (∀ t ∈ Set.Ioo 0 τ, ∀ ρ ∈ Set.Ioc 0 δ, Nonempty (Device L ρ (w.control t))) → MainStatement
+but is expected to have type
+  MainStatement
+@from_finite : ∀ {τ δ A K H L : ℝ} (w : Newton.Iterates verifiedSystems τ δ A K H),
+  0 < L →
+    (∀ (s : Selected verifiedSystems w.control τ δ), ∃ N P, Nonempty (Scattering.Realization P L s.ρ (w.control s.t))) →
+      MainStatement
+checks/ClosedGoal.lean:9:27: error: Type mismatch
+  @from_finite
+has type
+  ∀ {τ δ A K H L : ℝ} (w : Newton.Iterates verifiedSystems τ δ A K H),
+    0 < L →
+      (∀ (s : Selected verifiedSystems w.control τ δ),
+          ∃ N P, Nonempty (Scattering.Realization P L s.ρ (w.control s.t))) →
+        MainStatement
+but is expected to have type
+  MainStatement

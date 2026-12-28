@@ -1,0 +1,536 @@
+@SingleWave.Box.exact_sums : ∀ {u : ℝ},
+  u ∈ SingleWave.parameter → SingleWave.Seed.RowSums u (SingleWave.Box.matrix SingleWave.Box.preInt)
+'SingleWave.Box.exact_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Seed.transfer_tail : ∀ (n : ℕ),
+  32 ≤ n →
+    96e-3 ≤ (SingleWave.Seed.ratio (n + 1)).re / (SingleWave.Seed.ratio n).re ∧
+      (SingleWave.Seed.ratio (n + 1)).re / (SingleWave.Seed.ratio n).re ≤ 0.105 ∧
+        0.2 * SingleWave.Seed.q ^ (n + 1) ≤ (SingleWave.Seed.ratio n).re ∧
+          ‖SingleWave.Seed.ratio n‖ ≤ 6 * SingleWave.Seed.q ^ (n + 1) ∧
+            |(SingleWave.Seed.ratio n).im| / (SingleWave.Seed.ratio n).re < 1 / 10 ^ 18
+'SingleWave.Seed.transfer_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Seed.divisor_nonzero : ∀ {u : ℝ}, |u| ≤ 1 / 10 → ∀ (n : ℕ), SingleWave.Seed.divisor u n ≠ 0
+'SingleWave.Seed.divisor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Seed.actual_inverse : ∀ {u : ℝ} (hu : u ∈ SingleWave.parameter),
+  IsUnit (SingleWave.Seed.actual ⋯) ∧ ‖Ring.inverse (SingleWave.Seed.actual ⋯)‖ ≤ 79 / 10
+'SingleWave.Seed.actual_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Seed.actual_series : ∀ {u : ℝ} (hu : u ∈ SingleWave.parameter),
+  HasSum
+    (fun j =>
+      (1 -
+            SingleWave.pre (SingleWave.Seed.asCore (SingleWave.Box.matrix SingleWave.Box.preInt)) *
+              SingleWave.Seed.actual ⋯) ^
+          j *
+        SingleWave.pre (SingleWave.Seed.asCore (SingleWave.Box.matrix SingleWave.Box.preInt)))
+    (Ring.inverse (SingleWave.Seed.actual ⋯))
+'SingleWave.Seed.actual_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Seed.inverse_cont : ContinuousOn (fun u => Ring.inverse (SingleWave.Seed.fullOp u)) SingleWave.parameter
+'SingleWave.Seed.inverse_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Seed.matrix_eq : ∀ {u : ℝ} (hu : u ∈ SingleWave.parameter),
+  SingleWave.Seed.family u = (SingleWave.Seed.checkedColumns u hu).matrix
+'SingleWave.Seed.matrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Seed.det_cont : ContinuousOn (fun u => (SingleWave.Seed.family u).det) SingleWave.parameter
+'SingleWave.Seed.det_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Seed.sign_left : 52000 < (SingleWave.Seed.family (2 / 25)).det
+'SingleWave.Seed.sign_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Seed.sign_right : (SingleWave.Seed.family (9 / 100)).det < -40000
+'SingleWave.Seed.sign_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Seed.compatible_full : ∃ u ∈ Set.Ioo (2 / 25) (9 / 100),
+  ∃ χ v,
+    ∀ (i : ℕ),
+      SingleWave.Seed.wallRow u (SingleWave.Seed.readRow v) i = SingleWave.Seed.rhs u (SingleWave.Seed.phase (-χ)) i
+'SingleWave.Seed.compatible_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Seed.weighted_equivalence : ∀ {R u : ℝ},
+  1 < R →
+    u ∈ SingleWave.parameter →
+      ∃ B,
+        ∀ (v : ↥SingleWave.Seed.CoeffSpace) (i : ℕ),
+          SingleWave.Seed.decode R (B v) i =
+            SingleWave.Seed.wallRow u (SingleWave.Seed.decode R v) (i + 3) / SingleWave.Seed.divisor u i
+'SingleWave.Seed.weighted_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Seed.augmented_equivalence : ∀ {u : ℝ} (σ : ℝ),
+  0 < σ →
+    u ∈ SingleWave.parameter →
+      ∃ B,
+        ∀ (v : ↥SingleWave.Seed.CoeffSpace) (d : ℝ × ℝ) (n : ℕ),
+          SingleWave.Seed.decode (Real.exp (2 * (σ + Real.log (1 / SingleWave.Seed.q)))) (B (v, d)) n =
+            SingleWave.Seed.wallRow u (SingleWave.Seed.decode (Real.exp (2 * σ)) v) (n + 1) - SingleWave.Seed.patch d n
+'SingleWave.Seed.augmented_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Seed.linear_walls : ∃ u ∈ Set.Ioo (2 / 25) (9 / 100),
+  ∃ χ h,
+    have z := SingleWave.Seed.phase (-χ);
+    have g := SingleWave.Seed.outerVelocity u z h;
+    (∀ (i : ℕ), SingleWave.Seed.wallRow u h i = SingleWave.Seed.rhs u z i) ∧
+      SingleWave.Seed.Factorial h ∧
+        Differentiable ℂ (SingleWave.Seed.angularField h) ∧
+          Differentiable ℂ (SingleWave.Seed.angularField g) ∧
+            (∀ (x : ℝ), (SingleWave.Seed.angularField h ↑x).im = 0 ∧ (SingleWave.Seed.angularField g ↑x).im = 0) ∧
+              ∀ (x : ℝ),
+                |x| ≤ 1 →
+                  ↑(SingleWave.Seed.readLeg (SingleWave.Seed.realF u z h) x) +
+                      Complex.I * ↑(SingleWave.Seed.readLeg (SingleWave.Seed.imagF u z h) x) =
+                    -(↑SingleWave.Seed.alpha + ↑SingleWave.Seed.beta * SingleWave.Seed.weight u x) *
+                      SingleWave.Seed.angularField g ↑x
+'SingleWave.Seed.linear_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.verifiedSystems : SingleWave.Systems
+'SingleWave.verifiedSystems' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.RingArray.tube_wall : ∀ {R h : ℝ},
+  0 < h → h < R → ∀ (d : SingleWave.Direction) (z : ℝ), SingleWave.Wall (SingleWave.tube d R h z)
+'SingleWave.RingArray.tube_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.pair_admissible : ∀ {A C : SingleWave.Body} {d : SingleWave.Direction},
+  SingleWave.BallLike A →
+    SingleWave.Wall A → SingleWave.Rings d C → SingleWave.Gap (closure A) (closure C) → SingleWave.Admissible (A ∪ C)
+'SingleWave.pair_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.makeShape : ∀ {A B C : SingleWave.Body} {d : SingleWave.Direction},
+  SingleWave.BallLike A →
+    SingleWave.BallLike B →
+      SingleWave.Wall A →
+        SingleWave.Wall B →
+          closure A ⊆ B →
+            SingleWave.Gap (frontier A) (frontier B) →
+              SingleWave.Rings d C → SingleWave.Gap (closure B) (closure C) → SingleWave.Shape d A B C
+'SingleWave.makeShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.arrange : ∀ {A B : SingleWave.Body},
+  SingleWave.BallLike A →
+    SingleWave.BallLike B →
+      SingleWave.Wall A →
+        SingleWave.Wall B →
+          closure A ⊆ B →
+            SingleWave.Gap (frontier A) (frontier B) →
+              ∀ (d : SingleWave.Direction) {β : ℝ},
+                β ∈ Set.Ioo 0 Real.pi →
+                  ∀ {h k : ℝ},
+                    0 < h →
+                      0 < k →
+                        ∀ {c : ℂ},
+                          c ≠ 0 →
+                            ∀ (M : ℝ),
+                              ∃ N,
+                                0 < N ∧
+                                  ∃ r,
+                                    (∀ (i : Fin N), Continuous (r i)) ∧
+                                      (∀ (z : ℂ),
+                                          SingleWave.Shape d A B (SingleWave.RingArray.group d β h fun i => r i z)) ∧
+                                        ∀ (z : ℂ),
+                                          ‖z‖ ≤ M → ∑ i, SingleWave.RingArray.rot (k * (1 - Real.cos β) * r i z) * c = z
+'SingleWave.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.from_selected : ∀ {τ δ L : ℝ} {c : SingleWave.Controls}
+  (b : SingleWave.Selected SingleWave.verifiedSystems c τ δ),
+  0 < L → ∀ (D : SingleWave.Device L b.ρ (c b.t)), SingleWave.MainStatement
+'SingleWave.from_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.from_iterates : ∀ {τ δ A K H L : ℝ} (w : SingleWave.Newton.Iterates SingleWave.verifiedSystems τ δ A K H),
+  0 < L →
+    (∀ t ∈ Set.Ioo 0 τ, ∀ ρ ∈ Set.Ioc 0 δ, Nonempty (SingleWave.Device L ρ (w.control t))) → SingleWave.MainStatement
+'SingleWave.from_iterates' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SingleWave.MainStatement : Prop :=
+∀ (k : ℝ), 0 < k → ∀ (d : SingleWave.Direction), SingleWave.Counterpair k d
+def SingleWave.Counterpair : ℝ → SingleWave.Direction → Prop :=
+fun k d =>
+  ∃ A B C,
+    SingleWave.Shape d A B C ∧
+      A ∪ C ≠ B ∪ C ∧ ∃ f, SingleWave.Physical k d (A ∪ C) f ∧ SingleWave.Physical k d (B ∪ C) f
+def SingleWave.Physical : ℝ → SingleWave.Direction → SingleWave.Body → SingleWave.Pattern → Prop :=
+fun k d D f =>
+  (∃ u, SingleWave.Solves k d D u f) ∧
+    ∀ (u : SingleWave.Wave) (g : SingleWave.Pattern), SingleWave.Solves k d D u g → g = f
+SingleWave.Energy.green : ∀ (k : ℝ) (d : SingleWave.Direction), SingleWave.Green k d
+SingleWave.continuation : SingleWave.AnnularContinuation
+SingleWave.from_construction : ∀ (h : SingleWave.Construction), SingleWave.MainStatement
+@SingleWave.Newton.Iterates.conclusion : ∀ {S : SingleWave.Systems} {τ δ A K H : ℝ}
+  (w : SingleWave.Newton.Iterates S τ δ A K H) {L : ℝ},
+  0 < L →
+    (∀ t ∈ Set.Ioo 0 τ, ∀ ρ ∈ Set.Ioc 0 δ, Nonempty (SingleWave.Device L ρ (w.control t))) → SingleWave.MainStatement
+'SingleWave.Energy.green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Newton.Iterates.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.from_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Seed.jt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Seed.mode_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Seed.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.trace_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.reduction : ∀ (h : SingleWave.Construction),
+  SingleWave.AnnularContinuation →
+    (∀ (k : ℝ), 0 < k → ∀ (d : SingleWave.Direction), SingleWave.Green k d) → SingleWave.MainStatement
+SingleWave.Seed.resonance : ∀ (n : ℕ),
+  SingleWave.Seed.radial (SingleWave.Seed.sphJ n) (SingleWave.Seed.sphY n) SingleWave.Seed.b = 0 ↔ n = 0 ∨ n = 3
+SingleWave.Seed.normal_outer : ∀ (u χ μ : ℝ),
+  HasDerivAt (SingleWave.Seed.total u χ μ) (SingleWave.Seed.normal u χ μ SingleWave.Seed.alpha SingleWave.Seed.beta)
+      SingleWave.Seed.b ∧
+    SingleWave.Seed.normal u χ μ SingleWave.Seed.alpha SingleWave.Seed.beta ≠ 0
+SingleWave.Seed.compatible_rows : ∀ (S : (u : ℝ) → u ∈ SingleWave.parameter → SingleWave.Seed.Columns u)
+  (C : ℝ → SingleWave.Mat),
+  (∀ (u : ℝ) (h : u ∈ SingleWave.parameter), C u = (S u h).matrix) →
+    ContinuousOn (fun u => (C u).det) SingleWave.parameter →
+      SingleWave.leftBox (C (2 / 25)) →
+        SingleWave.rightBox (C (9 / 100)) →
+          ∃ u ∈ Set.Ioo (2 / 25) (9 / 100),
+            ∃ χ v,
+              ∀ (i : ℕ),
+                SingleWave.Seed.wallRow u (SingleWave.Seed.readRow v) i =
+                  SingleWave.Seed.rhs u (SingleWave.Seed.phase (-χ)) i
+@SingleWave.Bounds.joint_root : ∀ {ρ K : ℝ} {T : ↥SingleWave.Modes × ℂ → ↥SingleWave.Modes}
+  {c : ↥SingleWave.Modes × ℂ → ℂ},
+  SingleWave.Bounds ρ K SingleWave.annulus T c →
+    ∀ (data : SingleWave.LoopData c),
+      SingleWave.AnnularContinuation →
+        ∃ p ∈ SingleWave.Domain ρ SingleWave.annulus,
+          p.2 ∈ interior SingleWave.annulus ∧ ‖p.1‖ ≤ ρ / 2 ∧ p.1 = T p ∧ c p = 0
+@SingleWave.Witness.rescale : ∀ {e : SingleWave.Direction},
+  SingleWave.Witness 1 e → ∀ (k : ℝ), 0 < k → ∀ (d : SingleWave.Direction), SingleWave.Witness k d
+@SingleWave.Green.same_pattern : ∀ {k : ℝ} {A : SingleWave.Body} {u v : SingleWave.Wave} {f g : SingleWave.Pattern}
+  {d : SingleWave.Direction},
+  SingleWave.Green k d →
+    0 < k → SingleWave.Admissible A → SingleWave.Solves k d A u f → SingleWave.Solves k d A v g → f = g
+'SingleWave.Seed.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Seed.normal_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Seed.scalar_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Seed.product_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Seed.compatible_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Enclosures.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Winds.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Bounds.control_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Bounds.joint_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.Green.same_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWave.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.recover : ∀ {M : ℝ} {φ : ℝ → ℂ} (L : ℝ),
+  (∀ x ∈ Set.Icc (-1) 1, ‖φ x‖ ≤ M) → ∃! v, SingleWave.ProjectedTrace L v φ
+'SingleWave.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Zonal.Regular.unique_expansion : ∀ {L : ℝ} (U : SingleWave.Zonal.Regular (6 * L)),
+  0 < L →
+    ∃! v,
+      SingleWave.ProjectedTrace L v U.trace ∧
+        ∀ (x : SingleWave.Space), ‖x‖ ≤ L → SingleWave.evaluate L v x = U.realField x
+'SingleWave.Zonal.Regular.unique_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Disk.nonzero : ∀ {β : ℝ}, β ∈ Set.Ioo 0 Real.pi → SingleWave.Disk.coefficient β ≠ 0
+'SingleWave.Disk.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Disk.separation : ∀ (n : ℕ), 1 / 4096 ≤ ‖SingleWave.Disk.multiplier n‖
+'SingleWave.Disk.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Disk.solve : ∀ (b : ℤ → ℂ),
+  (Summable fun m => ‖b m‖) →
+    ∃! σ,
+      (∀ (m : ℤ), SingleWave.Disk.mode m * σ m = b m) ∧
+        (Summable fun m => ‖σ m‖) ∧ ∑' (m : ℤ), ‖σ m‖ ≤ 4096 * ∑' (m : ℤ), ‖b m‖
+'SingleWave.Disk.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Disk.Symbol.invertible : ∀ {D : SingleWave.Scattering.Op SingleWave.Disk.Meridian},
+  SingleWave.Disk.Symbol D → IsUnit D
+'SingleWave.Disk.Symbol.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Disk.Diagonal.interacting : ∀ {N : ℕ} {P T : SingleWave.Scattering.Op (Fin N → SingleWave.Disk.Meridian)}
+  {D : Fin N → SingleWave.Scattering.Op SingleWave.Disk.Meridian},
+  SingleWave.Disk.Diagonal P D →
+    ‖Ring.inverse P‖ * ‖T - P‖ ≤ 1 / 2 →
+      IsUnit T ∧
+        ‖Ring.inverse T‖ ≤ 2 * ‖Ring.inverse P‖ ∧
+          ‖Ring.inverse T - Ring.inverse P‖ ≤ 2 * ‖Ring.inverse P‖ ^ 2 * ‖T - P‖ ∧
+            HasSum (fun n => (1 - Ring.inverse P * T) ^ n * Ring.inverse P) (Ring.inverse T)
+'SingleWave.Disk.Diagonal.interacting' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.RingArray.Plan.families : ∀ {J : Type} [inst : Fintype J] {β : J → ℝ} {B : ℝ}
+  (P : SingleWave.RingArray.Plan β B) [Nonempty J] {A B' : SingleWave.Body},
+  SingleWave.BallLike A →
+    SingleWave.BallLike B' →
+      SingleWave.Wall A →
+        SingleWave.Wall B' →
+          closure A ⊆ B' →
+            SingleWave.Gap (frontier A) (frontier B') →
+              ∀ (d : SingleWave.Direction),
+                ∀ᶠ (R : ℝ) in Filter.atTop, ∀ (z : J → ℂ), SingleWave.Shape d A B' (P.union d R z)
+'SingleWave.RingArray.Plan.families' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Scattering.Layer.exterior : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {A : SingleWave.Scattering.Op E} {L : ℝ} {C : SingleWave.Body} (B : SingleWave.Scattering.Layer E A L C)
+  [CompleteSpace E] {f : SingleWave.Wave},
+  B.admissible f →
+    SingleWave.ExteriorWave 1 C (B.scattered f) (B.pattern (B.density f)) ∧ ∀ x ∈ frontier C, B.scattered f x = -f x
+'SingleWave.Scattering.Layer.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Scattering.Realization.device : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {P : SingleWave.Scattering.Op E} →
+        {L ρ : ℝ} →
+          {c : SingleWave.Parameter → ℂ} →
+            [CompleteSpace E] → SingleWave.Scattering.Realization P L ρ c → SingleWave.FieldDevice L ρ c
+'SingleWave.Scattering.Realization.device' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.from_finite : ∀ {τ δ A K H L : ℝ} (w : SingleWave.Newton.Iterates SingleWave.verifiedSystems τ δ A K H),
+  0 < L →
+    (∀ (s : SingleWave.Selected SingleWave.verifiedSystems w.control τ δ),
+        ∃ N P, Nonempty (SingleWave.Scattering.Realization P L s.ρ (w.control s.t))) →
+      SingleWave.MainStatement
+'SingleWave.from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Physics.two_spheres : ∀ (y : SingleWave.Space) (d : SingleWave.Direction) (u χ : ℝ),
+  SingleWave.ExteriorWave 1 (Metric.ball y SingleWave.Seed.a) (SingleWave.Physics.w y d u χ)
+      (SingleWave.Physics.farSeed y d u χ) ∧
+    SingleWave.ExteriorWave 1 (Metric.ball y SingleWave.Seed.b) (SingleWave.Physics.w y d u χ)
+        (SingleWave.Physics.farSeed y d u χ) ∧
+      ∀ x ∈ frontier (Metric.ball y SingleWave.Seed.a) ∪ frontier (Metric.ball y SingleWave.Seed.b),
+        SingleWave.Physics.q y d u χ x + SingleWave.Physics.w y d u χ x = 0
+'SingleWave.Physics.two_spheres' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.two_limits : ∀ {y : SingleWave.Space},
+  ‖y‖ < SingleWave.Seed.a / 2 →
+    ∀ (d : SingleWave.Direction) (u χ : ℝ),
+      TendstoUniformly (SingleWave.Physics.Central.iterate SingleWave.Seed.a y)
+          (SingleWave.Physics.Central.graph SingleWave.Seed.a y) Filter.atTop ∧
+        TendstoUniformly (SingleWave.Physics.Central.iterate SingleWave.Seed.b y)
+            (SingleWave.Physics.Central.graph SingleWave.Seed.b y) Filter.atTop ∧
+          Set.range (SingleWave.Physics.Central.graph SingleWave.Seed.a y) =
+              frontier (Metric.ball y SingleWave.Seed.a) ∧
+            Set.range (SingleWave.Physics.Central.graph SingleWave.Seed.b y) =
+                frontier (Metric.ball y SingleWave.Seed.b) ∧
+              SingleWave.ExteriorWave 1 (Metric.ball y SingleWave.Seed.a) (SingleWave.Physics.w y d u χ)
+                  (SingleWave.Physics.farSeed y d u χ) ∧
+                SingleWave.ExteriorWave 1 (Metric.ball y SingleWave.Seed.b) (SingleWave.Physics.w y d u χ)
+                    (SingleWave.Physics.farSeed y d u χ) ∧
+                  ∀
+                    x ∈
+                      Set.range (SingleWave.Physics.Central.graph SingleWave.Seed.a y) ∪
+                        Set.range (SingleWave.Physics.Central.graph SingleWave.Seed.b y),
+                    SingleWave.Physics.q y d u χ x + SingleWave.Physics.w y d u χ x = 0
+'SingleWave.Physics.Central.two_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.ArrayData.compact : ∀ {N : ℕ} (D : SingleWave.Physics.Toroidal.ArrayData N),
+  IsCompactOperator ⇑D.boundaryOp
+'SingleWave.Physics.Toroidal.ArrayData.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Jump.half_jump : ∀ {M h : ℝ},
+  0 < h →
+    h < M →
+      ∀ (z : ℝ) {σ : SingleWave.Physics.Toroidal.Pair → ℂ},
+        Continuous σ →
+          ∀ (p : SingleWave.Physics.Toroidal.Pair),
+            Filter.Tendsto
+              (fun u =>
+                ∫ (q : SingleWave.Physics.Toroidal.Pair),
+                  SingleWave.Physics.Toroidal.Jump.leading M h z
+                    (fun q => ↑(SingleWave.Physics.Toroidal.area M h q) / SingleWave.Physics.fourPi * σ q) u
+                    q ∂SingleWave.Physics.Toroidal.Singular.ν)
+              (SingleWave.Physics.Toroidal.Jump.approaching p) (nhds (1 / 2 * σ p))
+'SingleWave.Physics.Toroidal.Jump.half_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Jump.exterior_jump : ∀ {M h : ℝ},
+  0 < h →
+    h < M →
+      ∀ (z : ℝ) {σ : SingleWave.Physics.Toroidal.Pair → ℂ},
+        Continuous σ →
+          ∀ (p : SingleWave.Physics.Toroidal.Pair),
+            Filter.Tendsto
+              (fun u =>
+                ∫ (q : SingleWave.Physics.Toroidal.Pair),
+                  SingleWave.Physics.Toroidal.Jump.actual M h z σ u q ∂SingleWave.Physics.Toroidal.Singular.ν)
+              (SingleWave.Physics.Toroidal.Jump.approaching p)
+              (nhds
+                (1 / 2 * σ p +
+                  ∫ (q : SingleWave.Physics.Toroidal.Pair),
+                    SingleWave.Physics.Toroidal.Singular.surfaceKernel M h z p q *
+                      σ q ∂SingleWave.Physics.Toroidal.Singular.ν))
+'SingleWave.Physics.Toroidal.Jump.exterior_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.ArrayData.radiation : ∀ {N : ℕ} (D : SingleWave.Physics.Toroidal.ArrayData N)
+  (σ : SingleWave.Physics.Toroidal.Density N), SingleWave.ExteriorWave 1 D.body (D.outgoing σ) (D.pattern σ)
+'SingleWave.Physics.Toroidal.ArrayData.radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.ArrayData.jump : ∀ {N : ℕ} (D : SingleWave.Physics.Toroidal.ArrayData N)
+  (σ : SingleWave.Physics.Toroidal.Density N), Set.EqOn (D.outgoing σ) (D.boundary (D.equation σ)) (frontier D.body)
+'SingleWave.Physics.Toroidal.ArrayData.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.physical_rings : ∀ {C : SingleWave.Body},
+  SingleWave.Rings SingleWave.axis C → ∃ f, SingleWave.Physical 1 SingleWave.axis C f
+'SingleWave.Physics.Toroidal.physical_rings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.extinction : ∀ {N : ℕ} (D : SingleWave.Physics.Toroidal.ArrayData N)
+  (l : SingleWave.Physics.Toroidal.Density N →L[ℂ] ℂ),
+  (∀ τ ∈ SingleWave.Physics.Toroidal.Duality.attainable D, l τ = 0) →
+    ∀ (x : ℝ),
+      (SingleWave.Physics.Toroidal.Duality.pairing l) (SingleWave.Physics.Toroidal.Duality.nearby D x Complex.I) = 0
+'SingleWave.Physics.Toroidal.Duality.extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.ring_solver : ∀ {C : SingleWave.Body},
+  SingleWave.Rings SingleWave.axis C → Nonempty (SingleWave.Physics.Toroidal.Duality.Solver C)
+'SingleWave.Physics.Toroidal.Duality.ring_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.local_response : ∀ {N : ℕ} (D : SingleWave.Physics.Toroidal.ArrayData N)
+  {U : SingleWave.Body},
+  IsCompact U →
+    U ⊆ SingleWave.Exterior D.body →
+      ∃ M,
+        0 ≤ M ∧
+          ∀ σ ∈ SingleWave.Physics.Toroidal.Duality.attainable D,
+            ∃ p, SingleWave.Physics.Toroidal.Duality.lifts D σ p ∧ ∀ x ∈ U, ‖p.1 x‖ ≤ M * ‖σ‖
+'SingleWave.Physics.Toroidal.Duality.local_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.stable_response : ∀ {N : ℕ} (D : SingleWave.Physics.Toroidal.ArrayData N),
+  Nonempty (SingleWave.Physics.Toroidal.Duality.Stable D)
+'SingleWave.Physics.Toroidal.Duality.stable_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.admissible_limit : ∀ {N : ℕ} (D : SingleWave.Physics.Toroidal.ArrayData N)
+  {q : SingleWave.Wave},
+  ContinuousOn q (frontier D.body) →
+    (∀ (ε : ℝ),
+        0 < ε → ∃ g ∈ SingleWave.Physics.Toroidal.Duality.admissibleLoads D, ∀ x ∈ frontier D.body, ‖q x - g x‖ ≤ ε) →
+      q ∈ SingleWave.Physics.Toroidal.Duality.admissibleLoads D
+'SingleWave.Physics.Toroidal.Duality.admissible_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.bounded_array : ∀ {C : SingleWave.Body},
+  SingleWave.Rings SingleWave.axis C →
+    ∃ S,
+      (∀ (q : SingleWave.Wave),
+          SingleWave.Physics.Toroidal.Duality.permitted C q →
+            SingleWave.Physics.Toroidal.Duality.Response C q (S.S q)) ∧
+        ∀ (U : SingleWave.Body),
+          IsCompact U →
+            U ⊆ SingleWave.Exterior C →
+              ∃ M,
+                0 ≤ M ∧
+                  ∀ (q : SingleWave.Wave),
+                    SingleWave.Physics.Toroidal.Duality.permitted C q →
+                      SingleWave.Physics.Toroidal.Duality.Estimate C S.S U M q
+'SingleWave.Physics.Toroidal.Duality.bounded_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Physics.Toroidal.Duality.Decay.incident_bound : ∀ (B : ℝ),
+  ∃ A,
+    0 < A ∧
+      ∀ u ∈ SingleWave.parameter,
+        ∀ (χ : ℝ) (c : ℂ),
+          ‖c‖ ≤ B →
+            ∀ (x : SingleWave.Space), 1 ≤ ‖x‖ → ‖SingleWave.Physics.Toroidal.Duality.controlled u χ c x‖ ≤ A / ‖x‖
+'SingleWave.Physics.Toroidal.Duality.Decay.incident_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Toroidal.Duality.Decay.load_decay : ∀ {J : Type} [inst : Fintype J] {β : J → ℝ} {B : ℝ}
+  (P : SingleWave.RingArray.Plan β B) (H : ℝ),
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (R : ℝ) in Filter.atTop,
+        ∀ (z : J → ℂ),
+          ∀ u ∈ SingleWave.parameter,
+            ∀ (χ : ℝ) (c : ℂ),
+              ‖c‖ ≤ H →
+                ∀ y ∈ closure (P.union SingleWave.axis R z),
+                  ‖SingleWave.Physics.Toroidal.Duality.controlled u χ c y‖ ≤ A / R
+'SingleWave.Physics.Toroidal.Duality.Decay.load_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.actual_return : ∀ {J : Type} [inst : Fintype J] [Nonempty J] {β : J → ℝ} {B : ℝ}
+  (P : SingleWave.RingArray.Plan β B) (H L : ℝ),
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (R : ℝ) in Filter.atTop,
+        ∀ (z : J → ℂ),
+          ∃ S M,
+            0 ≤ M ∧
+              (∀ (q : SingleWave.Wave),
+                  SingleWave.Physics.Toroidal.Duality.permitted (P.union SingleWave.axis R z) q →
+                    SingleWave.Physics.Toroidal.Duality.Estimate (P.union SingleWave.axis R z) S.S
+                      (Metric.closedBall 0 L) M q) ∧
+                (∀ u ∈ SingleWave.parameter,
+                    ∀ (χ : ℝ) (c : ℂ),
+                      ‖c‖ ≤ H →
+                        (∀ y ∈ closure (P.union SingleWave.axis R z),
+                            ‖SingleWave.Physics.Toroidal.Duality.controlled u χ c y‖ ≤ A / R) ∧
+                          ∀ x ∈ Metric.closedBall 0 L,
+                            ‖S.returned (SingleWave.Physics.Toroidal.Duality.controlled u χ c) x‖ ≤ M * (A / R)) ∧
+                  ∀ (l : ℝ),
+                    30 ≤ l →
+                      ∀ u ∈ SingleWave.parameter,
+                        ∀ (v : ↥SingleWave.Modes),
+                          SingleWave.Physics.Central.Deform.Small v →
+                            SingleWave.Shape SingleWave.axis
+                              (SingleWave.Physics.Central.Deform.material l u SingleWave.Seed.a v)
+                              (SingleWave.Physics.Central.Deform.material l u SingleWave.Seed.b v)
+                              (P.union SingleWave.axis R z)
+'SingleWave.Physics.Central.Deform.actual_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.converges : ∀ {u L s : ℝ} {v : ↥SingleWave.Modes},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      s = SingleWave.Seed.a ∨ s = SingleWave.Seed.b →
+        SingleWave.Physics.Central.Deform.Small v →
+          TendstoUniformly (fun n θ => SingleWave.Physics.Central.Deform.step L u s v θ n)
+            (SingleWave.Physics.Central.Deform.correction L u s v) Filter.atTop
+'SingleWave.Physics.Central.Deform.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.analytic_wall : ∀ {L u s : ℝ} {v : ↥SingleWave.Modes},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      s = SingleWave.Seed.a ∨ s = SingleWave.Seed.b →
+        SingleWave.Physics.Central.Deform.Small v → SingleWave.Wall (SingleWave.Physics.Central.Deform.material L u s v)
+'SingleWave.Physics.Central.Deform.analytic_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.exact_trace : ∀ {L u s : ℝ} {v : ↥SingleWave.Modes},
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      s = SingleWave.Seed.a ∨ s = SingleWave.Seed.b →
+        SingleWave.Physics.Central.Deform.Small v →
+          ∀ (θ : SingleWave.Direction) (χ : ℝ),
+            SingleWave.Physics.Central.Deform.load L u χ v (SingleWave.Physics.Central.Deform.site L u s v θ) +
+                SingleWave.Physics.w 0 SingleWave.axis u χ (SingleWave.Physics.Central.Deform.site L u s v θ) =
+              SingleWave.Seed.phase χ * SingleWave.Seed.ζ u * ↑(SingleWave.Physics.Central.Deform.rest L u s v θ)
+'SingleWave.Physics.Central.Deform.exact_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWave.Physics.Central.Deform.first_variation : ∃ K,
+  0 < K ∧
+    ∀ {L u s : ℝ} {v : ↥SingleWave.Modes},
+      30 ≤ L →
+        u ∈ SingleWave.parameter →
+          s = SingleWave.Seed.a ∨ s = SingleWave.Seed.b →
+            SingleWave.Physics.Central.Deform.Small v →
+              ∀ (θ : SingleWave.Direction),
+                |SingleWave.Physics.Central.Deform.rest L u s v θ -
+                      SingleWave.Physics.Central.Deform.firstRest L u s v θ| ≤
+                  K * SingleWave.Physics.Central.Deform.cost v ^ 2
+'SingleWave.Physics.Central.Deform.first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.both_derivatives : ∀ {L u : ℝ} (hl : 30 ≤ L) (hu : u ∈ SingleWave.parameter),
+  HasFDerivAt
+    (fun w =>
+      (SingleWave.Physics.Central.Deform.reduced hl hu ⋯ w, SingleWave.Physics.Central.Deform.reduced hl hu ⋯ w))
+    ((SingleWave.Physics.Central.Deform.derivative hl hu ⋯).prod (SingleWave.Physics.Central.Deform.derivative hl hu ⋯))
+    0
+'SingleWave.Physics.Central.Deform.both_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.devices : ∀ {J : Type} [inst : Fintype J] [Nonempty J] {β : J → ℝ} {B : ℝ}
+  (P : SingleWave.RingArray.Plan β B),
+  ∀ᶠ (R : ℝ) in Filter.atTop,
+    ∀ (z : J → ℂ),
+      ∃ x,
+        ∀ (L : ℝ),
+          30 ≤ L →
+            ∀ u ∈ SingleWave.parameter,
+              ∀ (v : ↥SingleWave.Modes),
+                SingleWave.Physics.Central.Deform.Small v →
+                  SingleWave.Shape SingleWave.axis (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v)
+                    (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v) (P.union SingleWave.axis R z)
+'SingleWave.Physics.Central.Deform.devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.secondary_response : ∀ {C : SingleWave.Body} {L u : ℝ} {v : ↥SingleWave.Modes}
+  (S : SingleWave.Physics.Toroidal.Duality.Solver C) (hl : 30 ≤ L) (hu : u ∈ SingleWave.parameter)
+  (hv : SingleWave.Physics.Central.Deform.Small v)
+  (sh :
+    SingleWave.Shape SingleWave.axis (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v)
+      (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v) C)
+  (χ : ℝ) (c : ℂ),
+  have d := SingleWave.Physics.Central.Deform.device S hl hu hv sh χ;
+  SingleWave.ExteriorWave 1 d.C (d.scatter (d.load c)) (S.S (d.load c)).2 ∧
+    ∀ x ∈ frontier d.C, d.scatter (d.load c) x = -d.load c x
+'SingleWave.Physics.Central.Deform.secondary_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.common_wave : ∀ {C : SingleWave.Body} {L u : ℝ} {v : ↥SingleWave.Modes}
+  (S : SingleWave.Physics.Toroidal.Duality.Solver C),
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      SingleWave.Physics.Central.Deform.Small v →
+        SingleWave.Shape SingleWave.axis (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v)
+            (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v) C →
+          ∀ (χ : ℝ),
+            SingleWave.ExteriorWave 1 (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v ∪ C)
+                (SingleWave.Physics.Central.Deform.trial S u χ) (SingleWave.Physics.Central.Deform.trialFar S u χ) ∧
+              SingleWave.ExteriorWave 1 (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v ∪ C)
+                (SingleWave.Physics.Central.Deform.trial S u χ) (SingleWave.Physics.Central.Deform.trialFar S u χ)
+'SingleWave.Physics.Central.Deform.common_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.remote : ∀ {C : SingleWave.Body} (S : SingleWave.Physics.Toroidal.Duality.Solver C)
+  (u χ : ℝ),
+  ∀ x ∈ frontier C, SingleWave.plane 1 SingleWave.axis x + SingleWave.Physics.Central.Deform.trial S u χ x = 0
+'SingleWave.Physics.Central.Deform.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.simultaneous_iff : ∀ {C : SingleWave.Body} {L u : ℝ} {v : ↥SingleWave.Modes}
+  (S : SingleWave.Physics.Toroidal.Duality.Solver C),
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      SingleWave.Physics.Central.Deform.Small v →
+        SingleWave.Shape SingleWave.axis (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v)
+            (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v) C →
+          ∀ (χ : ℝ),
+            SingleWave.Solves 1 SingleWave.axis (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v ∪ C)
+                  (SingleWave.Physics.Central.Deform.trial S u χ) (SingleWave.Physics.Central.Deform.trialFar S u χ) ∧
+                SingleWave.Solves 1 SingleWave.axis
+                  (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v ∪ C)
+                  (SingleWave.Physics.Central.Deform.trial S u χ) (SingleWave.Physics.Central.Deform.trialFar S u χ) ↔
+              (∀ (θ : SingleWave.Direction),
+                  SingleWave.Physics.Central.Deform.defect S L u χ SingleWave.Seed.a v θ = 0) ∧
+                ∀ (θ : SingleWave.Direction), SingleWave.Physics.Central.Deform.defect S L u χ SingleWave.Seed.b v θ = 0
+'SingleWave.Physics.Central.Deform.simultaneous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SingleWave.Physics.Central.Deform.at_zero : ∀ {C : SingleWave.Body} {L u : ℝ} {v : ↥SingleWave.Modes}
+  (S : SingleWave.Physics.Toroidal.Duality.Solver C),
+  30 ≤ L →
+    u ∈ SingleWave.parameter →
+      SingleWave.Physics.Central.Deform.Small v →
+        SingleWave.Shape SingleWave.axis (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.a v)
+            (SingleWave.Physics.Central.Deform.material L u SingleWave.Seed.b v) C →
+          ∀ (χ : ℝ),
+            (∀ (θ : SingleWave.Direction), SingleWave.Physics.Central.Deform.defect S L u χ SingleWave.Seed.a v θ = 0) →
+              (∀ (θ : SingleWave.Direction),
+                  SingleWave.Physics.Central.Deform.defect S L u χ SingleWave.Seed.b v θ = 0) →
+                SingleWave.MainStatement
+'SingleWave.Physics.Central.Deform.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: scanned 4995 declarations in 288 SFF modules (including generated declarations).
+Closed declarations of type SingleWave.MainStatement found by syntactic comparison: 0.

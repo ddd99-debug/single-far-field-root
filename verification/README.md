@@ -25,7 +25,7 @@ For the matrix calculation a midpoint inverse supplies a candidate preconditione
 
 ## Which parts still require mathematical reading?
 
-The [five Lean lemmas](../formal/README.md) check arithmetic implications of the reported numbers. For the rest of the proof, start with these three passages.
+The [five arithmetic lemmas](../formal/FiniteData.lean) check implications of the reported numbers. The [scattering project](../formal/README.md) covers the linearized equations and parts of the three-dimensional construction. To follow the steps still open in Lean, start with these three passages.
 
 - [Lemma B.11](../edition/main.pdf#page=25) differentiates the boundary operator and its input. The [erratum](../paper/erratum.md) explains the regularity needed here.
 - [Appendix C](../edition/main.pdf#page=33) treats scattering among all the tori. The programs above do not compute the final arrangement of the rings.

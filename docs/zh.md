@@ -67,7 +67,13 @@ $$
 python -B verification/check.py
 ~~~
 
-程序重新计算[两组区间界](../verification/README.md)。[Lean](../formal/README.md) 检查了由这些界推出的五个算术结论。完整定理的解析证明见论文，尚未形式化，仍待外部专家审阅。
+程序重新计算[两组区间界](../verification/README.md)。[五项算术检查](../formal/FiniteData.lean) 验证了这些界能推出的数值结论。
+
+## Lean 证明到了哪一步？
+
+[Lean 工程](../formal/README.md) 已证明双壁问题的线性化结果。对固定的同轴环阵列，在轴向平面波照射下，散射解存在且远场唯一。加入中央障碍物后，还要证明同一组环产生的实际照明能让两面中央壁上的总场同时为零。**定理 1.1 尚未在 Lean 中完整证明。** 论文仍待外部专家审阅。
+
+[中文证明进度与复现命令](../formal/Scattering/checks/STATUS.zh.md) · [完整核验包](../formal/snapshots/SFF-Lean-20261228-1203Z.zip)
 
 <details>
 <summary>复查一次取错证明的经过，以及各份意见对应的稿本</summary>

@@ -47,6 +47,10 @@ From the repository root, with Python 3.12 and the standard library, run
 python -B verification/check.py
 ~~~
 
-The program recomputes two interval certificates. Look for determinant signs `+ + −` and radial signs `+ + − − −`. [Five Lean lemmas](formal/README.md) check arithmetic consequences of the bounds. The full theorem awaits external specialist review and has yet to be formalized.
+The program recomputes two interval certificates. Look for determinant signs `+ + −` and radial signs `+ + − − −`. The [five arithmetic checks](formal/FiniteData.lean) use those bounds.
+
+## What Lean proves
+
+The [Lean project](formal/README.md) proves the linearized two-wall result and, for a fixed array of rings under axial incidence, existence of a scattered field and uniqueness of its far-field pattern. **Theorem 1.1 remains open in Lean.** The missing step is to make the total field vanish on both central surfaces with the illumination produced by the same array. The manuscript still awaits external specialist review.
 
 [Build the paper](paper/README.md) · [Replay a mistaken input](docs/replay.md) · [Trace the correction](docs/revision.md) · [Browse the research timeline](history/README.md)
